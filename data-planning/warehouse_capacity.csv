@@ -1,6 +1,6 @@
 ﻿warehouse_id,warehouse_name,city,country,source_capacity_value,source_capacity_uom,target_initial_utilization,model_capacity_units,capacity_basis
-675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,123158,unknown,0.8,1777868,calibrated_from_selected_inventory_snapshot
-9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,178393,unknown,0.8,1751154,calibrated_from_selected_inventory_snapshot
-17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,269949,unknown,0.8,1737647,calibrated_from_selected_inventory_snapshot
-ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,285514,unknown,0.8,1746607,calibrated_from_selected_inventory_snapshot
-414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,404785,unknown,0.8,1766058,calibrated_from_selected_inventory_snapshot
+17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,4115,pieces,0.251,4115,simulated_from_order_derived_demand
+414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,4011,pieces,0.2501,4011,simulated_from_order_derived_demand
+675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,4011,pieces,0.2513,4011,simulated_from_order_derived_demand
+9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,4007,pieces,0.2516,4007,simulated_from_order_derived_demand
+ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,3938,pieces,0.2499,3938,simulated_from_order_derived_demand

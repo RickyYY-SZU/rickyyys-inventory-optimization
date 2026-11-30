@@ -1,5 +1,19 @@
 # 需求预测与库存优化数据集
 
+> **当前活动场景说明（2026-11-30）**
+>
+> `data-planning/` 当前已切换为原 `data-planning-sim/` 的模拟低库存场景。
+> Agent 的 `actual` 库存健康分析和补货优化都会读取这套模拟库存。
+> 原始真实库存数据已完整备份到：
+>
+> ```text
+> backups/data-planning-actual-20261130-190521/
+> ```
+>
+> 原始 `data/demo/fiction-retail.db` SQLite 数据库未修改，因此通过 SQL
+> 直接查询 `inventory` 表时仍会看到原始库存。只有 ETS/OR-Tools 规划工具
+> 使用的 CSV 库存场景已经被替换。
+
 本目录是 Analytics Agent 的压缩规划数据集，用于先跑通以下闭环：
 
 ```text

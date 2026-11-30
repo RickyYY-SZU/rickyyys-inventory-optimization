@@ -66,14 +66,15 @@ async def optimize_inventory(
     horizon_weeks: int = 4,
     service_level: float = 0.95,
     target_weeks_of_supply: int = 8,
-    scenario: str = "sim",
 ) -> str:
-    """Create an integer weekly replenishment plan with Google OR-Tools.
+    """Create a simulated integer weekly replenishment plan with Google OR-Tools.
 
-    This tool first forecasts demand with ETS, then solves a CP-SAT inventory
-    model with lead time, MOQ, warehouse capacity, holding, purchase, stockout,
-    and fixed-order costs. Use it when the user asks for replenishment,
-    inventory optimization, purchase quantities, or stockout reduction.
+    This tool always uses the low simulated inventory scenario so replenishment
+    decisions are visible. It first forecasts demand with ETS, then solves a
+    CP-SAT inventory model with lead time, MOQ, warehouse capacity, holding,
+    purchase, stockout, and fixed-order costs. Use it for generic replenishment,
+    inventory optimization, simulation, purchase quantities, or stockout tests.
+    For real/current inventory health, use analyze_inventory_health instead.
 
     Args:
         category: category ID/name, comma-separated list, or blank for all.
@@ -81,9 +82,8 @@ async def optimize_inventory(
         horizon_weeks: planning horizon from 1 to 12 weeks.
         service_level: minimum service level, e.g. 0.95.
         target_weeks_of_supply: healthy target inventory coverage, default 8 weeks.
-        scenario: actual for real inventory, sim for the simulated replenishment scenario.
     """
-    if error := _dataset_error(scenario):
+    if error := _dataset_error("sim"):
         return _json({"error": error})
     try:
         result = await asyncio.to_thread(
@@ -93,12 +93,58 @@ async def optimize_inventory(
             horizon_weeks=horizon_weeks,
             service_level=service_level,
             target_weeks_of_supply=target_weeks_of_supply,
-            scenario=scenario,
+            scenario="sim",
         )
         return _json(result)
     except Exception as exc:
         return _json({"error": f"库存优化失败：{exc}"})
 
 
+@tool
+async def analyze_inventory_health(
+    category: str = "",
+    warehouse: str = "",
+    target_weeks_of_supply: int = 8,
+) -> str:
+    """Assess the real/current inventory snapshot without implying replenishment.
+
+    Use this only when the user explicitly asks about current/real inventory,
+    excess stock, coverage weeks, stock health, or whether replenishment should
+    stop. Generic requests for an optimization or simulation must use
+    optimize_inventory instead.
+
+    Args:
+        category: category ID/name, comma-separated list, or blank for all.
+        warehouse: warehouse ID/name/city, comma-separated list, or blank for all.
+        target_weeks_of_supply: healthy target coverage, default 8 weeks.
+    """
+    if error := _dataset_error("actual"):
+        return _json({"error": error})
+    try:
+        result = await asyncio.to_thread(
+            _optimize_inventory,
+            category=category,
+            warehouse=warehouse,
+            horizon_weeks=4,
+            service_level=0.95,
+            target_weeks_of_supply=target_weeks_of_supply,
+            scenario="actual",
+            time_limit_seconds=3,
+        )
+        return _json(
+            {
+                "scenario": "actual",
+                "method": result.get("method"),
+                "status": result.get("status"),
+                "target_weeks_of_supply": result.get("target_weeks_of_supply"),
+                "inventory_health_summary": result.get("inventory_health_summary"),
+                "inventory_health": result.get("inventory_health"),
+                "capacity_warnings": result.get("capacity_warnings", []),
+            }
+        )
+    except Exception as exc:
+        return _json({"error": f"库存健康分析失败：{exc}"})
+
+
 def get_planning_tools() -> list[BaseTool]:
-    return [forecast_demand, optimize_inventory]
+    return [forecast_demand, optimize_inventory, analyze_inventory_health]

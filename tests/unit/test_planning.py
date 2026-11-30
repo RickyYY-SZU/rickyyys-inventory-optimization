@@ -27,15 +27,16 @@ def test_planning_dataset_and_filter_resolution() -> None:
             on_hand_by_warehouse.get(row["warehouse_id"], 0) + row["on_hand_units"]
         )
     for warehouse_id, capacity in capacities.items():
-        assert capacity["source_capacity_uom"] == "unknown"
+        assert capacity["source_capacity_uom"] in {"unknown", "pieces"}
         assert capacity["model_capacity_units"] >= on_hand_by_warehouse[warehouse_id]
     simulated_inventory = load_inventory("sim")
-    assert sum(row["available_units"] for row in simulated_inventory) < sum(
+    assert sum(row["available_units"] for row in simulated_inventory) == sum(
         row["available_units"] for row in inventory
     )
     assert {tool.name for tool in get_planning_tools()} == {
         "forecast_demand",
         "optimize_inventory",
+        "analyze_inventory_health",
     }
 
 

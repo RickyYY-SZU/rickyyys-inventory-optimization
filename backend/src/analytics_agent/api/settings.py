@@ -223,7 +223,8 @@ _KNOWN_TOOLS: dict[str, list[dict]] = {
     ],
     "planning": [
         {"name": "forecast_demand", "label": "需求预测（ETS）"},
-        {"name": "optimize_inventory", "label": "库存优化（OR-Tools）"},
+        {"name": "optimize_inventory", "label": "模拟补货优化（OR-Tools）"},
+        {"name": "analyze_inventory_health", "label": "真实库存健康分析"},
     ],
 }
 
