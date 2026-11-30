@@ -1,0 +1,89 @@
+{
+  "generated_at_utc": "2026-11-30T09:57:41.337158+00:00",
+  "generator": "data-planning/build_planning_dataset.py",
+  "source_database": "data/demo/fiction-retail.db",
+  "grain": "category x warehouse x complete ISO-style Monday week",
+  "demand_definition": "SUM(order_items.quantity) for delivered orders",
+  "week_start": "2023-01-02",
+  "week_end": "2024-04-28",
+  "week_count": 69,
+  "series_count": 30,
+  "selected_categories": [
+    "apparel",
+    "electronics",
+    "home_goods",
+    "books",
+    "beauty",
+    "food"
+  ],
+  "selected_warehouses": [
+    {
+      "warehouse_id": "675870cd-1868-4277-aeba-578addec8838",
+      "warehouse_name": "Chicago Midwest Warehouse",
+      "city": "Chicago",
+      "country": "US"
+    },
+    {
+      "warehouse_id": "9a7f238f-ff0a-4a46-9bc5-b76c045f34f7",
+      "warehouse_name": "Dallas Fulfillment Center",
+      "city": "Dallas",
+      "country": "US"
+    },
+    {
+      "warehouse_id": "17c4e490-aea6-450e-8341-edd09cb436b7",
+      "warehouse_name": "London Logistics Park",
+      "city": "London",
+      "country": "UK"
+    },
+    {
+      "warehouse_id": "ab993ac2-3403-4413-88ca-adf00cee0973",
+      "warehouse_name": "Munich Distribution Center",
+      "city": "Munich",
+      "country": "Germany"
+    },
+    {
+      "warehouse_id": "414c90e8-1f79-4fac-aa23-cea655b18828",
+      "warehouse_name": "Newark East Coast Depot",
+      "city": "Newark",
+      "country": "US"
+    }
+  ],
+  "splits": {
+    "train": {
+      "start": "2023-01-02",
+      "end": "2023-12-31",
+      "weeks": 52,
+      "rows": 1560
+    },
+    "validation": {
+      "start": "2024-01-01",
+      "end": "2024-03-31",
+      "weeks": 13,
+      "rows": 390
+    },
+    "forecast": {
+      "start": "2024-04-01",
+      "end": "2024-04-28",
+      "weeks": 4,
+      "rows": 120
+    }
+  },
+  "non_zero_demand_rows": 2070,
+  "non_zero_demand_pct": 100.0,
+  "planning_assumptions": {
+    "purchase_cost_rule": "60% of category average retail price",
+    "weekly_holding_rate": "0.25% of unit purchase cost",
+    "stockout_cost_rule": "2x unit purchase cost",
+    "fixed_order_cost": 100.0,
+    "moq_units": 10,
+    "lead_time_weeks": 1,
+    "service_level": 0.95,
+    "z_score": 1.6449
+  },
+  "capacity_model": {
+    "source_capacity_uom": "unknown",
+    "source_capacity_used_for_constraint": false,
+    "target_initial_utilization": 0.8,
+    "basis": "model_capacity_units is calibrated from the selected-category on-hand inventory snapshot so optimization uses one unit basis"
+  }
+}

@@ -1,0 +1,40 @@
+# config.yaml — deployment topology (copy to config.yaml, do not commit config.yaml)
+#
+# Secrets stay in .env via ${VAR} substitution. This file declares *what* to
+# connect to; .env declares *how* to authenticate.
+
+# ── SQL engines ───────────────────────────────────────────────────────────────
+# Define the data sources the agent can query. Remove or comment out any you
+# don't need. Additional connections can also be added via the Settings UI.
+engines: []
+
+# BigQuery example:
+# engines:
+#  - type: bigquery
+#    name: prod
+#    connection:
+#      project: "${BIGQUERY_PROJECT}"
+#      dataset: "${BIGQUERY_DATASET}" #optional
+#      credentials_path: "${BIGQUERY_CREDENTIALS_PATH}"
+
+# Snowflake example:
+# engines:
+#   - type: snowflake
+#     name: prod
+#     connection:
+#       account: "${SNOWFLAKE_ACCOUNT}"
+#       user: "${SNOWFLAKE_USER}"
+#       warehouse: "${SNOWFLAKE_WAREHOUSE}"
+#       database: "${SNOWFLAKE_DATABASE}"
+#       schema: "${SNOWFLAKE_SCHEMA}"
+
+# MySQL example:
+#   - type: mysql
+#     name: fiction_retail
+#     connection:
+#       dialect: mysql+pymysql
+#       host: "${MYSQL_HOST}"
+#       port: 3306
+#       user: "${MYSQL_USER}"
+#       password: "${MYSQL_PASSWORD}"
+#       database: "${MYSQL_DATABASE}"

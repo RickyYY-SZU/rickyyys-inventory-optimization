@@ -1,0 +1,391 @@
+﻿week_start,category,category_name_zh,warehouse_id,warehouse_name,city,country,demand_units,order_count
+2024-01-01,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,100,56
+2024-01-08,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,85,42
+2024-01-15,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,98,46
+2024-01-22,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,101,50
+2024-01-29,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,112,53
+2024-02-05,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,115,62
+2024-02-12,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,90,40
+2024-02-19,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,138,61
+2024-02-26,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,117,60
+2024-03-04,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,134,59
+2024-03-11,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,113,56
+2024-03-18,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,134,68
+2024-03-25,apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,147,63
+2024-01-01,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,104,54
+2024-01-08,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,102,45
+2024-01-15,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,85,44
+2024-01-22,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,105,55
+2024-01-29,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,130,58
+2024-02-05,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,129,63
+2024-02-12,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,121,58
+2024-02-19,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,107,51
+2024-02-26,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,132,58
+2024-03-04,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,111,56
+2024-03-11,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,151,77
+2024-03-18,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,126,55
+2024-03-25,apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,142,74
+2024-01-01,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,122,49
+2024-01-08,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,116,54
+2024-01-15,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,70,37
+2024-01-22,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,97,52
+2024-01-29,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,114,53
+2024-02-05,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,120,56
+2024-02-12,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,113,55
+2024-02-19,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,119,60
+2024-02-26,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,126,59
+2024-03-04,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,106,52
+2024-03-11,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,100,58
+2024-03-18,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,142,71
+2024-03-25,apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,135,63
+2024-01-01,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,112,51
+2024-01-08,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,68,35
+2024-01-15,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,107,54
+2024-01-22,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,93,52
+2024-01-29,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,107,49
+2024-02-05,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,130,62
+2024-02-12,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,102,47
+2024-02-19,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,138,63
+2024-02-26,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,109,59
+2024-03-04,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,119,56
+2024-03-11,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,153,70
+2024-03-18,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,152,68
+2024-03-25,apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,160,66
+2024-01-01,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,95,45
+2024-01-08,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,97,47
+2024-01-15,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,109,53
+2024-01-22,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,113,56
+2024-01-29,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,114,54
+2024-02-05,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,102,53
+2024-02-12,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,100,54
+2024-02-19,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,109,54
+2024-02-26,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,143,66
+2024-03-04,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,142,70
+2024-03-11,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,155,70
+2024-03-18,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,132,69
+2024-03-25,apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,121,57
+2024-01-01,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,53,29
+2024-01-08,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,103,51
+2024-01-15,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,92,39
+2024-01-22,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,128,64
+2024-01-29,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,116,50
+2024-02-05,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,82,42
+2024-02-12,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,84,43
+2024-02-19,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,82,42
+2024-02-26,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,89,42
+2024-03-04,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,109,47
+2024-03-11,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,97,45
+2024-03-18,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,124,55
+2024-03-25,electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,124,57
+2024-01-01,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,94,43
+2024-01-08,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,97,42
+2024-01-15,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,67,33
+2024-01-22,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,57,31
+2024-01-29,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,81,47
+2024-02-05,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,106,55
+2024-02-12,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,114,57
+2024-02-19,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,77,40
+2024-02-26,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,101,50
+2024-03-04,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,103,56
+2024-03-11,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,93,48
+2024-03-18,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,108,53
+2024-03-25,electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,114,61
+2024-01-01,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,93,42
+2024-01-08,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,57,33
+2024-01-15,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,81,33
+2024-01-22,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,75,41
+2024-01-29,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,110,57
+2024-02-05,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,88,39
+2024-02-12,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,91,46
+2024-02-19,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,89,47
+2024-02-26,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,89,49
+2024-03-04,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,144,62
+2024-03-11,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,97,44
+2024-03-18,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,83,43
+2024-03-25,electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,111,49
+2024-01-01,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,109,49
+2024-01-08,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,66,37
+2024-01-15,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,108,43
+2024-01-22,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,87,40
+2024-01-29,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,111,48
+2024-02-05,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,83,46
+2024-02-12,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,100,49
+2024-02-19,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,98,49
+2024-02-26,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,69,34
+2024-03-04,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,92,46
+2024-03-11,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,112,57
+2024-03-18,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,96,56
+2024-03-25,electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,97,50
+2024-01-01,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,80,41
+2024-01-08,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,57,36
+2024-01-15,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,91,41
+2024-01-22,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,121,55
+2024-01-29,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,92,45
+2024-02-05,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,129,58
+2024-02-12,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,82,43
+2024-02-19,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,90,46
+2024-02-26,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,77,45
+2024-03-04,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,95,47
+2024-03-11,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,107,63
+2024-03-18,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,89,50
+2024-03-25,electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,76,42
+2024-01-01,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,46,26
+2024-01-08,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,76,37
+2024-01-15,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,73,38
+2024-01-22,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,63,32
+2024-01-29,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,92,40
+2024-02-05,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,98,51
+2024-02-12,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,86,40
+2024-02-19,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,64,40
+2024-02-26,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,92,43
+2024-03-04,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,107,49
+2024-03-11,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,94,41
+2024-03-18,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,95,51
+2024-03-25,home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,86,50
+2024-01-01,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,68,35
+2024-01-08,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,80,49
+2024-01-15,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,54,25
+2024-01-22,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,90,44
+2024-01-29,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,85,43
+2024-02-05,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,89,43
+2024-02-12,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,103,48
+2024-02-19,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,86,44
+2024-02-26,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,90,45
+2024-03-04,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,74,45
+2024-03-11,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,80,50
+2024-03-18,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,116,56
+2024-03-25,home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,113,61
+2024-01-01,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,67,36
+2024-01-08,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,79,45
+2024-01-15,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,105,43
+2024-01-22,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,82,40
+2024-01-29,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,90,46
+2024-02-05,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,86,38
+2024-02-12,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,70,36
+2024-02-19,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,83,49
+2024-02-26,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,55,30
+2024-03-04,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,102,46
+2024-03-11,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,88,50
+2024-03-18,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,125,62
+2024-03-25,home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,101,56
+2024-01-01,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,85,41
+2024-01-08,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,70,29
+2024-01-15,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,84,41
+2024-01-22,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,82,42
+2024-01-29,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,66,38
+2024-02-05,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,103,53
+2024-02-12,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,99,48
+2024-02-19,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,80,45
+2024-02-26,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,96,45
+2024-03-04,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,89,43
+2024-03-11,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,89,49
+2024-03-18,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,106,53
+2024-03-25,home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,93,49
+2024-01-01,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,83,45
+2024-01-08,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,67,37
+2024-01-15,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,89,39
+2024-01-22,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,81,41
+2024-01-29,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,62,30
+2024-02-05,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,101,44
+2024-02-12,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,64,33
+2024-02-19,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,82,40
+2024-02-26,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,83,41
+2024-03-04,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,100,47
+2024-03-11,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,103,52
+2024-03-18,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,116,54
+2024-03-25,home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,85,41
+2024-01-01,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,53,26
+2024-01-08,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,46,29
+2024-01-15,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,43,25
+2024-01-22,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,44,22
+2024-01-29,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,67,35
+2024-02-05,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,70,38
+2024-02-12,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,47,29
+2024-02-19,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,73,42
+2024-02-26,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,52,29
+2024-03-04,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,71,39
+2024-03-11,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,56,27
+2024-03-18,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,70,33
+2024-03-25,books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,80,38
+2024-01-01,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,38,17
+2024-01-08,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,52,26
+2024-01-15,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,50,28
+2024-01-22,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,40,27
+2024-01-29,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,58,31
+2024-02-05,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,57,34
+2024-02-12,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,57,29
+2024-02-19,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,51,30
+2024-02-26,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,46,32
+2024-03-04,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,72,36
+2024-03-11,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,76,38
+2024-03-18,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,60,33
+2024-03-25,books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,59,31
+2024-01-01,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,58,33
+2024-01-08,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,60,32
+2024-01-15,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,37,22
+2024-01-22,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,65,38
+2024-01-29,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,87,43
+2024-02-05,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,51,32
+2024-02-12,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,55,31
+2024-02-19,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,46,27
+2024-02-26,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,53,28
+2024-03-04,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,60,31
+2024-03-11,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,56,26
+2024-03-18,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,83,43
+2024-03-25,books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,59,29
+2024-01-01,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,39,25
+2024-01-08,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,49,29
+2024-01-15,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,42,26
+2024-01-22,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,69,34
+2024-01-29,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,65,32
+2024-02-05,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,69,28
+2024-02-12,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,70,36
+2024-02-19,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,91,47
+2024-02-26,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,62,31
+2024-03-04,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,52,31
+2024-03-11,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,66,41
+2024-03-18,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,115,49
+2024-03-25,books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,67,39
+2024-01-01,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,44,25
+2024-01-08,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,58,32
+2024-01-15,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,47,28
+2024-01-22,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,39,25
+2024-01-29,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,43,25
+2024-02-05,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,50,30
+2024-02-12,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,56,27
+2024-02-19,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,49,28
+2024-02-26,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,54,30
+2024-03-04,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,73,37
+2024-03-11,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,54,35
+2024-03-18,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,62,41
+2024-03-25,books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,80,40
+2024-01-01,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,41,19
+2024-01-08,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,25,15
+2024-01-15,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,44,23
+2024-01-22,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,37,19
+2024-01-29,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,40,23
+2024-02-05,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,38,23
+2024-02-12,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,46,21
+2024-02-19,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,36,18
+2024-02-26,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,25,11
+2024-03-04,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,52,32
+2024-03-11,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,25,18
+2024-03-18,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,35,22
+2024-03-25,beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,64,36
+2024-01-01,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,39,21
+2024-01-08,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,62,33
+2024-01-15,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,17,12
+2024-01-22,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,39,22
+2024-01-29,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,44,22
+2024-02-05,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,34,21
+2024-02-12,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,37,21
+2024-02-19,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,41,23
+2024-02-26,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,49,27
+2024-03-04,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,37,21
+2024-03-11,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,45,25
+2024-03-18,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,48,26
+2024-03-25,beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,55,30
+2024-01-01,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,24,16
+2024-01-08,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,50,23
+2024-01-15,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,29,15
+2024-01-22,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,37,20
+2024-01-29,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,40,23
+2024-02-05,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,44,20
+2024-02-12,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,40,21
+2024-02-19,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,44,24
+2024-02-26,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,36,22
+2024-03-04,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,53,28
+2024-03-11,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,53,30
+2024-03-18,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,32,17
+2024-03-25,beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,37,17
+2024-01-01,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,46,27
+2024-01-08,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,15,10
+2024-01-15,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,44,26
+2024-01-22,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,24,15
+2024-01-29,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,53,27
+2024-02-05,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,41,24
+2024-02-12,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,37,17
+2024-02-19,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,46,29
+2024-02-26,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,23,14
+2024-03-04,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,42,20
+2024-03-11,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,61,30
+2024-03-18,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,46,24
+2024-03-25,beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,54,31
+2024-01-01,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,31,16
+2024-01-08,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,25,13
+2024-01-15,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,15,8
+2024-01-22,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,39,22
+2024-01-29,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,38,22
+2024-02-05,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,50,30
+2024-02-12,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,35,17
+2024-02-19,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,44,24
+2024-02-26,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,36,15
+2024-03-04,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,48,27
+2024-03-11,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,45,28
+2024-03-18,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,40,24
+2024-03-25,beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,41,26
+2024-01-01,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,31,16
+2024-01-08,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,35,19
+2024-01-15,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,22,10
+2024-01-22,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,26,16
+2024-01-29,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,31,20
+2024-02-05,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,40,26
+2024-02-12,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,32,15
+2024-02-19,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,50,28
+2024-02-26,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,32,22
+2024-03-04,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,36,27
+2024-03-11,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,33,20
+2024-03-18,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,28,17
+2024-03-25,food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,Dallas,US,54,26
+2024-01-01,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,28,19
+2024-01-08,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,27,12
+2024-01-15,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,29,18
+2024-01-22,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,27,16
+2024-01-29,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,48,20
+2024-02-05,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,24,17
+2024-02-12,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,38,23
+2024-02-19,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,24,12
+2024-02-26,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,40,17
+2024-03-04,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,24,15
+2024-03-11,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,28,19
+2024-03-18,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,49,29
+2024-03-25,food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,Newark,US,51,26
+2024-01-01,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,24,18
+2024-01-08,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,21,11
+2024-01-15,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,34,22
+2024-01-22,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,43,18
+2024-01-29,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,46,23
+2024-02-05,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,24,12
+2024-02-12,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,43,22
+2024-02-19,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,31,21
+2024-02-26,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,37,20
+2024-03-04,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,31,20
+2024-03-11,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,65,32
+2024-03-18,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,26,16
+2024-03-25,food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,Chicago,US,42,25
+2024-01-01,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,35,18
+2024-01-08,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,17,10
+2024-01-15,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,33,16
+2024-01-22,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,29,15
+2024-01-29,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,30,19
+2024-02-05,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,21,14
+2024-02-12,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,43,23
+2024-02-19,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,34,20
+2024-02-26,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,33,18
+2024-03-04,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,36,22
+2024-03-11,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,26,16
+2024-03-18,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,45,24
+2024-03-25,food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,London,UK,32,19
+2024-01-01,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,28,17
+2024-01-08,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,24,13
+2024-01-15,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,46,25
+2024-01-22,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,37,22
+2024-01-29,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,36,20
+2024-02-05,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,40,20
+2024-02-12,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,22,15
+2024-02-19,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,47,19
+2024-02-26,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,26,15
+2024-03-04,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,46,24
+2024-03-11,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,41,23
+2024-03-18,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,27,16
+2024-03-25,food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,Munich,Germany,36,18

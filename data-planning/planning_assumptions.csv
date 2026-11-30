@@ -1,0 +1,31 @@
+﻿category,category_name_zh,warehouse_id,warehouse_name,avg_retail_price,unit_purchase_cost,holding_cost_per_unit_week,stockout_cost_per_unit,fixed_order_cost,moq_units,lead_time_weeks,service_level,z_score
+apparel,服装,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,155.02,93.01,0.2325,186.03,100.0,10,1,0.95,1.6449
+apparel,服装,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,155.02,93.01,0.2325,186.03,100.0,10,1,0.95,1.6449
+apparel,服装,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,155.02,93.01,0.2325,186.03,100.0,10,1,0.95,1.6449
+apparel,服装,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,155.02,93.01,0.2325,186.03,100.0,10,1,0.95,1.6449
+apparel,服装,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,155.02,93.01,0.2325,186.03,100.0,10,1,0.95,1.6449
+beauty,美妆,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,78.44,47.06,0.1177,94.13,100.0,10,1,0.95,1.6449
+beauty,美妆,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,78.44,47.06,0.1177,94.13,100.0,10,1,0.95,1.6449
+beauty,美妆,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,78.44,47.06,0.1177,94.13,100.0,10,1,0.95,1.6449
+beauty,美妆,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,78.44,47.06,0.1177,94.13,100.0,10,1,0.95,1.6449
+beauty,美妆,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,78.44,47.06,0.1177,94.13,100.0,10,1,0.95,1.6449
+books,图书,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,27.48,16.49,0.0412,32.98,100.0,10,1,0.95,1.6449
+books,图书,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,27.48,16.49,0.0412,32.98,100.0,10,1,0.95,1.6449
+books,图书,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,27.48,16.49,0.0412,32.98,100.0,10,1,0.95,1.6449
+books,图书,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,27.48,16.49,0.0412,32.98,100.0,10,1,0.95,1.6449
+books,图书,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,27.48,16.49,0.0412,32.98,100.0,10,1,0.95,1.6449
+electronics,电子产品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,1066.8,640.08,1.6002,1280.16,100.0,10,1,0.95,1.6449
+electronics,电子产品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,1066.8,640.08,1.6002,1280.16,100.0,10,1,0.95,1.6449
+electronics,电子产品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,1066.8,640.08,1.6002,1280.16,100.0,10,1,0.95,1.6449
+electronics,电子产品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,1066.8,640.08,1.6002,1280.16,100.0,10,1,0.95,1.6449
+electronics,电子产品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,1066.8,640.08,1.6002,1280.16,100.0,10,1,0.95,1.6449
+food,食品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,41.9,25.14,0.0628,50.27,100.0,10,1,0.95,1.6449
+food,食品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,41.9,25.14,0.0628,50.27,100.0,10,1,0.95,1.6449
+food,食品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,41.9,25.14,0.0628,50.27,100.0,10,1,0.95,1.6449
+food,食品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,41.9,25.14,0.0628,50.27,100.0,10,1,0.95,1.6449
+food,食品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,41.9,25.14,0.0628,50.27,100.0,10,1,0.95,1.6449
+home_goods,家居用品,675870cd-1868-4277-aeba-578addec8838,Chicago Midwest Warehouse,265.2,159.12,0.3978,318.24,100.0,10,1,0.95,1.6449
+home_goods,家居用品,9a7f238f-ff0a-4a46-9bc5-b76c045f34f7,Dallas Fulfillment Center,265.2,159.12,0.3978,318.24,100.0,10,1,0.95,1.6449
+home_goods,家居用品,17c4e490-aea6-450e-8341-edd09cb436b7,London Logistics Park,265.2,159.12,0.3978,318.24,100.0,10,1,0.95,1.6449
+home_goods,家居用品,ab993ac2-3403-4413-88ca-adf00cee0973,Munich Distribution Center,265.2,159.12,0.3978,318.24,100.0,10,1,0.95,1.6449
+home_goods,家居用品,414c90e8-1f79-4fac-aa23-cea655b18828,Newark East Coast Depot,265.2,159.12,0.3978,318.24,100.0,10,1,0.95,1.6449

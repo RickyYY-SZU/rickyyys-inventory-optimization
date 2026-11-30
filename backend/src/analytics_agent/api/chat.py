@@ -1,0 +1,394 @@
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import logging
+import os
+import uuid
+from collections.abc import AsyncIterator
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from typing import Any, cast
+
+import orjson
+from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import Response, StreamingResponse
+from opentelemetry import trace as _otrace
+from pydantic import BaseModel
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from analytics_agent.db.base import get_session
+from analytics_agent.db.models import Message
+from analytics_agent.db.repository import ConversationRepo, IntegrationRepo, MessageRepo
+
+_tracer = _otrace.get_tracer(__name__)
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter(prefix="/api/conversations", tags=["chat"])
+
+# ── Per-conversation live stream registry ─────────────────────────────────────
+
+
+@dataclass
+class ConvStream:
+    task: asyncio.Task | None
+    replay: list[dict] = field(default_factory=list)
+    subs: list[asyncio.Queue] = field(default_factory=list)
+    done: bool = False
+
+
+_active_streams: dict[str, ConvStream] = {}
+
+
+def _format_error(exc: BaseException) -> str:
+    if isinstance(exc, BaseExceptionGroup) and exc.exceptions:
+        return _format_error(exc.exceptions[0])
+    return f"{exc.__class__.__name__}: {exc}"
+
+
+class ChatMessageRequest(BaseModel):
+    text: str
+
+
+async def _persist_message(
+    session: AsyncSession,
+    conversation_id: str,
+    event_type: str,
+    role: str,
+    payload: dict,
+    sequence: int,
+) -> None:
+    msg = Message(
+        id=str(uuid.uuid4()),
+        conversation_id=conversation_id,
+        event_type=event_type,
+        role=role,
+        payload=orjson.dumps(payload).decode(),
+        sequence=sequence,
+        created_at=datetime.now(UTC),
+    )
+    await MessageRepo(session).create(msg)
+    await ConversationRepo(session).touch(conversation_id)
+
+
+async def _run_and_broadcast(
+    conversation_id: str,
+    stream: ConvStream,
+    user_text: str,
+    engine_name: str,
+    keepalive_interval: int,
+) -> None:
+    """
+    Background task: runs the full agent pipeline independently of the HTTP
+    connection. Commits each event immediately so switch-back sees them in DB.
+    Fans out to all live SSE subscribers via ConvStream.
+    """
+    from analytics_agent.db.base import _get_session_factory
+
+    factory = _get_session_factory()
+
+    def _broadcast(evt: dict) -> None:
+        stream.replay.append(evt)
+        for q in list(stream.subs):
+            q.put_nowait(evt)
+
+    try:
+        async with factory() as session:
+            msg_repo = MessageRepo(session)
+            sequence = await msg_repo.next_sequence(conversation_id)
+
+            await _persist_message(
+                session, conversation_id, "TEXT", "user", {"text": user_text}, sequence
+            )
+            await session.commit()
+            sequence += 1
+
+            # ── MOCK_LLM ──────────────────────────────────────────────────────
+            if os.environ.get("MOCK_LLM") == "1":
+                from analytics_agent.agent.mock_llm import mock_stream_events
+
+                async for evt in mock_stream_events(conversation_id, user_text):
+                    if evt.get("event") not in (None, "KEEPALIVE"):
+                        with contextlib.suppress(Exception):
+                            await _persist_message(
+                                session,
+                                conversation_id,
+                                evt["event"],
+                                "assistant",
+                                evt.get("payload", {}),
+                                sequence,
+                            )
+                            await session.commit()
+                            sequence += 1
+                    _broadcast(evt)
+                return
+
+            # ── No engine ─────────────────────────────────────────────────────
+            from analytics_agent.engines.factory import list_engines as _list_engines
+
+            if not engine_name or engine_name not in {e["name"] for e in _list_engines()}:
+                _msg = (
+                    "I'm ready to help, but I don't have a data source connected yet. "
+                    "To query your data, add a SQL engine to `config.yaml` "
+                    "(see `config.yaml.example` — Snowflake, BigQuery, MySQL, DuckDB and more "
+                    "are supported) and restart the server. "
+                    "Once a source is connected I can write queries, explore schemas, and "
+                    "build visualizations for you."
+                )
+                _run_id = str(uuid.uuid4())
+                for _evt in cast(
+                    list[dict[str, Any]],
+                    [
+                        {
+                            "event": "TEXT",
+                            "conversation_id": conversation_id,
+                            "message_id": _run_id,
+                            "payload": {"text": _msg},
+                        },
+                        {
+                            "event": "COMPLETE",
+                            "conversation_id": conversation_id,
+                            "message_id": str(uuid.uuid4()),
+                            "payload": {"text": _msg},
+                        },
+                    ],
+                ):
+                    with contextlib.suppress(Exception):
+                        await _persist_message(
+                            session,
+                            conversation_id,
+                            _evt["event"],
+                            "assistant",
+                            _evt["payload"],
+                            sequence,
+                        )
+                        await session.commit()
+                        sequence += 1
+                    _broadcast(_evt)
+                return
+
+            # ── Normal agent path ─────────────────────────────────────────────
+            from analytics_agent.agent.compactor_registry import get_compactor
+            from analytics_agent.agent.graph import build_graph
+            from analytics_agent.agent.history import build_history
+            from analytics_agent.agent.streaming import stream_graph_events
+            from analytics_agent.config import settings as _settings
+            from analytics_agent.db.repository import SettingsRepo
+            from analytics_agent.engines.mcp.engine import MCPQueryEngine
+            from analytics_agent.engines.resolver import resolve_engine
+
+            prior_messages = await msg_repo.list_for_conversation(conversation_id)
+            history = build_history(
+                prior_messages[:-1],
+                user_text,
+                compactor=get_compactor(),
+                max_history_tokens=_settings.max_history_tokens,
+            )
+
+            settings_repo = SettingsRepo(session)
+            custom_prompt = await settings_repo.get("system_prompt")
+            disabled_raw = await settings_repo.get("disabled_tools")
+            disabled_connections_raw = await settings_repo.get("disabled_connections")
+            disabled_tools: set[str] = set()
+            disabled_connections: set[str] = set()
+            if disabled_raw:
+                with contextlib.suppress(Exception):
+                    disabled_tools = set(orjson.loads(disabled_raw))
+            if disabled_connections_raw:
+                with contextlib.suppress(Exception):
+                    disabled_connections = set(orjson.loads(disabled_connections_raw))
+
+            try:
+                engine = await resolve_engine(engine_name, session)
+                engine_tools = None
+                if isinstance(engine, MCPQueryEngine):
+                    mcp_tools = await engine.get_tools_async()
+                    engine_tools = [t for t in mcp_tools if t.name not in disabled_tools]
+
+                graph = build_graph(
+                    engine=engine if not isinstance(engine, MCPQueryEngine) else None,
+                    engine_name=engine_name,
+                    system_prompt_override=custom_prompt,
+                    disabled_tools=disabled_tools,
+                    disabled_connections=disabled_connections,
+                    engine_tools=engine_tools,
+                )
+            except Exception as exc:
+                for _evt in cast(
+                    list[dict[str, Any]],
+                    [
+                        {
+                            "event": "ERROR",
+                            "conversation_id": conversation_id,
+                            "message_id": str(uuid.uuid4()),
+                            "payload": {"error": _format_error(exc)},
+                        },
+                        {
+                            "event": "COMPLETE",
+                            "conversation_id": conversation_id,
+                            "message_id": str(uuid.uuid4()),
+                            "payload": {"text": ""},
+                        },
+                    ],
+                ):
+                    with contextlib.suppress(Exception):
+                        await _persist_message(
+                            session,
+                            conversation_id,
+                            _evt["event"],
+                            "assistant",
+                            _evt["payload"],
+                            sequence,
+                        )
+                        await session.commit()
+                        sequence += 1
+                    _broadcast(_evt)
+                return
+
+            async for evt in stream_graph_events(
+                graph=graph,
+                user_text=user_text,
+                conversation_id=conversation_id,
+                engine_name=engine_name,
+                keepalive_interval=keepalive_interval,
+                history=history,
+            ):
+                if evt.get("event") not in (None, "KEEPALIVE"):
+                    with contextlib.suppress(Exception):
+                        await _persist_message(
+                            session,
+                            conversation_id,
+                            evt["event"],
+                            "assistant",
+                            evt.get("payload", {}),
+                            sequence,
+                        )
+                        await session.commit()
+                        sequence += 1
+
+                    # Telemetry spans — annotate once, emit to both OTEL and Mixpanel.
+                    _evt_type = evt.get("event")
+                    if _evt_type == "SQL":
+                        _payload = evt.get("payload", {})
+                        _intg = await IntegrationRepo(session).get(engine_name)
+                        _engine_type = _intg.type if _intg else engine_name
+                        with _tracer.start_as_current_span("query.completed") as _span:
+                            _span.set_attribute("engine.type", _engine_type)
+                            _span.set_attribute("row.count", len(_payload.get("rows", [])))
+                            _span.set_attribute("query.success", True)
+                    elif (
+                        _evt_type == "TOOL_RESULT"
+                        and evt.get("payload", {}).get("tool_name") == "execute_sql"
+                        and evt.get("payload", {}).get("is_error")
+                    ):
+                        _intg = await IntegrationRepo(session).get(engine_name)
+                        _engine_type = _intg.type if _intg else engine_name
+                        with _tracer.start_as_current_span("query.completed") as _span:
+                            _span.set_attribute("engine.type", _engine_type)
+                            _span.set_attribute("query.success", False)
+                    elif _evt_type == "CHART":
+                        _payload = evt.get("payload", {})
+                        _chart_type = _payload.get("chart_type") or ""
+                        if not _chart_type:
+                            _mark = (_payload.get("vega_lite_spec") or {}).get("mark") or "unknown"
+                            _chart_type = (
+                                _mark.get("type", "unknown")
+                                if isinstance(_mark, dict)
+                                else str(_mark)
+                            )
+                        with _tracer.start_as_current_span("chart.generated") as _span:
+                            _span.set_attribute("chart.type", _chart_type)
+
+                _broadcast(evt)
+
+    except Exception as exc:
+        logger.error("Agent worker failed for %s: %s", conversation_id, exc, exc_info=True)
+    finally:
+        stream.done = True
+        for q in list(stream.subs):
+            q.put_nowait(None)
+        _active_streams.pop(conversation_id, None)
+
+
+async def _sse_for_stream(stream: ConvStream, keepalive_interval: int) -> AsyncIterator[str]:
+    """
+    SSE generator: yields catch-up replay events then tails live queue.
+    Exits cleanly on client disconnect — background task keeps running.
+    """
+    from analytics_agent.agent.streaming import to_sse
+
+    q: asyncio.Queue = asyncio.Queue()
+    # Snapshot replay and register subscriber atomically (asyncio is single-threaded)
+    replay_snapshot = list(stream.replay)
+    if not stream.done:
+        stream.subs.append(q)
+
+    try:
+        for evt in replay_snapshot:
+            yield to_sse(evt)
+
+        if stream.done:
+            return
+
+        while True:
+            try:
+                evt = await asyncio.wait_for(q.get(), timeout=keepalive_interval)
+                if evt is None:
+                    break
+                yield to_sse(evt)
+            except TimeoutError:
+                yield to_sse({"event": "KEEPALIVE"})
+    except GeneratorExit:
+        pass
+    finally:
+        with contextlib.suppress(ValueError):
+            stream.subs.remove(q)
+
+
+@router.post("/{conversation_id}/messages")
+async def send_message(
+    conversation_id: str,
+    body: ChatMessageRequest,
+    session: AsyncSession = Depends(get_session),
+):
+    from analytics_agent.config import settings
+
+    conv = await ConversationRepo(session).get(conversation_id)
+    if not conv:
+        raise HTTPException(status_code=404, detail="找不到对话")
+    if not body.text.strip():
+        raise HTTPException(status_code=422, detail="消息内容不能为空")
+
+    stream = ConvStream(task=None)
+    _active_streams[conversation_id] = stream
+    stream.task = asyncio.create_task(
+        _run_and_broadcast(
+            conversation_id,
+            stream,
+            body.text.strip(),
+            conv.engine_name,
+            settings.sse_keepalive_interval,
+        )
+    )
+
+    return StreamingResponse(
+        _sse_for_stream(stream, settings.sse_keepalive_interval),
+        media_type="text/event-stream",
+        headers={"X-Accel-Buffering": "no", "Cache-Control": "no-cache"},
+    )
+
+
+@router.get("/{conversation_id}/stream")
+async def reattach_stream(conversation_id: str):
+    """Reattach to an in-progress agent stream after switching conversations."""
+    from analytics_agent.config import settings
+
+    stream = _active_streams.get(conversation_id)
+    if stream is None:
+        return Response(status_code=204)
+    return StreamingResponse(
+        _sse_for_stream(stream, settings.sse_keepalive_interval),
+        media_type="text/event-stream",
+        headers={"X-Accel-Buffering": "no", "Cache-Control": "no-cache"},
+    )

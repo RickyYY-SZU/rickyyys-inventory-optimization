@@ -1,0 +1,18 @@
+{
+  "generated_at_utc": "2026-11-30T10:10:58.763043+00:00",
+  "scenario": "simulated_inventory_from_order_demand",
+  "demand_source": "data-planning order-derived weekly demand",
+  "source_database": "data/demo/fiction-retail.db",
+  "inventory_design": {
+    "initial_coverage_weeks": 2.0,
+    "safety_stock_rule": "ceil(1.6449 * stdev(last 13 weekly demand values))",
+    "reserved_units": 0,
+    "capacity_rule": "initial inventory + average weekly demand * (planning horizon + lead time + extra weeks)",
+    "planning_horizon_weeks": 4,
+    "lead_time_weeks": 1,
+    "capacity_extra_weeks": 2
+  },
+  "series_count": 30,
+  "warehouse_count": 5,
+  "notice": "Only inventory and capacity are simulated. Demand history and costs remain the compact order-derived planning dataset."
+}
