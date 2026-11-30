@@ -52,7 +52,7 @@ test.describe("stream — conversation-switch isolation", () => {
 
     // Activate Conversation A
     await convAItem.click();
-    await expect(page.getByPlaceholder("Ask about your data…")).toBeVisible();
+    await expect(page.getByPlaceholder("询问你的数据…")).toBeVisible();
 
     // Arm a request watcher BEFORE triggering the send so we can confirm the
     // SSE request is in-flight (real HTTP connection open, chunks arriving) before
@@ -64,7 +64,7 @@ test.describe("stream — conversation-switch isolation", () => {
     );
 
     // Send — the real backend starts streaming 80ms-spaced TEXT chunks
-    await page.getByPlaceholder("Ask about your data…").fill("test question");
+    await page.getByPlaceholder("询问你的数据…").fill("test question");
     await page.keyboard.press("Enter");
 
     // Ensure the SSE connection is established before switching
@@ -76,7 +76,7 @@ test.describe("stream — conversation-switch isolation", () => {
 
     // Conv B is empty — the empty-state placeholder must appear
     await expect(
-      page.getByText("Ask a question about your data")
+      page.getByText("输入一个关于数据的问题")
     ).toBeVisible({ timeout: 3000 });
 
     // Wait for the full mock stream to complete (8 chunks × 80ms = 640ms) plus
@@ -88,7 +88,7 @@ test.describe("stream — conversation-switch isolation", () => {
     await expect(page.getByText("MOCK_LLM", { exact: false })).not.toBeVisible();
 
     // 2. Empty state still showing — no messages were injected into Conv B
-    await expect(page.getByText("Ask a question about your data")).toBeVisible();
+    await expect(page.getByText("输入一个关于数据的问题")).toBeVisible();
 
     // 3. The #chat-messages container (rendered only when messages.length > 0) must
     //    be absent — the strongest structural signal that Conv B has no messages.

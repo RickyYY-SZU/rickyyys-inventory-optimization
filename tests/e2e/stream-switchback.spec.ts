@@ -42,7 +42,7 @@ test.describe("stream — switch-back shows full response", () => {
 
     // Activate Conv A and send a message
     await convAItem.click();
-    await expect(page.getByPlaceholder("Ask about your data…")).toBeVisible();
+    await expect(page.getByPlaceholder("询问你的数据…")).toBeVisible();
 
     const streamRequestPromise = page.waitForRequest(
       (req) =>
@@ -50,7 +50,7 @@ test.describe("stream — switch-back shows full response", () => {
         req.method() === "POST"
     );
 
-    await page.getByPlaceholder("Ask about your data…").fill("test question");
+    await page.getByPlaceholder("询问你的数据…").fill("test question");
     await page.keyboard.press("Enter");
 
     // Confirm SSE connection is live before switching
@@ -59,7 +59,7 @@ test.describe("stream — switch-back shows full response", () => {
     // Switch away mid-stream — aborts the client-side SSE reader,
     // but the backend task keeps running (the fix).
     await convBItem.click();
-    await expect(page.getByText("Ask a question about your data")).toBeVisible({
+    await expect(page.getByText("输入一个关于数据的问题")).toBeVisible({
       timeout: 3000,
     });
 

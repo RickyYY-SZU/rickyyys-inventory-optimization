@@ -18,12 +18,12 @@ test("session token badge appears in status bar after a simple response", async 
 
   // Hover to show breakdown tooltip
   await sessionBadge.hover();
-  await expect(page.locator("text=Input").first()).toBeVisible({ timeout: 3_000 });
-  await expect(page.locator("text=Output").first()).toBeVisible();
-  await expect(page.locator("text=Total").first()).toBeVisible();
+  await expect(page.locator("text=输入").first()).toBeVisible({ timeout: 3_000 });
+  await expect(page.locator("text=输出").first()).toBeVisible();
+  await expect(page.locator("text=总计").first()).toBeVisible();
 
   // Simple greeting should NOT trigger an AgentWorkBlock (no tool calls)
-  await expect(page.locator("text=/Worked for/")).not.toBeVisible();
+  await expect(page.locator("text=/用时/")).not.toBeVisible();
 });
 
 test("AgentWorkBlock appears and collapses for tool-using queries", async ({ page }) => {
@@ -36,19 +36,19 @@ test("AgentWorkBlock appears and collapses for tool-using queries", async ({ pag
   await input.fill("What data do we have available?");
   await input.press("Enter");
 
-  // Work block should appear — either "Working" (during stream) or "Worked for" (after).
+  // Work block should appear — either "正在处理" (during stream) or "用时" (after).
   // The "Working" transient state lasts only ~320ms with the mock LLM (4 events × 80ms)
   // and may be missed on slow CI. We accept either state here and verify the final
   // collapsed state below.
-  const workBlockAny = page.locator("button", { hasText: /Working|Worked for/ });
+  const workBlockAny = page.locator("button", { hasText: /正在处理|用时/ });
   await expect(workBlockAny).toBeVisible({ timeout: 30_000 });
 
-  // After the response completes, it auto-collapses to "Worked for Xs · N tool calls"
-  const workBlockHeader = page.locator("button", { hasText: /Worked for/ });
+  // After the response completes, it auto-collapses to "用时 X 秒 · N 次工具调用"
+  const workBlockHeader = page.locator("button", { hasText: /用时/ });
   await expect(workBlockHeader).toBeVisible({ timeout: 60_000 });
 
   // Collapsed header should show tool call count
-  await expect(workBlockHeader).toContainText(/tool call/);
+  await expect(workBlockHeader).toContainText(/次工具调用/);
 
   // Token counts appear in the collapsed header (right side)
   const workBlockTokens = page.locator("span.font-mono", { hasText: /↑/ }).first();

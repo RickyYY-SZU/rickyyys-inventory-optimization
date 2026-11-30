@@ -84,7 +84,7 @@ test("Settings button shows amber dot when update is available", async ({ page }
   await gotoApp(page);
 
   // The dot renders as a bg-amber-500 span inside the Settings button
-  const settingsBtn = page.locator("button[title='Settings — update available']");
+  const settingsBtn = page.locator("button[title='设置 — 有可用更新']");
   await expect(settingsBtn).toBeVisible({ timeout: 5_000 });
   await expect(settingsBtn.locator(".bg-amber-500")).toBeVisible();
 });
@@ -97,8 +97,8 @@ test("Settings button has no dot when up to date", async ({ page }) => {
   });
   await gotoApp(page);
 
-  await expect(page.locator("button[title='Settings']")).toBeVisible({ timeout: 5_000 });
-  await expect(page.locator("button[title='Settings — update available']")).not.toBeVisible();
+  await expect(page.locator("button[title='设置']")).toBeVisible({ timeout: 5_000 });
+  await expect(page.locator("button[title='设置 — 有可用更新']")).not.toBeVisible();
 });
 
 // ---------------------------------------------------------------------------
@@ -114,12 +114,12 @@ test("clicking Settings opens About tab when update is available", async ({ page
   await mockReleasesEndpoint(page);
   await gotoApp(page);
 
-  await page.locator("button[title='Settings — update available']").click();
+  await page.locator("button[title='设置 — 有可用更新']").click();
 
   // About section header should be visible
-  await expect(page.locator("h2", { hasText: "About" })).toBeVisible({ timeout: 5_000 });
+  await expect(page.locator("h2", { hasText: "关于" })).toBeVisible({ timeout: 5_000 });
   // Connections section should NOT be the active view
-  await expect(page.locator("h2", { hasText: "Connections" })).not.toBeVisible();
+  await expect(page.locator("h2", { hasText: "连接" })).not.toBeVisible();
 });
 
 test("clicking Settings opens Connections tab when up to date", async ({ page }) => {
@@ -130,9 +130,9 @@ test("clicking Settings opens Connections tab when up to date", async ({ page })
   });
   await gotoApp(page);
 
-  await page.locator("button[title='Settings']").click();
+  await page.locator("button[title='设置']").click();
 
-  await expect(page.locator("h2", { hasText: "Connections" })).toBeVisible({ timeout: 5_000 });
+  await expect(page.locator("h2", { hasText: "连接" })).toBeVisible({ timeout: 5_000 });
 });
 
 // ---------------------------------------------------------------------------
@@ -148,13 +148,13 @@ test("About tab shows installed and latest version", async ({ page }) => {
   await mockReleasesEndpoint(page);
   await gotoApp(page);
 
-  await page.locator("button[title='Settings — update available']").click();
+  await page.locator("button[title='设置 — 有可用更新']").click();
 
   await expect(page.locator("code", { hasText: "0.2.2" })).toBeVisible({ timeout: 5_000 });
   await expect(page.locator("code", { hasText: "0.3.0" })).toBeVisible();
 });
 
-test("About tab shows update CTA button when update is available", async ({ page }) => {
+test("About tab shows update notice when update is available", async ({ page }) => {
   await mockVersionEndpoint(page, {
     currentVersion: "0.2.2",
     latestVersion: "0.3.0",
@@ -163,9 +163,9 @@ test("About tab shows update CTA button when update is available", async ({ page
   await mockReleasesEndpoint(page);
   await gotoApp(page);
 
-  await page.locator("button[title='Settings — update available']").click();
+  await page.locator("button[title='设置 — 有可用更新']").click();
 
-  await expect(page.getByRole("link", { name: /Release notes/ })).toBeVisible({ timeout: 5_000 });
+  await expect(page.getByText("有新版本可用")).toBeVisible({ timeout: 5_000 });
 });
 
 test("About tab shows up-to-date indicator when current", async ({ page }) => {
@@ -177,11 +177,11 @@ test("About tab shows up-to-date indicator when current", async ({ page }) => {
   await mockReleasesEndpoint(page);
   await gotoApp(page);
 
-  await page.locator("button[title='Settings']").click();
-  await page.locator("button", { hasText: "About" }).click();
+  await page.locator("button[title='设置']").click();
+  await page.locator("button", { hasText: "关于" }).click();
 
-  await expect(page.locator("text=You're up to date")).toBeVisible({ timeout: 5_000 });
-  await expect(page.getByRole("link", { name: /Release notes/ })).not.toBeVisible();
+  await expect(page.locator("text=当前已是最新版本")).toBeVisible({ timeout: 5_000 });
+  await expect(page.getByText("有新版本可用")).not.toBeVisible();
 });
 
 // ---------------------------------------------------------------------------
@@ -197,7 +197,7 @@ test("About tab renders release cards from /api/releases", async ({ page }) => {
   await mockReleasesEndpoint(page);
   await gotoApp(page);
 
-  await page.locator("button[title='Settings — update available']").click();
+  await page.locator("button[title='设置 — 有可用更新']").click();
 
   await expect(page.locator("text=v0.3.0")).toBeVisible({ timeout: 5_000 });
   await expect(page.locator("text=v0.2.2")).toBeVisible();
@@ -212,10 +212,10 @@ test("installed release card is badged and auto-expanded", async ({ page }) => {
   await mockReleasesEndpoint(page);
   await gotoApp(page);
 
-  await page.locator("button[title='Settings — update available']").click();
+  await page.locator("button[title='设置 — 有可用更新']").click();
 
   // The v0.2.2 card (installed) should show the "installed" badge
-  await expect(page.locator("span.font-medium", { hasText: /^installed$/ })).toBeVisible({ timeout: 5_000 });
+  await expect(page.locator("span.font-medium", { hasText: /^已安装$/ })).toBeVisible({ timeout: 5_000 });
 
   // And its body should already be expanded (auto-expanded for installed release)
   await expect(page.locator("text=Stability improvements")).toBeVisible();
@@ -230,7 +230,7 @@ test("release card expands on click and chevron rotates", async ({ page }) => {
   await mockReleasesEndpoint(page);
   await gotoApp(page);
 
-  await page.locator("button[title='Settings — update available']").click();
+  await page.locator("button[title='设置 — 有可用更新']").click();
   await expect(page.locator("text=v0.3.0")).toBeVisible({ timeout: 5_000 });
 
   // v0.3.0 is not the installed version so it starts collapsed
@@ -259,11 +259,11 @@ test("About tab shows empty-state message when releases unavailable", async ({ p
   await mockReleasesEndpoint(page, []); // empty — simulates airgapped / GitHub down
   await gotoApp(page);
 
-  await page.locator("button[title='Settings']").click();
-  await page.locator("button", { hasText: "About" }).click();
+  await page.locator("button[title='设置']").click();
+  await page.locator("button", { hasText: "关于" }).click();
 
   await expect(
-    page.locator("text=Could not load release notes")
+    page.locator("text=当前没有可用的在线更新日志")
   ).toBeVisible({ timeout: 5_000 });
 });
 
@@ -283,10 +283,10 @@ test("About tab shows latest_version unavailable when airgapped", async ({ page 
   await mockReleasesEndpoint(page, []);
   await gotoApp(page);
 
-  await page.locator("button[title='Settings']").click();
-  await page.locator("button", { hasText: "About" }).click();
+  await page.locator("button[title='设置']").click();
+  await page.locator("button", { hasText: "关于" }).click();
 
-  await expect(page.locator("text=unavailable")).toBeVisible({ timeout: 5_000 });
+  await expect(page.locator("text=暂不可用")).toBeVisible({ timeout: 5_000 });
 });
 
 // ---------------------------------------------------------------------------
@@ -310,13 +310,13 @@ test("refresh button re-fetches version info", async ({ page }) => {
   await mockReleasesEndpoint(page);
   await gotoApp(page);
 
-  await page.locator("button[title='Settings']").click();
-  await page.locator("button", { hasText: "About" }).click();
+  await page.locator("button[title='设置']").click();
+  await page.locator("button", { hasText: "关于" }).click();
 
   const countBefore = callCount;
   // Start listening before clicking so we don't miss the response
   const responsePromise = page.waitForResponse("/api/version");
-  await page.locator("button[title='Check for updates']").click();
+  await page.locator("button[title='检查更新']").click();
   await responsePromise;
   expect(callCount).toBeGreaterThan(countBefore);
 });
@@ -333,9 +333,9 @@ test("About is the first item in the Settings nav", async ({ page }) => {
   });
   await gotoApp(page);
 
-  await page.locator("button[title='Settings']").click();
+  await page.locator("button[title='设置']").click();
 
   // Get all nav buttons inside the Settings nav
   const navButtons = page.locator("nav button");
-  await expect(navButtons.first()).toContainText("About", { timeout: 5_000 });
+  await expect(navButtons.first()).toContainText("关于", { timeout: 5_000 });
 });
