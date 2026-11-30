@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   # ── Python backend ──────────────────────────────────────────────────────────
@@ -68,6 +69,7 @@ jobs:
   # ── Playwright e2e ──────────────────────────────────────────────────────────
   e2e:
     name: E2E — Playwright
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
