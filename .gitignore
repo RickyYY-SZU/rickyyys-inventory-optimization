@@ -45,6 +45,7 @@ tests/e2e/*.local.config.ts
 analytics-agent-source/
 AGENTS.md
 CLAUDE.md
+01简历/
 
 # Temporary files
 *.tmp
