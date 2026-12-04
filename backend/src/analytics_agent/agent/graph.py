@@ -50,6 +50,7 @@ def build_graph(
     from analytics_agent.agent.chart_tool import create_chart
     from analytics_agent.planning.tools import get_planning_tools
 
+    is_mcp = engine_tools is not None
     # Engine tools — MCP data sources supply pre-built tools; native engines use QueryEngine
     if engine_tools is not None:
         engine_tools = [t for t in engine_tools if t.name not in disabled]
@@ -129,7 +130,10 @@ def build_graph(
     graph = StateGraph(AgentState)
     graph.add_node("agent", react_agent)
     graph.add_node("chart", chart_node)
-    graph.add_edge(START, "agent")
+    from analytics_agent.agent.advanced_graph import is_complex, make_advanced_node
+    graph.add_node("advanced", make_advanced_node(llm, all_tools, engine_name, mcp=is_mcp))
+    graph.add_conditional_edges(START, lambda state: "advanced" if is_complex(state.get("user_question", "")) else "agent", {"advanced": "advanced", "agent": "agent"})
+    graph.add_edge("advanced", END)
     graph.add_conditional_edges(
         "agent",
         _route_after_agent,

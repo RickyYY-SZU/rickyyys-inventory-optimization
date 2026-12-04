@@ -6,7 +6,9 @@ import orjson
 from langchain_core.tools import BaseTool, tool
 
 from analytics_agent.planning.data import dataset_available
-from analytics_agent.planning.forecast import forecast_demand as _forecast_demand
+from analytics_agent.planning.probabilistic import probability_forecast as _forecast_demand
+from analytics_agent.planning.stochastic import risk_optimize
+from analytics_agent.planning.lineage import require_actual_inventory
 from analytics_agent.planning.optimization import optimize_inventory as _optimize_inventory
 
 
@@ -30,7 +32,7 @@ async def forecast_demand(
     service_level: float = 0.95,
     scenario: str = "actual",
 ) -> str:
-    """Forecast weekly demand with Statsmodels ETS.
+    """Forecast weekly demand with rolling model selection and calibrated intervals.
 
     Use this for future demand questions, forecast charts, or as the first step
     of inventory planning. Categories can be English IDs or Chinese names.
@@ -40,8 +42,8 @@ async def forecast_demand(
         category: category ID/name, comma-separated list, or blank for all.
         warehouse: warehouse ID/name/city, comma-separated list, or blank for all.
         horizon_weeks: forecast horizon from 1 to 12 weeks.
-        service_level: target service level used for safety stock, e.g. 0.95.
-        scenario: actual or sim. Demand is the same; sim targets the simulated inventory set.
+        service_level: nominal two-sided prediction interval coverage, e.g. 0.95.
+        scenario: actual or sim. See lineage for the actual declared inventory kind; demand history can be shared.
     """
     if error := _dataset_error(scenario):
         return _json({"error": error})
@@ -66,6 +68,8 @@ async def optimize_inventory(
     horizon_weeks: int = 4,
     service_level: float = 0.95,
     target_weeks_of_supply: int = 8,
+    mode: str = "auto",
+    risk_weight: float = 0.5,
 ) -> str:
     """Create a simulated integer weekly replenishment plan with Google OR-Tools.
 
@@ -82,19 +86,25 @@ async def optimize_inventory(
         horizon_weeks: planning horizon from 1 to 12 weeks.
         service_level: minimum service level, e.g. 0.95.
         target_weeks_of_supply: healthy target inventory coverage, default 8 weeks.
+        mode: auto, deterministic hard-constraint model, or stochastic risk-aware.
+        risk_weight: CVaR objective weight, 0 to 5.
     """
     if error := _dataset_error("sim"):
         return _json({"error": error})
     try:
+        if mode not in {"auto", "deterministic", "stochastic"}:
+            raise ValueError("Unknown optimization mode")
+        if mode == "auto":
+            forecast = await asyncio.to_thread(_forecast_demand, category, warehouse, horizon_weeks, service_level, "sim")
+            mode = forecast["risk_route"]
         result = await asyncio.to_thread(
-            _optimize_inventory,
-            category=category,
-            warehouse=warehouse,
-            horizon_weeks=horizon_weeks,
-            service_level=service_level,
-            target_weeks_of_supply=target_weeks_of_supply,
-            scenario="sim",
+            risk_optimize, category, warehouse, horizon_weeks, service_level, "sim",
+            scenario_count=8 if mode == "stochastic" else 1,
+            risk_weight=risk_weight if mode == "stochastic" else 0.0,
         )
+        result["routing_mode"] = mode
+        result["target_weeks_of_supply"] = target_weeks_of_supply
+        result["target_coverage_note"] = "Target weeks is advisory; service and modeled end-of-week capacity are hard constraints."
         return _json(result)
     except Exception as exc:
         return _json({"error": f"库存优化失败：{exc}"})
@@ -121,6 +131,7 @@ async def analyze_inventory_health(
     if error := _dataset_error("actual"):
         return _json({"error": error})
     try:
+        lineage = require_actual_inventory()
         result = await asyncio.to_thread(
             _optimize_inventory,
             category=category,
@@ -134,6 +145,7 @@ async def analyze_inventory_health(
         return _json(
             {
                 "scenario": "actual",
+                "lineage": lineage,
                 "method": result.get("method"),
                 "status": result.get("status"),
                 "target_weeks_of_supply": result.get("target_weeks_of_supply"),

@@ -47,6 +47,7 @@ async def stream_graph_events(
     engine_name: str,
     keepalive_interval: int = 15,
     history: list | None = None,
+    execution_id: str | None = None,
 ) -> AsyncIterator[dict]:
     """
     Yield event dicts from the LangGraph graph.
@@ -61,6 +62,7 @@ async def stream_graph_events(
         "conversation_id": conversation_id,
         "engine_name": engine_name,
         "user_question": user_text,
+        "execution_id": execution_id or str(uuid.uuid4()),
     }
 
     pending_sql: dict[str, str] = {}
@@ -81,7 +83,7 @@ async def stream_graph_events(
             node: str = event.get("metadata", {}).get("langgraph_node", "")
 
             # ── TEXT ──
-            if event_type == "on_chat_model_stream" and node not in ("chart", ""):
+            if event_type == "on_chat_model_stream" and node not in ("chart", "advanced", ""):
                 chunk = data.get("chunk")
                 if chunk is None:
                     continue
@@ -275,6 +277,11 @@ async def stream_graph_events(
             "message_id": str(uuid.uuid4()),
             "payload": {"error": str(exc)},
         }
+
+    # Advanced reports are rendered from verified artifacts, not internal LLM streams.
+    if final_state.get("advanced_report"):
+        final_text_parts[:] = [final_state["advanced_report"]]
+        yield {"event":"TEXT","conversation_id":conversation_id,"message_id":str(uuid.uuid4()),"payload":{"text":final_state["advanced_report"]}}
 
     # Emit CHART if chart_node populated pending_chart
     # Emit CHART from chart_node state (SQL-path charts)

@@ -225,7 +225,7 @@ class Settings(BaseSettings):
         path = Path(self.engines_config)
         if not path.exists():
             return AnalyticsAgentYamlConfig()
-        raw = path.read_text()
+        raw = path.read_text(encoding="utf-8")
         raw = re.sub(r"\$\{(\w+)\}", lambda m: os.environ.get(m.group(1), ""), raw)
         data = yaml.safe_load(raw) or {}
         return AnalyticsAgentYamlConfig.model_validate(data)

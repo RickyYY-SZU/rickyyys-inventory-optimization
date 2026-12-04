@@ -971,8 +971,8 @@ def _upsert_env_vars(path: pathlib.Path, fields: dict[str, str]) -> None:
     import re
 
     if not path.exists():
-        path.write_text("")
-    content = path.read_text()
+        path.write_text("", encoding="utf-8")
+    content = path.read_text(encoding="utf-8")
 
     def _format(value: str) -> str:
         escaped = value.replace("\\", "\\\\").replace('"', '\\"')
@@ -994,7 +994,7 @@ def _upsert_env_vars(path: pathlib.Path, fields: dict[str, str]) -> None:
             content = pattern.sub(_replace, content)
         else:
             content = content.rstrip("\n") + f"\n{new_line}\n"
-    path.write_text(content)
+    path.write_text(content, encoding="utf-8")
 
 
 def _find_env_file() -> pathlib.Path:

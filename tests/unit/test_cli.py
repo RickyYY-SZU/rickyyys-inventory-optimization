@@ -55,12 +55,11 @@ def test_cli_bootstrap_runs_all_steps_idempotent(sqlite_db, monkeypatch):
 def test_cli_bootstrap_fails_fast_on_migration_error(monkeypatch, tmp_path):
     """If migrate fails, the umbrella command must exit non-zero."""
     _chdir_repo_root(monkeypatch)
-    # Point at an unwritable directory to break sqlite mkdir
-    bad_url = "sqlite+aiosqlite:////this/path/does/not/exist/test.db"
-    monkeypatch.setenv("DATABASE_URL", bad_url)
-    from analytics_agent import config as _config
 
-    monkeypatch.setattr(_config.settings, "database_url", bad_url)
+    def fail_migration() -> None:
+        raise RuntimeError("migration failed")
+
+    monkeypatch.setattr(cli_module.bootstrap, "run_migrations", fail_migration)
 
     result = CliRunner().invoke(cli, ["bootstrap"], catch_exceptions=True)
     assert result.exit_code != 0

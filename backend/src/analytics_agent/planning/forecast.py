@@ -84,7 +84,10 @@ def forecast_demand(
 
     categories = resolve_categories(category, scenario)
     warehouse_ids = resolve_warehouses(warehouse, scenario)
+    from analytics_agent.planning.lineage import dataset_identity
+
     cache_key = (
+        dataset_identity(scenario)["dataset_version"],
         tuple(categories),
         tuple(warehouse_ids),
         horizon,

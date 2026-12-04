@@ -49,6 +49,7 @@ def _format_error(exc: BaseException) -> str:
 
 class ChatMessageRequest(BaseModel):
     text: str
+    resume_execution_id: str | None = None
 
 
 async def _persist_message(
@@ -78,6 +79,7 @@ async def _run_and_broadcast(
     user_text: str,
     engine_name: str,
     keepalive_interval: int,
+    resume_execution_id: str | None = None,
 ) -> None:
     """
     Background task: runs the full agent pipeline independently of the HTTP
@@ -253,6 +255,7 @@ async def _run_and_broadcast(
                 engine_name=engine_name,
                 keepalive_interval=keepalive_interval,
                 history=history,
+                execution_id=resume_execution_id or prior_messages[-1].id,
             ):
                 if evt.get("event") not in (None, "KEEPALIVE"):
                     with contextlib.suppress(Exception):
@@ -360,6 +363,12 @@ async def send_message(
     if not body.text.strip():
         raise HTTPException(status_code=422, detail="消息内容不能为空")
 
+    if conversation_id in _active_streams:
+        raise HTTPException(status_code=409, detail="该会话已有任务运行")
+    if body.resume_execution_id:
+        old = await session.get(Message, body.resume_execution_id)
+        if not old or old.conversation_id != conversation_id or old.role != "user" or orjson.loads(old.payload).get("text") != body.text.strip():
+            raise HTTPException(status_code=400, detail="只能恢复本会话同一条用户任务")
     stream = ConvStream(task=None)
     _active_streams[conversation_id] = stream
     stream.task = asyncio.create_task(
@@ -369,6 +378,7 @@ async def send_message(
             body.text.strip(),
             conv.engine_name,
             settings.sse_keepalive_interval,
+            body.resume_execution_id,
         )
     )
 

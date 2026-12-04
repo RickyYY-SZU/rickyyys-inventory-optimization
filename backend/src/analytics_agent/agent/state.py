@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, NotRequired
 
 from langchain.agents.middleware.types import AgentState as _LangChainAgentState
 
@@ -11,3 +11,6 @@ class AgentState(_LangChainAgentState[None]):
     conversation_id: str
     engine_name: str
     user_question: str
+
+    advanced_report: NotRequired[str]
+    execution_id: NotRequired[str]

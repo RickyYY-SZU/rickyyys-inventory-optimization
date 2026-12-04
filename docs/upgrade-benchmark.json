@@ -1,0 +1,19 @@
+{
+  "baseline": {
+    "points": 120,
+    "actual_total": 11277,
+    "forecast_total": 9977,
+    "wape": 0.178948,
+    "coverage": 0.641667,
+    "mean_interval_width": 38.3333
+  },
+  "upgrade": {
+    "points": 120,
+    "actual_total": 11277,
+    "forecast_total": 9929,
+    "wape": 0.185688,
+    "coverage": 0.933333,
+    "mean_interval_width": 80.2917
+  },
+  "caveat": "Existing holdout already inspected; not an independent final evaluation. Baseline uses nominal normal interval, upgraded interval uses nominal 95%."
+}

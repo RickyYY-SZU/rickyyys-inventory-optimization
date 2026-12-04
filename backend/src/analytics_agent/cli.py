@@ -19,6 +19,15 @@ from analytics_agent import bootstrap
 @click.version_option(package_name="analytics-agent")
 def cli() -> None:
     """Analytics-agent admin CLI."""
+    # Native Windows consoles often use a legacy code page (for example GBK).
+    # Decorative status glyphs must not make otherwise successful commands fail.
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(errors="replace")
+            except (AttributeError, ValueError):
+                pass
     logging.basicConfig(
         level=logging.INFO,
         format="%(levelname)s [%(name)s] %(message)s",

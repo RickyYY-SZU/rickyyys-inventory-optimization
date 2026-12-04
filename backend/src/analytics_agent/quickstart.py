@@ -99,14 +99,14 @@ def _write_env(path: Path, updates: dict[str, str]) -> None:
     """Merge updates into an existing .env file (or create it)."""
     existing: dict[str, str] = {}
     if path.exists():
-        for line in path.read_text().splitlines():
+        for line in path.read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 k, _, v = line.partition("=")
                 existing[k.strip()] = v.strip()
     existing.update(updates)
     lines = [f"{k}={v}" for k, v in existing.items()]
-    path.write_text("\n".join(lines) + "\n")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def _write_config_yaml(path: Path, engine_type: str, engine_name: str) -> None:
@@ -116,7 +116,7 @@ def _write_config_yaml(path: Path, engine_type: str, engine_name: str) -> None:
     existing: dict[str, Any] = {}
     if path.exists():
         try:
-            existing = yaml.safe_load(path.read_text()) or {}
+            existing = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         except Exception:
             pass
 
@@ -133,7 +133,10 @@ def _write_config_yaml(path: Path, engine_type: str, engine_name: str) -> None:
     existing["engines"] = engines
 
     # Preserve other configuration fields
-    path.write_text(yaml.dump(existing, default_flow_style=False, sort_keys=False))
+    path.write_text(
+        yaml.dump(existing, default_flow_style=False, sort_keys=False),
+        encoding="utf-8",
+    )
 
 
 # ── PID / server management ────────────────────────────────────────────────────
@@ -161,7 +164,7 @@ def read_pid() -> int | None:
     if not pf.exists():
         return None
     try:
-        pid = int(pf.read_text().split(":")[0].strip())
+        pid = int(pf.read_text(encoding="utf-8").split(":")[0].strip())
     except ValueError:
         return None
     if _is_running(pid):
@@ -176,7 +179,7 @@ def read_port() -> int:
     pf = _pid_file()
     if not pf.exists():
         return 8100
-    parts = pf.read_text().strip().split(":")
+    parts = pf.read_text(encoding="utf-8").strip().split(":")
     if len(parts) == 2:
         try:
             return int(parts[1])
@@ -207,7 +210,7 @@ def start_server(port: int = 8100) -> int:
     env = os.environ.copy()
     env["ANALYTICS_AGENT_CONFIG_DIR"] = str(config_dir)
 
-    with open(log_path, "a") as log_fh:
+    with open(log_path, "a", encoding="utf-8") as log_fh:
         proc = subprocess.Popen(
             [
                 sys.executable,
@@ -225,7 +228,7 @@ def start_server(port: int = 8100) -> int:
             start_new_session=True,
         )
 
-    _pid_file().write_text(f"{proc.pid}:{port}")
+    _pid_file().write_text(f"{proc.pid}:{port}", encoding="utf-8")
     return proc.pid
 
 
@@ -290,7 +293,7 @@ def run_wizard(port: int = 8100, reconfigure: bool = False) -> None:
     (config_dir / "data").mkdir(parents=True, exist_ok=True)
     # Touch .env so subsequent runs detect an existing config.
     if not env_path.exists():
-        env_path.write_text("")
+        env_path.write_text("", encoding="utf-8")
     click.echo(f"  ✓ Config directory: {config_dir}/")
 
     _bootstrap_and_launch(config_dir, port)
@@ -319,7 +322,7 @@ def _bootstrap_and_launch(config_dir: Path, port: int, *, open_setup: bool = Fal
     # Load config-dir .env into the bootstrap subprocess environment
     env_path = config_dir / ".env"
     if env_path.exists():
-        for line in env_path.read_text().splitlines():
+        for line in env_path.read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 k, _, v = line.partition("=")

@@ -86,7 +86,7 @@ def _get_fernet():
         env_path = _find_env_file()
         if env_path.exists():
             try:
-                content = env_path.read_text()
+                content = env_path.read_text(encoding="utf-8")
                 pat = re.compile(r"^OAUTH_MASTER_KEY=.*$", re.MULTILINE)
                 line = f"OAUTH_MASTER_KEY={key}"
                 content = (
@@ -94,7 +94,7 @@ def _get_fernet():
                     if pat.search(content)
                     else content.rstrip("\n") + f"\n{line}\n"
                 )
-                env_path.write_text(content)
+                env_path.write_text(content, encoding="utf-8")
             except Exception as exc:
                 logger.warning(
                     "Could not persist OAUTH_MASTER_KEY to %s: %s — key is ephemeral this session",

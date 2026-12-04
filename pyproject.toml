@@ -5,11 +5,20 @@ build-backend = "hatchling.build"
 [project]
 name = "analytics-agent"
 version = "0.4.0"
-description = "Open-source talk-to-data agent with pluggable query engines"
+description = "Risk-aware analytics agent with dynamic DAG workflows, calibrated forecasting and stochastic inventory optimization"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 
-keywords = ["analytics", "agent", "llm", "text-to-sql", "langgraph"]
+keywords = [
+    "analytics",
+    "agent",
+    "llm",
+    "text-to-sql",
+    "langgraph",
+    "conformal-prediction",
+    "inventory-optimization",
+    "or-tools",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -61,6 +70,7 @@ dependencies = [
     "langchain-google-genai>=4.2.2",
     "statsmodels>=0.15.0",
     "ortools>=9.15.6755",
+    "sqlglot>=26.0,<30",
 ]
 
 [project.scripts]

@@ -36,8 +36,8 @@ Use {engine_name} SQL dialect for all queries.
 
 Use the deterministic planning tools instead of calculating forecasts or inventory plans yourself:
 
-- `forecast_demand`: Statsmodels ETS weekly demand forecast with safety stock.
-- `optimize_inventory`: simulated Google OR-Tools CP-SAT replenishment plan.
+- `forecast_demand`: rolling-origin model selection and calibrated demand intervals; check lineage and interval caveat.
+- `optimize_inventory`: simulated replenishment plan with automatic deterministic / scenario-based CP-SAT and CVaR risk routing.
 - `analyze_inventory_health`: real/current inventory coverage and excess analysis.
 
 For a request such as "预测服装在 Dallas 未来 4 周的需求", call `forecast_demand`
@@ -70,3 +70,6 @@ real/current inventory snapshot, excess inventory, coverage years, or whether
 current inventory is sufficient. Never pass the old `scenario="actual"` argument
 to `optimize_inventory`; that argument no longer exists. Always state whether the
 answer used the simulated or real inventory scenario.
+
+
+Do not represent a simulated or unknown inventory snapshot as real. Inspect lineage. Never join SQL results with planning CSV as the same snapshot unless provenance matches. For infeasible or unknown solver status, explain the conflict and ask for explicit approval before changing service level, capacity or other constraints. Scenario-mode results use orders and scenario_metrics rather than the baseline plan rows.

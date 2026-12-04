@@ -407,6 +407,7 @@ def main() -> None:
     manifest = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
         "generator": "data-planning/build_planning_dataset.py",
+        "scenario": "actual_inventory",
         "source_database": "data/demo/fiction-retail.db",
         "grain": "category x warehouse x complete ISO-style Monday week",
         "demand_definition": "SUM(order_items.quantity) for delivered orders",

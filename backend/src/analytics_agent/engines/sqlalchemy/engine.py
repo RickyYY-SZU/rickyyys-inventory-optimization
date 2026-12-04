@@ -9,7 +9,7 @@ from typing import Any
 import orjson
 from langchain_core.tools import BaseTool, tool
 
-from analytics_agent.engines.base import QueryEngine, _apply_row_limit
+from analytics_agent.engines.base import QueryEngine
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +50,7 @@ class SQLAlchemyQueryEngine(QueryEngine):
             url = self._build_url()
             connect_args = self._cfg.get("connect_args", {})
             self._engine = create_engine(url, connect_args=connect_args)
-            logger.info("[SQLAlchemy] engine created for url=%s", repr(url))
+            logger.info("[SQLAlchemy] engine created for dialect=%s", self._engine.dialect.name)
         return self._engine
 
     @staticmethod
@@ -74,24 +74,26 @@ class SQLAlchemyQueryEngine(QueryEngine):
         except Exception as e:
             return {"error": str(e), "columns": [], "rows": [], "truncated": False}
 
-        effective_sql = _apply_row_limit(sql, limit)
-
         try:
             from sqlalchemy import text
+            from analytics_agent.engines.sqlalchemy.sql_guard import readonly_sql
+            row_limit = min(limit or settings.sql_row_limit, settings.sql_row_limit)
+            effective_sql = readonly_sql(sql, engine.dialect.name, row_limit)
 
             with engine.connect() as conn:
+                if engine.dialect.name == "sqlite":
+                    conn.exec_driver_sql("PRAGMA query_only = ON")
                 cursor = conn.execute(text(effective_sql))
                 if not cursor.returns_rows:
-                    conn.commit()
-                    return {"columns": [], "rows": [], "truncated": False}
-                rows = cursor.fetchall()
+                    raise ValueError("Query did not return rows")
+                rows = cursor.fetchmany(row_limit)
                 columns = list(cursor.keys())
-                truncated = len(rows) >= (limit or settings.sql_row_limit)
+                truncated = len(rows) >= row_limit
                 coerced = [
                     {c: self._coerce_value(v) for c, v in zip(columns, row, strict=False)}
                     for row in rows
                 ]
-                return {"columns": columns, "rows": coerced, "truncated": truncated}
+                return {"columns": columns, "rows": coerced, "truncated": truncated, "sql": effective_sql, "lineage": {"source": "sql", "dialect": engine.dialect.name, "snapshot_verified": False}}
         except Exception as e:
             return {"error": str(e), "columns": [], "rows": [], "truncated": False}
 
