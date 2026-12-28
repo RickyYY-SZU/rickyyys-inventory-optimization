@@ -1,0 +1,911 @@
+{
+  "seed": 42,
+  "selection": {
+    "store_rule": "Among stores with >=20 eligible high-inventory-coverage pairs (>=25 known training weeks), choose the highest training demand-to-ending-inventory turnover ratio; ties resolve by store_id. Uses weeks 13-42 only.",
+    "selected_store": "STR-1038",
+    "eligible_pairs": 21,
+    "pair_rule": "coverage >=90% in the first 18 weeks and at least 25 known uncensored target weeks in weeks 13-42; no test-period demand filter",
+    "store_scores_top10": [
+      {
+        "store_id": "STR-1149",
+        "pairs": 11,
+        "training_demand": 24.0,
+        "ending_inventory": 6,
+        "training_demand_to_inventory": 4.0
+      },
+      {
+        "store_id": "STR-1038",
+        "pairs": 21,
+        "training_demand": 84.0,
+        "ending_inventory": 24,
+        "training_demand_to_inventory": 3.5
+      },
+      {
+        "store_id": "STR-1335",
+        "pairs": 20,
+        "training_demand": 34.0,
+        "ending_inventory": 10,
+        "training_demand_to_inventory": 3.4
+      },
+      {
+        "store_id": "STR-1085",
+        "pairs": 28,
+        "training_demand": 73.0,
+        "ending_inventory": 29,
+        "training_demand_to_inventory": 2.5172413793103448
+      },
+      {
+        "store_id": "STR-1148",
+        "pairs": 36,
+        "training_demand": 114.0,
+        "ending_inventory": 47,
+        "training_demand_to_inventory": 2.425531914893617
+      },
+      {
+        "store_id": "STR-1350",
+        "pairs": 17,
+        "training_demand": 53.0,
+        "ending_inventory": 23,
+        "training_demand_to_inventory": 2.3043478260869565
+      },
+      {
+        "store_id": "STR-1006",
+        "pairs": 41,
+        "training_demand": 115.0,
+        "ending_inventory": 60,
+        "training_demand_to_inventory": 1.9166666666666667
+      },
+      {
+        "store_id": "STR-1194",
+        "pairs": 34,
+        "training_demand": 67.0,
+        "ending_inventory": 35,
+        "training_demand_to_inventory": 1.9142857142857144
+      },
+      {
+        "store_id": "STR-1114",
+        "pairs": 51,
+        "training_demand": 105.0,
+        "ending_inventory": 55,
+        "training_demand_to_inventory": 1.9090909090909092
+      },
+      {
+        "store_id": "STR-1082",
+        "pairs": 29,
+        "training_demand": 43.0,
+        "ending_inventory": 24,
+        "training_demand_to_inventory": 1.7916666666666667
+      }
+    ]
+  },
+  "scenario_design": {
+    "optimization": {
+      "base_blocks": [
+        13,
+        16,
+        19,
+        22,
+        25,
+        28
+      ],
+      "sample_count": 24,
+      "seed": 1042
+    },
+    "evaluation": {
+      "base_blocks": [
+        31,
+        34,
+        37
+      ],
+      "sample_count": 80,
+      "seed": 2042
+    },
+    "independence": "Evaluation draws from weeks 31-42 blocks only; optimization draws from weeks 13-28 blocks only. Evaluation thresholds are independent of test sales, but both are simulated distributions rather than observed demand labels."
+  },
+  "baseline": {
+    "assumptions": {
+      "store_id": "STR-1038",
+      "product_count": 21,
+      "horizon_weeks": 4,
+      "lead_time_weeks": 2,
+      "moq_units": 5,
+      "capacity_units": 50,
+      "capacity_scale": 1.0,
+      "baseline_capacity_units": 50,
+      "budget_per_order_period": 3000.0,
+      "holding_rate_per_unit_cost_per_week": 0.01,
+      "stockout_cost_multiplier_of_unit_cost": 2.0,
+      "cvar_alpha": 0.1,
+      "cvar_lambda": 0.5,
+      "risk_objective": "(1-lambda) * E[cost] + lambda * CVaR_0.10(cost)",
+      "forecast_input": "Pair-specific mean of uncensored weeks 30-42; shared by every strategy.",
+      "scenario_generation": "Correlated four-week historical ratio blocks. Missing history within a block is a scenario-generator mean expectation, never an observed zero."
+    },
+    "policies": {
+      "Newsvendor": {
+        "scenarios": 80,
+        "cvar_10_total_cost": 1054.809224,
+        "max_total_cost": 1054.809224,
+        "total_cost": 904.675224,
+        "purchase_cost": 533.144307,
+        "holding_cost": 64.899974,
+        "shortage_cost": 306.630942,
+        "demand_units": 7.3625,
+        "sold_units": 3.9625,
+        "stockout_units": 3.4,
+        "fill_rate": 0.516875,
+        "average_inventory": 30.6,
+        "capacity_violation_units": 0.0,
+        "budget_violation": 0.0,
+        "moq_violation_lines": 2.0
+      },
+      "Base_stock": {
+        "scenarios": 80,
+        "cvar_10_total_cost": 1107.319799,
+        "max_total_cost": 1107.319799,
+        "total_cost": 880.392426,
+        "purchase_cost": 510.840735,
+        "holding_cost": 62.920748,
+        "shortage_cost": 306.630942,
+        "demand_units": 7.3625,
+        "sold_units": 3.9625,
+        "stockout_units": 3.4,
+        "fill_rate": 0.516875,
+        "average_inventory": 29.45,
+        "capacity_violation_units": 0.0,
+        "budget_violation": 0.0,
+        "moq_violation_lines": 4.6875
+      },
+      "Deterministic_CP_SAT": {
+        "scenarios": 80,
+        "cvar_10_total_cost": 1140.06615,
+        "max_total_cost": 1140.06615,
+        "total_cost": 714.220276,
+        "purchase_cost": 0.0,
+        "holding_cost": 56.710065,
+        "shortage_cost": 657.510211,
+        "demand_units": 7.3625,
+        "sold_units": 0.0,
+        "stockout_units": 7.3625,
+        "fill_rate": 0.0,
+        "average_inventory": 26.0,
+        "capacity_violation_units": 0.0,
+        "budget_violation": 0.0,
+        "moq_violation_lines": 0.0
+      },
+      "Stochastic_CP_SAT": {
+        "scenarios": 80,
+        "cvar_10_total_cost": 1140.06615,
+        "max_total_cost": 1140.06615,
+        "total_cost": 714.220276,
+        "purchase_cost": 0.0,
+        "holding_cost": 56.710065,
+        "shortage_cost": 657.510211,
+        "demand_units": 7.3625,
+        "sold_units": 0.0,
+        "stockout_units": 7.3625,
+        "fill_rate": 0.0,
+        "average_inventory": 26.0,
+        "capacity_violation_units": 0.0,
+        "budget_violation": 0.0,
+        "moq_violation_lines": 0.0
+      },
+      "Stochastic_CP_SAT_CVaR": {
+        "scenarios": 80,
+        "cvar_10_total_cost": 1003.425058,
+        "max_total_cost": 1003.425058,
+        "total_cost": 766.271268,
+        "purchase_cost": 231.595071,
+        "holding_cost": 60.126092,
+        "shortage_cost": 474.550105,
+        "demand_units": 7.3625,
+        "sold_units": 1.975,
+        "stockout_units": 5.3875,
+        "fill_rate": 0.2375,
+        "average_inventory": 27.84375,
+        "capacity_violation_units": 0.0,
+        "budget_violation": 0.0,
+        "moq_violation_lines": 0.0
+      }
+    },
+    "solver_metadata": {
+      "Deterministic_CP_SAT": {
+        "status": "OPTIMAL",
+        "objective_scaled": 78872,
+        "best_bound_scaled": 78872.0,
+        "wall_time_seconds": 0.012939,
+        "model_variables": 252,
+        "model_constraints": 258
+      },
+      "Stochastic_CP_SAT": {
+        "status": "OPTIMAL",
+        "objective_scaled": 1430037,
+        "best_bound_scaled": 1430037.0,
+        "wall_time_seconds": 0.043487,
+        "model_variables": 4116,
+        "model_constraints": 4214
+      },
+      "Stochastic_CP_SAT_CVaR": {
+        "status": "OPTIMAL",
+        "objective_scaled": 202921750,
+        "best_bound_scaled": 202921750.0,
+        "wall_time_seconds": 0.058959,
+        "model_variables": 4141,
+        "model_constraints": 4238
+      }
+    }
+  },
+  "sensitivity": {
+    "high_stockout_cost": {
+      "assumptions": {
+        "store_id": "STR-1038",
+        "product_count": 21,
+        "horizon_weeks": 4,
+        "lead_time_weeks": 2,
+        "moq_units": 5,
+        "capacity_units": 50,
+        "capacity_scale": 1.0,
+        "baseline_capacity_units": 50,
+        "budget_per_order_period": 3000.0,
+        "holding_rate_per_unit_cost_per_week": 0.01,
+        "stockout_cost_multiplier_of_unit_cost": 4.0,
+        "cvar_alpha": 0.1,
+        "cvar_lambda": 0.5,
+        "risk_objective": "(1-lambda) * E[cost] + lambda * CVaR_0.10(cost)",
+        "forecast_input": "Pair-specific mean of uncensored weeks 30-42; shared by every strategy.",
+        "scenario_generation": "Correlated four-week historical ratio blocks. Missing history within a block is a scenario-generator mean expectation, never an observed zero."
+      },
+      "policies": {
+        "Newsvendor": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1513.506252,
+          "max_total_cost": 1513.506252,
+          "total_cost": 1211.306166,
+          "purchase_cost": 533.144307,
+          "holding_cost": 64.899974,
+          "shortage_cost": 613.261884,
+          "demand_units": 7.3625,
+          "sold_units": 3.9625,
+          "stockout_units": 3.4,
+          "fill_rate": 0.516875,
+          "average_inventory": 30.6,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 2.0
+        },
+        "Base_stock": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1566.016828,
+          "max_total_cost": 1566.016828,
+          "total_cost": 1187.023368,
+          "purchase_cost": 510.840735,
+          "holding_cost": 62.920748,
+          "shortage_cost": 613.261884,
+          "demand_units": 7.3625,
+          "sold_units": 3.9625,
+          "stockout_units": 3.4,
+          "fill_rate": 0.516875,
+          "average_inventory": 29.45,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 4.6875
+        },
+        "Deterministic_CP_SAT": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1583.805524,
+          "max_total_cost": 1583.805524,
+          "total_cost": 1235.420483,
+          "purchase_cost": 457.57375,
+          "holding_cost": 63.764349,
+          "shortage_cost": 714.082384,
+          "demand_units": 7.3625,
+          "sold_units": 3.275,
+          "stockout_units": 4.0875,
+          "fill_rate": 0.41875,
+          "average_inventory": 29.85625,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Stochastic_CP_SAT": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1716.22903,
+          "max_total_cost": 1716.22903,
+          "total_cost": 1240.821373,
+          "purchase_cost": 231.595071,
+          "holding_cost": 60.126092,
+          "shortage_cost": 949.10021,
+          "demand_units": 7.3625,
+          "sold_units": 1.975,
+          "stockout_units": 5.3875,
+          "fill_rate": 0.2375,
+          "average_inventory": 27.84375,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1716.22903,
+          "max_total_cost": 1716.22903,
+          "total_cost": 1240.821373,
+          "purchase_cost": 231.595071,
+          "holding_cost": 60.126092,
+          "shortage_cost": 949.10021,
+          "demand_units": 7.3625,
+          "sold_units": 1.975,
+          "stockout_units": 5.3875,
+          "fill_rate": 0.2375,
+          "average_inventory": 27.84375,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        }
+      },
+      "solver_metadata": {
+        "Deterministic_CP_SAT": {
+          "status": "OPTIMAL",
+          "objective_scaled": 125269,
+          "best_bound_scaled": 125269.0,
+          "wall_time_seconds": 0.007643,
+          "model_variables": 252,
+          "model_constraints": 258
+        },
+        "Stochastic_CP_SAT": {
+          "status": "OPTIMAL",
+          "objective_scaled": 2585089,
+          "best_bound_scaled": 2585089.0,
+          "wall_time_seconds": 0.031228,
+          "model_variables": 4116,
+          "model_constraints": 4214
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "status": "OPTIMAL",
+          "objective_scaled": 335838050,
+          "best_bound_scaled": 335838050.0,
+          "wall_time_seconds": 0.060412,
+          "model_variables": 4141,
+          "model_constraints": 4238
+        }
+      }
+    },
+    "high_holding_cost": {
+      "assumptions": {
+        "store_id": "STR-1038",
+        "product_count": 21,
+        "horizon_weeks": 4,
+        "lead_time_weeks": 2,
+        "moq_units": 5,
+        "capacity_units": 50,
+        "capacity_scale": 1.0,
+        "baseline_capacity_units": 50,
+        "budget_per_order_period": 3000.0,
+        "holding_rate_per_unit_cost_per_week": 0.02,
+        "stockout_cost_multiplier_of_unit_cost": 2.0,
+        "cvar_alpha": 0.1,
+        "cvar_lambda": 0.5,
+        "risk_objective": "(1-lambda) * E[cost] + lambda * CVaR_0.10(cost)",
+        "forecast_input": "Pair-specific mean of uncensored weeks 30-42; shared by every strategy.",
+        "scenario_generation": "Correlated four-week historical ratio blocks. Missing history within a block is a scenario-generator mean expectation, never an observed zero."
+      },
+      "policies": {
+        "Newsvendor": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1117.777112,
+          "max_total_cost": 1117.777112,
+          "total_cost": 969.575198,
+          "purchase_cost": 533.144307,
+          "holding_cost": 129.799948,
+          "shortage_cost": 306.630942,
+          "demand_units": 7.3625,
+          "sold_units": 3.9625,
+          "stockout_units": 3.4,
+          "fill_rate": 0.516875,
+          "average_inventory": 30.6,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 2.0
+        },
+        "Base_stock": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1169.068792,
+          "max_total_cost": 1169.068792,
+          "total_cost": 943.313174,
+          "purchase_cost": 510.840735,
+          "holding_cost": 125.841496,
+          "shortage_cost": 306.630942,
+          "demand_units": 7.3625,
+          "sold_units": 3.9625,
+          "stockout_units": 3.4,
+          "fill_rate": 0.516875,
+          "average_inventory": 29.45,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 4.6875
+        },
+        "Deterministic_CP_SAT": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1196.776215,
+          "max_total_cost": 1196.776215,
+          "total_cost": 770.930341,
+          "purchase_cost": 0.0,
+          "holding_cost": 113.420129,
+          "shortage_cost": 657.510211,
+          "demand_units": 7.3625,
+          "sold_units": 0.0,
+          "stockout_units": 7.3625,
+          "fill_rate": 0.0,
+          "average_inventory": 26.0,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Stochastic_CP_SAT": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1196.776215,
+          "max_total_cost": 1196.776215,
+          "total_cost": 770.930341,
+          "purchase_cost": 0.0,
+          "holding_cost": 113.420129,
+          "shortage_cost": 657.510211,
+          "demand_units": 7.3625,
+          "sold_units": 0.0,
+          "stockout_units": 7.3625,
+          "fill_rate": 0.0,
+          "average_inventory": 26.0,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1062.451073,
+          "max_total_cost": 1062.451073,
+          "total_cost": 826.39736,
+          "purchase_cost": 231.595071,
+          "holding_cost": 120.252184,
+          "shortage_cost": 474.550105,
+          "demand_units": 7.3625,
+          "sold_units": 1.975,
+          "stockout_units": 5.3875,
+          "fill_rate": 0.2375,
+          "average_inventory": 27.84375,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        }
+      },
+      "solver_metadata": {
+        "Deterministic_CP_SAT": {
+          "status": "OPTIMAL",
+          "objective_scaled": 84556,
+          "best_bound_scaled": 84556.0,
+          "wall_time_seconds": 0.00813,
+          "model_variables": 252,
+          "model_constraints": 258
+        },
+        "Stochastic_CP_SAT": {
+          "status": "OPTIMAL",
+          "objective_scaled": 1566453,
+          "best_bound_scaled": 1566453.0,
+          "wall_time_seconds": 0.043367,
+          "model_variables": 4116,
+          "model_constraints": 4214
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "status": "OPTIMAL",
+          "objective_scaled": 217421100,
+          "best_bound_scaled": 217421100.0,
+          "wall_time_seconds": 0.058972,
+          "model_variables": 4141,
+          "model_constraints": 4238
+        }
+      }
+    },
+    "higher_risk_weight": {
+      "assumptions": {
+        "store_id": "STR-1038",
+        "product_count": 21,
+        "horizon_weeks": 4,
+        "lead_time_weeks": 2,
+        "moq_units": 5,
+        "capacity_units": 50,
+        "capacity_scale": 1.0,
+        "baseline_capacity_units": 50,
+        "budget_per_order_period": 3000.0,
+        "holding_rate_per_unit_cost_per_week": 0.01,
+        "stockout_cost_multiplier_of_unit_cost": 2.0,
+        "cvar_alpha": 0.1,
+        "cvar_lambda": 0.75,
+        "risk_objective": "(1-lambda) * E[cost] + lambda * CVaR_0.10(cost)",
+        "forecast_input": "Pair-specific mean of uncensored weeks 30-42; shared by every strategy.",
+        "scenario_generation": "Correlated four-week historical ratio blocks. Missing history within a block is a scenario-generator mean expectation, never an observed zero."
+      },
+      "policies": {
+        "Newsvendor": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1054.809224,
+          "max_total_cost": 1054.809224,
+          "total_cost": 904.675224,
+          "purchase_cost": 533.144307,
+          "holding_cost": 64.899974,
+          "shortage_cost": 306.630942,
+          "demand_units": 7.3625,
+          "sold_units": 3.9625,
+          "stockout_units": 3.4,
+          "fill_rate": 0.516875,
+          "average_inventory": 30.6,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 2.0
+        },
+        "Base_stock": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1107.319799,
+          "max_total_cost": 1107.319799,
+          "total_cost": 880.392426,
+          "purchase_cost": 510.840735,
+          "holding_cost": 62.920748,
+          "shortage_cost": 306.630942,
+          "demand_units": 7.3625,
+          "sold_units": 3.9625,
+          "stockout_units": 3.4,
+          "fill_rate": 0.516875,
+          "average_inventory": 29.45,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 4.6875
+        },
+        "Deterministic_CP_SAT": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1140.06615,
+          "max_total_cost": 1140.06615,
+          "total_cost": 714.220276,
+          "purchase_cost": 0.0,
+          "holding_cost": 56.710065,
+          "shortage_cost": 657.510211,
+          "demand_units": 7.3625,
+          "sold_units": 0.0,
+          "stockout_units": 7.3625,
+          "fill_rate": 0.0,
+          "average_inventory": 26.0,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Stochastic_CP_SAT": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1140.06615,
+          "max_total_cost": 1140.06615,
+          "total_cost": 714.220276,
+          "purchase_cost": 0.0,
+          "holding_cost": 56.710065,
+          "shortage_cost": 657.510211,
+          "demand_units": 7.3625,
+          "sold_units": 0.0,
+          "stockout_units": 7.3625,
+          "fill_rate": 0.0,
+          "average_inventory": 26.0,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1003.425058,
+          "max_total_cost": 1003.425058,
+          "total_cost": 766.271268,
+          "purchase_cost": 231.595071,
+          "holding_cost": 60.126092,
+          "shortage_cost": 474.550105,
+          "demand_units": 7.3625,
+          "sold_units": 1.975,
+          "stockout_units": 5.3875,
+          "fill_rate": 0.2375,
+          "average_inventory": 27.84375,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        }
+      },
+      "solver_metadata": {
+        "Deterministic_CP_SAT": {
+          "status": "OPTIMAL",
+          "objective_scaled": 78872,
+          "best_bound_scaled": 78872.0,
+          "wall_time_seconds": 0.021396,
+          "model_variables": 252,
+          "model_constraints": 258
+        },
+        "Stochastic_CP_SAT": {
+          "status": "OPTIMAL",
+          "objective_scaled": 1430037,
+          "best_bound_scaled": 1430037.0,
+          "wall_time_seconds": 0.031772,
+          "model_variables": 4116,
+          "model_constraints": 4214
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "status": "OPTIMAL",
+          "objective_scaled": 222237275,
+          "best_bound_scaled": 222237275.0,
+          "wall_time_seconds": 0.057858,
+          "model_variables": 4141,
+          "model_constraints": 4238
+        }
+      }
+    },
+    "capacity_stress_90pct": {
+      "assumptions": {
+        "store_id": "STR-1038",
+        "product_count": 21,
+        "horizon_weeks": 4,
+        "lead_time_weeks": 2,
+        "moq_units": 5,
+        "capacity_units": 50,
+        "capacity_scale": 0.9,
+        "baseline_capacity_units": 50,
+        "budget_per_order_period": 3000.0,
+        "holding_rate_per_unit_cost_per_week": 0.01,
+        "stockout_cost_multiplier_of_unit_cost": 2.0,
+        "cvar_alpha": 0.1,
+        "cvar_lambda": 0.5,
+        "risk_objective": "(1-lambda) * E[cost] + lambda * CVaR_0.10(cost)",
+        "forecast_input": "Pair-specific mean of uncensored weeks 30-42; shared by every strategy.",
+        "scenario_generation": "Correlated four-week historical ratio blocks. Missing history within a block is a scenario-generator mean expectation, never an observed zero."
+      },
+      "policies": {
+        "Newsvendor": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1054.809224,
+          "max_total_cost": 1054.809224,
+          "total_cost": 904.675224,
+          "purchase_cost": 533.144307,
+          "holding_cost": 64.899974,
+          "shortage_cost": 306.630942,
+          "demand_units": 7.3625,
+          "sold_units": 3.9625,
+          "stockout_units": 3.4,
+          "fill_rate": 0.516875,
+          "average_inventory": 30.6,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 2.0
+        },
+        "Base_stock": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1107.319799,
+          "max_total_cost": 1107.319799,
+          "total_cost": 880.392426,
+          "purchase_cost": 510.840735,
+          "holding_cost": 62.920748,
+          "shortage_cost": 306.630942,
+          "demand_units": 7.3625,
+          "sold_units": 3.9625,
+          "stockout_units": 3.4,
+          "fill_rate": 0.516875,
+          "average_inventory": 29.45,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 4.6875
+        },
+        "Deterministic_CP_SAT": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1140.06615,
+          "max_total_cost": 1140.06615,
+          "total_cost": 714.220276,
+          "purchase_cost": 0.0,
+          "holding_cost": 56.710065,
+          "shortage_cost": 657.510211,
+          "demand_units": 7.3625,
+          "sold_units": 0.0,
+          "stockout_units": 7.3625,
+          "fill_rate": 0.0,
+          "average_inventory": 26.0,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Stochastic_CP_SAT": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1140.06615,
+          "max_total_cost": 1140.06615,
+          "total_cost": 714.220276,
+          "purchase_cost": 0.0,
+          "holding_cost": 56.710065,
+          "shortage_cost": 657.510211,
+          "demand_units": 7.3625,
+          "sold_units": 0.0,
+          "stockout_units": 7.3625,
+          "fill_rate": 0.0,
+          "average_inventory": 26.0,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1003.425058,
+          "max_total_cost": 1003.425058,
+          "total_cost": 766.271268,
+          "purchase_cost": 231.595071,
+          "holding_cost": 60.126092,
+          "shortage_cost": 474.550105,
+          "demand_units": 7.3625,
+          "sold_units": 1.975,
+          "stockout_units": 5.3875,
+          "fill_rate": 0.2375,
+          "average_inventory": 27.84375,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        }
+      },
+      "solver_metadata": {
+        "Deterministic_CP_SAT": {
+          "status": "OPTIMAL",
+          "objective_scaled": 78872,
+          "best_bound_scaled": 78872.0,
+          "wall_time_seconds": 0.009771,
+          "model_variables": 252,
+          "model_constraints": 258
+        },
+        "Stochastic_CP_SAT": {
+          "status": "OPTIMAL",
+          "objective_scaled": 1430037,
+          "best_bound_scaled": 1430037.0,
+          "wall_time_seconds": 0.044837,
+          "model_variables": 4116,
+          "model_constraints": 4214
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "status": "OPTIMAL",
+          "objective_scaled": 202921750,
+          "best_bound_scaled": 202921750.0,
+          "wall_time_seconds": 0.06165,
+          "model_variables": 4141,
+          "model_constraints": 4238
+        }
+      }
+    },
+    "moq_1_units": {
+      "assumptions": {
+        "store_id": "STR-1038",
+        "product_count": 21,
+        "horizon_weeks": 4,
+        "lead_time_weeks": 2,
+        "moq_units": 1,
+        "capacity_units": 50,
+        "capacity_scale": 1.0,
+        "baseline_capacity_units": 50,
+        "budget_per_order_period": 800.0,
+        "holding_rate_per_unit_cost_per_week": 0.01,
+        "stockout_cost_multiplier_of_unit_cost": 2.0,
+        "cvar_alpha": 0.1,
+        "cvar_lambda": 0.5,
+        "risk_objective": "(1-lambda) * E[cost] + lambda * CVaR_0.10(cost)",
+        "forecast_input": "Pair-specific mean of uncensored weeks 30-42; shared by every strategy.",
+        "scenario_generation": "Correlated four-week historical ratio blocks. Missing history within a block is a scenario-generator mean expectation, never an observed zero."
+      },
+      "policies": {
+        "Newsvendor": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1054.809224,
+          "max_total_cost": 1054.809224,
+          "total_cost": 904.675224,
+          "purchase_cost": 533.144307,
+          "holding_cost": 64.899974,
+          "shortage_cost": 306.630942,
+          "demand_units": 7.3625,
+          "sold_units": 3.9625,
+          "stockout_units": 3.4,
+          "fill_rate": 0.516875,
+          "average_inventory": 30.6,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Base_stock": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1107.319799,
+          "max_total_cost": 1107.319799,
+          "total_cost": 880.392426,
+          "purchase_cost": 510.840735,
+          "holding_cost": 62.920748,
+          "shortage_cost": 306.630942,
+          "demand_units": 7.3625,
+          "sold_units": 3.9625,
+          "stockout_units": 3.4,
+          "fill_rate": 0.516875,
+          "average_inventory": 29.45,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Deterministic_CP_SAT": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 957.03665,
+          "max_total_cost": 957.03665,
+          "total_cost": 660.272331,
+          "purchase_cost": 183.0295,
+          "holding_cost": 57.670969,
+          "shortage_cost": 419.571861,
+          "demand_units": 7.3625,
+          "sold_units": 2.6,
+          "stockout_units": 4.7625,
+          "fill_rate": 0.3625,
+          "average_inventory": 26.525,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Stochastic_CP_SAT": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 1048.5514,
+          "max_total_cost": 1048.5514,
+          "total_cost": 687.244338,
+          "purchase_cost": 91.51475,
+          "holding_cost": 57.188551,
+          "shortage_cost": 538.541036,
+          "demand_units": 7.3625,
+          "sold_units": 1.3,
+          "stockout_units": 6.0625,
+          "fill_rate": 0.18125,
+          "average_inventory": 26.2625,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "scenarios": 80,
+          "cvar_10_total_cost": 919.251372,
+          "max_total_cost": 919.251372,
+          "total_cost": 704.574628,
+          "purchase_cost": 220.814779,
+          "holding_cost": 58.159733,
+          "shortage_cost": 425.600117,
+          "demand_units": 7.3625,
+          "sold_units": 2.6625,
+          "stockout_units": 4.7,
+          "fill_rate": 0.335625,
+          "average_inventory": 26.8375,
+          "capacity_violation_units": 0.0,
+          "budget_violation": 0.0,
+          "moq_violation_lines": 0.0
+        }
+      },
+      "solver_metadata": {
+        "Deterministic_CP_SAT": {
+          "status": "OPTIMAL",
+          "objective_scaled": 60570,
+          "best_bound_scaled": 60570.0,
+          "wall_time_seconds": 0.015797,
+          "model_variables": 252,
+          "model_constraints": 258
+        },
+        "Stochastic_CP_SAT": {
+          "status": "OPTIMAL",
+          "objective_scaled": 1394622,
+          "best_bound_scaled": 1394622.0,
+          "wall_time_seconds": 0.042959,
+          "model_variables": 4116,
+          "model_constraints": 4214
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "status": "OPTIMAL",
+          "objective_scaled": 183554200,
+          "best_bound_scaled": 183554200.0,
+          "wall_time_seconds": 0.074654,
+          "model_variables": 4141,
+          "model_constraints": 4238
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Lead time, MOQ, budget, capacity, holding and shortage costs are simulation assumptions.",
+    "The Retail Stocks data are sparse and stockout-censored; simulated demand is not a ground-truth demand series.",
+    "CP-SAT orders at weeks 0 and 1 are common across scenarios. They do not adapt to later outcomes, avoiding future-information leakage.",
+    "Base-stock adapts week-1 ordering only to observed week-0 demand; CP-SAT uses fixed scenario-independent planned orders."
+  ]
+}

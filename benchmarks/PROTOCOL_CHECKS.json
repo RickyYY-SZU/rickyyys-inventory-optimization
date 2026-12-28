@@ -1,0 +1,328 @@
+{
+  "passed": true,
+  "check_count": 13,
+  "checks": [
+    {
+      "check": "negative_inventory_is_retained_and_flagged",
+      "passed": true,
+      "evidence": {
+        "rows": 9251540,
+        "raw_negative": 51566,
+        "flagged_negative": 51566,
+        "clean_negative": 0,
+        "min_clean": 0,
+        "zero_rows": 780690,
+        "null_clean_cost": 666
+      }
+    },
+    {
+      "check": "weekly_panel_unique_cohort",
+      "passed": true,
+      "evidence": {
+        "rows": 510462,
+        "distinct_keys": 510462,
+        "pairs": 11097,
+        "unknown_filled_value": 0,
+        "zero_without_full_positive_coverage": 0,
+        "inconsistent_uncensored": 0
+      }
+    },
+    {
+      "check": "missing_or_stockout_records_are_not_filled_as_zero",
+      "passed": true,
+      "evidence": {
+        "rows": 510462,
+        "distinct_keys": 510462,
+        "pairs": 11097,
+        "unknown_filled_value": 0,
+        "zero_without_full_positive_coverage": 0,
+        "inconsistent_uncensored": 0
+      }
+    },
+    {
+      "check": "ordinary_forecast_time_ordering",
+      "passed": true,
+      "evidence": [
+        {
+          "train_target_cutoff_week": 22,
+          "test_weeks": [
+            23,
+            26
+          ],
+          "training_origins": [
+            13,
+            17,
+            18
+          ]
+        },
+        {
+          "train_target_cutoff_week": 34,
+          "test_weeks": [
+            35,
+            38
+          ],
+          "training_origins": [
+            13,
+            17,
+            21,
+            25,
+            29,
+            30
+          ]
+        },
+        {
+          "train_target_cutoff_week": 42,
+          "test_weeks": [
+            43,
+            46
+          ],
+          "training_origins": [
+            13,
+            17,
+            21,
+            25,
+            29,
+            33,
+            37,
+            38
+          ]
+        }
+      ]
+    },
+    {
+      "check": "cold_start_product_and_group_isolation",
+      "passed": true,
+      "evidence": {
+        "product_overlap": {
+          "train_calibration": 0,
+          "train_test": 0,
+          "calibration_test": 0
+        },
+        "product_subcategory_group_overlap": {
+          "train_calibration": 0,
+          "train_test": 0,
+          "calibration_test": 0
+        },
+        "target_week_ranges": {
+          "train": [
+            1,
+            22
+          ],
+          "calibration": [
+            23,
+            33
+          ],
+          "test": [
+            36,
+            46
+          ]
+        },
+        "target_product_history_rule": "The target product is absent from model training. Zero-shot hides all target-product history; 1/2/4-week scenarios expose only the preceding observed sales weeks and never future values."
+      }
+    },
+    {
+      "check": "cold_start_time_block_isolation",
+      "passed": true,
+      "evidence": {
+        "train": [
+          1,
+          22
+        ],
+        "calibration": [
+          23,
+          33
+        ],
+        "test": [
+          36,
+          46
+        ]
+      }
+    },
+    {
+      "check": "quantile_fit_calibration_test_isolation",
+      "passed": true,
+      "evidence": [
+        {
+          "train_end": 22,
+          "calibration": [
+            23,
+            26
+          ],
+          "test": [
+            27,
+            30
+          ]
+        },
+        {
+          "train_end": 30,
+          "calibration": [
+            31,
+            34
+          ],
+          "test": [
+            35,
+            38
+          ]
+        },
+        {
+          "train_end": 38,
+          "calibration": [
+            39,
+            42
+          ],
+          "test": [
+            43,
+            46
+          ]
+        }
+      ]
+    },
+    {
+      "check": "frn_observed_sales_not_relabelled_as_latent_demand",
+      "passed": true,
+      "evidence": {
+        "target": "observed sale_amount normalized by the dataset's unknown global factor",
+        "latent_demand_label": false,
+        "future_stockout_feature": false
+      }
+    },
+    {
+      "check": "inventory_optimization_and_evaluation_blocks_are_disjoint",
+      "passed": true,
+      "evidence": {
+        "optimization": {
+          "base_blocks": [
+            13,
+            16,
+            19,
+            22,
+            25,
+            28
+          ],
+          "sample_count": 24,
+          "seed": 1042
+        },
+        "evaluation": {
+          "base_blocks": [
+            31,
+            34,
+            37
+          ],
+          "sample_count": 80,
+          "seed": 2042
+        },
+        "independence": "Evaluation draws from weeks 31-42 blocks only; optimization draws from weeks 13-28 blocks only. Evaluation thresholds are independent of test sales, but both are simulated distributions rather than observed demand labels."
+      }
+    },
+    {
+      "check": "inventory_cpsat_constraints_hold_in_evaluation",
+      "passed": true,
+      "evidence": {
+        "Deterministic_CP_SAT": {
+          "status": "OPTIMAL",
+          "fill_rate": 0.0,
+          "constraint_violations": {
+            "capacity": 0.0,
+            "budget": 0.0,
+            "moq_lines": 0.0
+          }
+        },
+        "Stochastic_CP_SAT": {
+          "status": "OPTIMAL",
+          "fill_rate": 0.0,
+          "constraint_violations": {
+            "capacity": 0.0,
+            "budget": 0.0,
+            "moq_lines": 0.0
+          }
+        },
+        "Stochastic_CP_SAT_CVaR": {
+          "status": "OPTIMAL",
+          "fill_rate": 0.2375,
+          "constraint_violations": {
+            "capacity": 0.0,
+            "budget": 0.0,
+            "moq_lines": 0.0
+          }
+        }
+      }
+    },
+    {
+      "check": "m5_global_train_calibration_test_isolation",
+      "passed": true,
+      "evidence": {
+        "train": [
+          1,
+          217
+        ],
+        "calibration": [
+          218,
+          269
+        ],
+        "test": [
+          270,
+          273
+        ],
+        "selected_series": 1750
+      }
+    },
+    {
+      "check": "m5_agent_artifact_checksums_verified",
+      "passed": true,
+      "evidence": {
+        "artifact_root": "D:/01workspace/03项目/anlyse/02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store",
+        "file_count": 9,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "agent_sku_forecast_to_replenishment_e2e",
+      "passed": true,
+      "evidence": {
+        "pytest": {
+          "command": "D:\\01workspace\\03项目\\anlyse\\02rickyyys-inventory-optimization-advanced\\.venv\\Scripts\\python.exe -m pytest tests/unit/test_planning.py tests/unit/test_global_planning.py -q",
+          "return_code": 0,
+          "output": ".......                                                                  [100%]\n7 passed in 2.26s"
+        },
+        "input": {
+          "product_id": "FOODS_1_001",
+          "store_id": "WI_2"
+        },
+        "forecast_method": "global_lightgbm_tweedie_quantile_cqr",
+        "solver_status": "OPTIMAL",
+        "plan": [
+          {
+            "order_units": 17,
+            "product_id": "FOODS_1_001",
+            "store_id": "WI_2",
+            "week": 1
+          },
+          {
+            "order_units": 0,
+            "product_id": "FOODS_1_001",
+            "store_id": "WI_2",
+            "week": 2
+          },
+          {
+            "order_units": 0,
+            "product_id": "FOODS_1_001",
+            "store_id": "WI_2",
+            "week": 3
+          },
+          {
+            "order_units": 0,
+            "product_id": "FOODS_1_001",
+            "store_id": "WI_2",
+            "week": 4
+          }
+        ],
+        "verification": {
+          "note": "Resampled model-quantile scenarios test constraints and robustness; they are not observed future M5 demand.",
+          "service_level_met_on_resample": true,
+          "status": "passed"
+        },
+        "assumptions_are_explicit": true
+      }
+    }
+  ]
+}

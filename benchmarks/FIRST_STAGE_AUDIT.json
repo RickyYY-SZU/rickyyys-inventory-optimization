@@ -1,0 +1,24 @@
+{
+  "freshretailnet_50k": {
+    "role": "short_horizon_censored_demand_and_stockout_aware_forecasting",
+    "ordinary_forecast": "feasible_for_short_horizon_with_censoring_caveat",
+    "cold_start": "unseen_sku_or_artificial_truncation_only",
+    "true_new_product_launch": false,
+    "quantile_and_cqr": "experimental_short_horizon_due_to_90_plus_7_days",
+    "inventory_policy": "not_supported_as_real_inventory",
+    "seasonal_52_week": false
+  },
+  "retail_transactions_and_stocks": {
+    "role": "primary_v2_global_feature_cqr_and_inventory_policy_dataset",
+    "ordinary_forecast": "feasible_with_chronological_rolling_windows",
+    "cold_start": "unseen_sku_and_artificial_truncation_only",
+    "true_new_product_launch": false,
+    "quantile_and_cqr": "feasible_with_independent_time_calibration",
+    "inventory_policy": "feasible_on_cleaned_high_coverage_subset_with_simulated_assumptions",
+    "seasonal_52_week": false
+  },
+  "m5": {
+    "role": "preserved_long_history_seasonal_forecast_and_optimization_benchmark",
+    "status": "unchanged"
+  }
+}

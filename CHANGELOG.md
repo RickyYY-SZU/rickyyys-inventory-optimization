@@ -1,0 +1,28 @@
+# Changelog
+
+The application package version remains `0.4.0`; experiment release tags record the benchmark state independently.
+
+## v2.1.0-benchmark — 2026-12-28
+
+- Integrated the three independent datasets: M5, Retail Transactions and Stocks, and FreshRetailNet-50K.
+- Added M5 global SKU × store direct 1–4 week forecasting, LightGBM quantile regression and CQR.
+- Fixed cold-start history-mask leakage, future price/cost leakage and candidate-set time leakage.
+- Added exact history scenario tests, counterfactual future mutation tests, category-unseen and SKU-unseen protocols, and KNN similarity forecasting.
+- Added Zero, Croston, SBA, TSB, LightGBM L1/L2/Poisson/Tweedie and two-stage Hurdle comparisons.
+- Added multi-store constrained inventory closed-loop ablations and feasible Newsvendor/Base-stock projections.
+- Added versioned M5 Agent artifacts, 0.90/0.95 service levels, infeasible-conflict diagnostics and benchmark-only boundaries.
+- Archived V2 and V2.1 review packages, metrics, figures, logs and code diffs.
+
+## v2.0 — 2026-12-28
+
+- Added weekly demand benchmark, seasonal ETS candidates, Conformal calibration and risk routing.
+- Added stochastic CP-SAT with CVaR, shared orders, hard constraints and independent simulation.
+- Added initial Retail Stocks and FreshRetailNet audit/preprocessing modules.
+- Preserved the original M5 30 department × store experiment alongside a new global SKU × store experiment.
+- V2 cold-start metrics were later invalidated by the V2.1 leakage regression and remain only as an audit trail.
+
+## v1.0
+
+- Initial Analytics Agent with FastAPI, LangGraph ReAct tools, SQL execution guards, Vega-Lite charts and simulated inventory planning.
+- Added exponential smoothing candidates, rolling model selection and deterministic CP-SAT planning.
+- Historical documentation is preserved in `docs/history/V1_README.md` and `docs/history/V1_ADVANCED_UPGRADE.md`.

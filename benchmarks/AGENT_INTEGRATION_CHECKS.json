@@ -1,0 +1,235 @@
+{
+  "passed": true,
+  "pytest": {
+    "command": "D:\\01workspace\\03项目\\anlyse\\02rickyyys-inventory-optimization-advanced\\.venv\\Scripts\\python.exe -m pytest tests/unit/test_planning.py tests/unit/test_global_planning.py -q",
+    "return_code": 0,
+    "output": ".........                                                                [100%]\n9 passed in 3.01s"
+  },
+  "full_unit_pytest": {
+    "command": "D:\\01workspace\\03项目\\anlyse\\02rickyyys-inventory-optimization-advanced\\.venv\\Scripts\\python.exe -m pytest tests/unit -q",
+    "return_code": 0,
+    "output": "........................................................................ [ 23%]\n........................................................................ [ 46%]\n........................................................................ [ 69%]\n........................................................................ [ 92%]\n......................                                                   [100%]\n============================== warnings summary ===============================\ntests/unit/test_bootstrap.py::test_run_migrations_creates_tables\ntests/unit/test_bootstrap.py::test_seed_integrations_idempotent\ntests/unit/test_bootstrap.py::test_seed_integrations_removes_stale_yaml\ntests/unit/test_bootstrap.py::test_seed_integrations_skips_ui_managed\ntests/unit/test_cli.py::test_cli_migrate_creates_schema\ntests/unit/test_cli.py::test_cli_bootstrap_runs_all_steps_idempotent\ntests/unit/test_cli.py::test_cli_bootstrap_runs_all_steps_idempotent\n  D:\\01workspace\\03��Ŀ\\anlyse\\02rickyyys-inventory-optimization-advanced\\.venv\\Lib\\site-packages\\alembic\\config.py:612: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.\n    util.warn_deprecated(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n310 passed, 7 warnings in 29.64s"
+  },
+  "compatibility": {
+    "existing_tools_preserved": true,
+    "new_tools": [
+      "sku_demand_forecast",
+      "sku_inventory_plan",
+      "global_sku_catalog"
+    ]
+  },
+  "v21_model_management": {
+    "model_version": "2.1.0-benchmark",
+    "data_time_range": {
+      "observed_start": "2011-01-29",
+      "observed_end": "2016-04-16",
+      "training_target_weeks": [
+        1,
+        217
+      ],
+      "calibration_target_weeks": [
+        218,
+        269
+      ],
+      "runtime_origin_week": 269,
+      "runtime_target_weeks": [
+        270,
+        273
+      ]
+    },
+    "deployment_scope": {
+      "scope": "historical_benchmark_demonstration_only",
+      "not_for_production_purchase": true,
+      "reason": "M5 contains demand and price only. Inventory, costs, MOQ, lead time, budget, capacity and service targets in Agent replenishment are explicit simulated assumptions."
+    },
+    "service_level_90_nominal": 0.9,
+    "infeasible_status": "INFEASIBLE",
+    "infeasible_conflict_core": [
+      "service_level scenario=0"
+    ],
+    "infeasible_replanning_options": [
+      "provide a higher simulated initial inventory or budget",
+      "explicitly approve a lower service level or higher capacity"
+    ]
+  },
+  "end_to_end_tool_chain": {
+    "input": {
+      "product_id": "FOODS_1_001",
+      "store_id": "WI_2"
+    },
+    "forecast_method": "global_lightgbm_tweedie_quantile_cqr",
+    "forecast_rows": [
+      {
+        "category": "FOODS_1",
+        "distribution_quantiles": {
+          "q025": 0.0,
+          "q100": 0.0391,
+          "q500": 1.5987,
+          "q900": 4.3366,
+          "q950": 5.6716,
+          "q975": 6.1768
+        },
+        "forecast_mean": 1.7717,
+        "forecast_units": 2,
+        "interval_lower": 0.0,
+        "interval_upper": 6.1768,
+        "lower_units": 0,
+        "median_units": 1.5987,
+        "product_id": "FOODS_1_001",
+        "safety_stock_units": 5,
+        "upper_units": 7,
+        "warehouse_id": "WI_2",
+        "week_index": 270,
+        "week_start": "2016-03-26"
+      },
+      {
+        "category": "FOODS_1",
+        "distribution_quantiles": {
+          "q025": 0.0,
+          "q100": 0.0289,
+          "q500": 1.7596,
+          "q900": 4.5126,
+          "q950": 5.9153,
+          "q975": 6.4468
+        },
+        "forecast_mean": 1.8802,
+        "forecast_units": 2,
+        "interval_lower": 0.0,
+        "interval_upper": 6.4468,
+        "lower_units": 0,
+        "median_units": 1.7596,
+        "product_id": "FOODS_1_001",
+        "safety_stock_units": 5,
+        "upper_units": 7,
+        "warehouse_id": "WI_2",
+        "week_index": 271,
+        "week_start": "2016-04-02"
+      },
+      {
+        "category": "FOODS_1",
+        "distribution_quantiles": {
+          "q025": 0.0,
+          "q100": 0.0,
+          "q500": 1.7168,
+          "q900": 4.5013,
+          "q950": 5.9486,
+          "q975": 6.4437
+        },
+        "forecast_mean": 1.8769,
+        "forecast_units": 2,
+        "interval_lower": 0.0,
+        "interval_upper": 6.4437,
+        "lower_units": 0,
+        "median_units": 1.7168,
+        "product_id": "FOODS_1_001",
+        "safety_stock_units": 5,
+        "upper_units": 7,
+        "warehouse_id": "WI_2",
+        "week_index": 272,
+        "week_start": "2016-04-09"
+      },
+      {
+        "category": "FOODS_1",
+        "distribution_quantiles": {
+          "q025": 0.0,
+          "q100": 0.0,
+          "q500": 1.5255,
+          "q900": 4.3503,
+          "q950": 5.74,
+          "q975": 6.1697
+        },
+        "forecast_mean": 1.7121,
+        "forecast_units": 2,
+        "interval_lower": 0.0,
+        "interval_upper": 6.1697,
+        "lower_units": 0,
+        "median_units": 1.5255,
+        "product_id": "FOODS_1_001",
+        "safety_stock_units": 5,
+        "upper_units": 7,
+        "warehouse_id": "WI_2",
+        "week_index": 273,
+        "week_start": "2016-04-16"
+      }
+    ],
+    "risk_route": "stochastic",
+    "solver_status": "OPTIMAL",
+    "routing_mode": "stochastic",
+    "plan": [
+      {
+        "order_units": 17,
+        "product_id": "FOODS_1_001",
+        "store_id": "WI_2",
+        "week": 1
+      },
+      {
+        "order_units": 0,
+        "product_id": "FOODS_1_001",
+        "store_id": "WI_2",
+        "week": 2
+      },
+      {
+        "order_units": 0,
+        "product_id": "FOODS_1_001",
+        "store_id": "WI_2",
+        "week": 3
+      },
+      {
+        "order_units": 0,
+        "product_id": "FOODS_1_001",
+        "store_id": "WI_2",
+        "week": 4
+      }
+    ],
+    "assumptions": {
+      "budget": 460.48,
+      "capacity_units": 46,
+      "fixed_order_cost": 100.0,
+      "holding_cost_per_unit_week": 0.00336,
+      "initial_inventory_units": 6,
+      "lead_time_weeks": 1,
+      "moq_units": 10,
+      "note": "All inventory quantities and procurement constraints are explicit simulation assumptions; only demand history, calendar, and M5 price are observed.",
+      "production_status": "historical benchmark demonstration only; never use simulated inventory and costs as a production purchase order",
+      "retail_price_source": "latest historical M5 sell price as of the frozen origin",
+      "stockout_cost_per_unit": 2.688,
+      "unit_purchase_cost": 1.344
+    },
+    "inventory_basis": "simulated initial inventory equals the 95th percentile first-week scenario, covering lead-time demand; M5 has no inventory quantity",
+    "verification": {
+      "note": "Resampled model-quantile scenarios test constraints and robustness; they are not observed future M5 demand.",
+      "service_level_met_on_resample": true,
+      "status": "passed"
+    },
+    "optimization_scenarios": {
+      "average_inventory": 14.104166666666666,
+      "capacity_violation_units": 0.0,
+      "demand_units": 7.416666666666667,
+      "empirical_cvar_90": 124.34487999999999,
+      "expected_cost": 123.26155999999997,
+      "fill_rate": 0.9965277777777778,
+      "fixed_order_cost": 100.0,
+      "holding_cost": 0.18956000000000003,
+      "lost_units": 0.08333333333333333,
+      "purchase_cost": 22.848000000000003,
+      "scenarios": 12,
+      "shortage_cost": 0.224,
+      "sold_units": 7.333333333333333
+    },
+    "independent_resampled_scenarios": {
+      "average_inventory": 14.1875,
+      "capacity_violation_units": 0.0,
+      "demand_units": 7.291666666666667,
+      "empirical_cvar_90": 123.92992,
+      "expected_cost": 123.15068000000001,
+      "fill_rate": 0.998263888888889,
+      "fixed_order_cost": 100.0,
+      "holding_cost": 0.19068000000000004,
+      "lost_units": 0.041666666666666664,
+      "purchase_cost": 22.848000000000003,
+      "scenarios": 24,
+      "shortage_cost": 0.112,
+      "sold_units": 7.25
+    }
+  }
+}

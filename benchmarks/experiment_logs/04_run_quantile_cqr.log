@@ -1,0 +1,65 @@
+{
+  "sample_count": 52167,
+  "overall": {
+    "point": {
+      "conditional_mean": {
+        "n": 52167,
+        "actual_total": 4743.0,
+        "predicted_total": 4872.261551,
+        "wape": 1.64837,
+        "mae": 0.149869,
+        "rmse": 0.360419,
+        "bias": 0.027253
+      },
+      "median_q50": {
+        "n": 52167,
+        "actual_total": 4743.0,
+        "predicted_total": 585.538713,
+        "wape": 1.023253,
+        "mae": 0.093034,
+        "rmse": 0.373196,
+        "bias": -0.876547
+      }
+    },
+    "interval_95": {
+      "uncalibrated_quantiles": {
+        "n": 52167,
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.978761,
+        "mean_width": 1.068187,
+        "median_width": 1.0,
+        "interval_score": 1.555831,
+        "mean_underprediction_excess": 0.012191,
+        "mean_overprediction_excess": 0.0
+      },
+      "residual_conformal": {
+        "n": 52167,
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.937259,
+        "mean_width": 0.774397,
+        "median_width": 0.763615,
+        "interval_score": 2.0235,
+        "mean_underprediction_excess": 0.028516,
+        "mean_overprediction_excess": 0.002711
+      },
+      "cqr": {
+        "n": 52167,
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.978761,
+        "mean_width": 1.068187,
+        "median_width": 1.0,
+        "interval_score": 1.555831,
+        "mean_underprediction_excess": 0.012191,
+        "mean_overprediction_excess": 0.0
+      }
+    }
+  },
+  "pinball_loss": {
+    "q0.025": 0.002273,
+    "q0.1": 0.009198,
+    "q0.5": 0.046517,
+    "q0.9": 0.067569,
+    "q0.95": 0.054132,
+    "q0.975": 0.036623
+  }
+}

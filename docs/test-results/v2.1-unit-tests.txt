@@ -1,0 +1,25 @@
+V2.1 frozen release regression
+Date: 2026-12-28
+Command: pytest tests/unit -q
+Working tree: release repository
+
+Result:
+310 passed, 7 warnings in 30.10s
+
+Warnings:
+- 7 existing Alembic DeprecationWarnings about missing path_separator in configuration.
+- No failures or test errors.
+
+Targeted planning and global Agent integration tests:
+9 passed (from benchmarks/AGENT_INTEGRATION_CHECKS.json).
+
+Cold-start leakage regression:
+3 passed:
+- exact history masks for 1/2/4-week scenarios
+- counterfactual future mutation leaves as-of features and candidates unchanged
+- unique group split
+
+V2.1 protocol checks:
+6/6 passed (benchmarks/v21/V21_PROTOCOL_CHECKS.json).
+
+No model was retrained, tuned, or modified during the release verification.

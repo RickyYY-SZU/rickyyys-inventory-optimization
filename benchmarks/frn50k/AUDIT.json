@@ -1,0 +1,202 @@
+{
+  "dataset": "FreshRetailNet-50K",
+  "columns": {
+    "train": [
+      "city_id",
+      "store_id",
+      "management_group_id",
+      "first_category_id",
+      "second_category_id",
+      "third_category_id",
+      "product_id",
+      "dt",
+      "sale_amount",
+      "hours_sale",
+      "stock_hour6_22_cnt",
+      "hours_stock_status",
+      "discount",
+      "holiday_flag",
+      "activity_flag",
+      "precpt",
+      "avg_temperature",
+      "avg_humidity",
+      "avg_wind_level"
+    ],
+    "eval": [
+      "city_id",
+      "store_id",
+      "management_group_id",
+      "first_category_id",
+      "second_category_id",
+      "third_category_id",
+      "product_id",
+      "dt",
+      "sale_amount",
+      "hours_sale",
+      "stock_hour6_22_cnt",
+      "hours_stock_status",
+      "discount",
+      "holiday_flag",
+      "activity_flag",
+      "precpt",
+      "avg_temperature",
+      "avg_humidity",
+      "avg_wind_level"
+    ]
+  },
+  "split_summary": {
+    "train": {
+      "rows": 4500000,
+      "series": 50000,
+      "cities": 18,
+      "stores": 898,
+      "products": 865,
+      "days": 90,
+      "date_min": "2024-03-28",
+      "date_max": "2024-06-25",
+      "duplicate_key_rows": 0,
+      "discount_min": 0.0,
+      "discount_max": 1.088,
+      "discount_avg": 0.9111412382340528,
+      "discount_zero_rows": 16039,
+      "discount_gt_one_rows": 34,
+      "stockout_row_rate": 0.442668,
+      "zero_sale_rate": 0.04461333333333333,
+      "sale_min": 0.0,
+      "sale_max": 44.9,
+      "sale_total": 4493660.786999951
+    },
+    "eval": {
+      "rows": 350000,
+      "series": 50000,
+      "cities": 18,
+      "stores": 898,
+      "products": 865,
+      "days": 7,
+      "date_min": "2024-06-26",
+      "date_max": "2024-07-02",
+      "duplicate_key_rows": 0,
+      "discount_min": 0.0,
+      "discount_max": 1.0,
+      "discount_avg": 0.9216570749003854,
+      "discount_zero_rows": 1300,
+      "discount_gt_one_rows": 0,
+      "stockout_row_rate": 0.40982285714285716,
+      "zero_sale_rate": 0.041608571428571425,
+      "sale_min": 0.0,
+      "sale_max": 49.9,
+      "sale_total": 417568.52299999795
+    }
+  },
+  "series_lengths": {
+    "train": {
+      "series": 50000,
+      "min_days": 90,
+      "max_days": 90,
+      "mean_days": 90.0
+    },
+    "eval": {
+      "series": 50000,
+      "min_days": 7,
+      "max_days": 7,
+      "mean_days": 7.0
+    }
+  },
+  "series_overlap_at_eval_start": 50000,
+  "missing_counts": {
+    "train": {
+      "city_id": 0,
+      "store_id": 0,
+      "management_group_id": 0,
+      "first_category_id": 0,
+      "second_category_id": 0,
+      "third_category_id": 0,
+      "product_id": 0,
+      "dt": 0,
+      "sale_amount": 0,
+      "hours_sale": 0,
+      "stock_hour6_22_cnt": 0,
+      "hours_stock_status": 0,
+      "discount": 0,
+      "holiday_flag": 0,
+      "activity_flag": 0,
+      "precpt": 0,
+      "avg_temperature": 0,
+      "avg_humidity": 0,
+      "avg_wind_level": 0
+    },
+    "eval": {
+      "city_id": 0,
+      "store_id": 0,
+      "management_group_id": 0,
+      "first_category_id": 0,
+      "second_category_id": 0,
+      "third_category_id": 0,
+      "product_id": 0,
+      "dt": 0,
+      "sale_amount": 0,
+      "hours_sale": 0,
+      "stock_hour6_22_cnt": 0,
+      "hours_stock_status": 0,
+      "discount": 0,
+      "holiday_flag": 0,
+      "activity_flag": 0,
+      "precpt": 0,
+      "avg_temperature": 0,
+      "avg_humidity": 0,
+      "avg_wind_level": 0
+    }
+  },
+  "hierarchy": {
+    "management_groups": 7,
+    "first_categories": 32,
+    "second_categories": 84,
+    "third_categories": 233,
+    "products": 865,
+    "conflicting_product_hierarchies": 0,
+    "conflicting_store_cities": 0
+  },
+  "series_frequency_per_product": {
+    "min_stores_per_product": 1,
+    "max_stores_per_product": 783,
+    "avg_stores_per_product": 57.80346820809248
+  },
+  "hourly_consistency": {
+    "hours_sale_len_min": 24,
+    "hours_sale_len_max": 24,
+    "stock_status_len_min": 24,
+    "stock_status_len_max": 24,
+    "sale_hour_sum_max_diff": 1.4210854715202004e-14,
+    "sale_hour_sum_mismatch_rows": 0,
+    "stock_hours_min": 0,
+    "stock_hours_max": 16,
+    "stock_hours_avg": 3.1803413333333332,
+    "stock_count_sum_max_diff": 0,
+    "holiday_min": 0,
+    "holiday_max": 1,
+    "activity_min": 0,
+    "activity_max": 1
+  },
+  "sales_censoring": {
+    "stockout_zero_sale_rate": 0.034181333333333334,
+    "available_zero_sale_rate": 0.010432,
+    "stockout_but_positive_sales_rows": 1838190,
+    "stockout_rows": 1992006,
+    "zero_sale_rate_given_stockout": 0.07721663488965395
+  },
+  "sales_normalization_checks": {
+    "min_positive_sale": 0.06,
+    "distinct_sale_values": 1363,
+    "rows_not_on_tenth_grid": 95971
+  },
+  "weather_ranges": {
+    "precipitation_min": 0.0,
+    "precipitation_max": 42.5,
+    "temperature_min": 12.06,
+    "temperature_max": 30.88,
+    "humidity_min": 27.35,
+    "humidity_max": 100.0,
+    "wind_min": 0.97,
+    "wind_max": 3.85
+  }
+}

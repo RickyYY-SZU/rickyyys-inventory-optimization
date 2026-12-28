@@ -82,6 +82,8 @@ def build_graph(
                 "\n\n## Planning tools\n"
                 "Use forecast_demand for weekly demand forecasts and safety stock. "
                 "Use optimize_inventory for replenishment quantities and integer inventory plans. "
+                "Use sku_demand_forecast for a supplied M5 product ID and store ID, and "
+                "sku_inventory_plan for its end-to-end constrained simulation. "
                 "These tools use the prepared planning dataset and deterministic Python models; "
                 "never invent forecast or optimization numbers."
             )

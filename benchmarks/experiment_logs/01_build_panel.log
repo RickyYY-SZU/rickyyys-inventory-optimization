@@ -1,0 +1,129 @@
+{
+  "window_start": "2025-06-02",
+  "window_end": "2026-04-19",
+  "complete_weeks": 46,
+  "calendar_days": 322,
+  "coverage_definition": "inventory days / 126 days in the first 18 training weeks; cohort requires coverage_ge_60 and positive gross sales in those 18 weeks",
+  "cohort_pair_count": 11097,
+  "inventory_daily_rows": 9251540,
+  "weekly_panel_rows": 510462,
+  "target_counts": {
+    "rows": 510462,
+    "known_target_rows": 282760,
+    "uncensored_target_rows": 268904,
+    "confirmed_zero_rows": 246695,
+    "unknown_target_rows": 227702
+  },
+  "coverage_groups_sales_active": [
+    {
+      "group": "ge_60",
+      "sales_active_pairs": 11097,
+      "mean_first18_gross_units": 2.206452194286744,
+      "median_first18_gross_units": 2.0,
+      "mean_first18_sale_weeks": 1.9325943948814994,
+      "mean_first18_return_units": 0.12309633234207444,
+      "mean_first18_sales_amount": 193.2362061818472,
+      "mean_training_inventory_coverage": 0.8225839673528202,
+      "division_mix": [
+        {
+          "division": "Scholar Footwear",
+          "pairs": 6168
+        },
+        {
+          "division": "Femme Footwear",
+          "pairs": 3021
+        },
+        {
+          "division": "Junior Apparel",
+          "pairs": 1908
+        }
+      ]
+    },
+    {
+      "group": "ge_80",
+      "sales_active_pairs": 5930,
+      "mean_first18_gross_units": 2.3580101180438446,
+      "median_first18_gross_units": 2.0,
+      "mean_first18_sale_weeks": 2.073693086003373,
+      "mean_first18_return_units": 0.13794266441821249,
+      "mean_first18_sales_amount": 197.63272006744907,
+      "mean_training_inventory_coverage": 0.9298120934714424,
+      "division_mix": [
+        {
+          "division": "Scholar Footwear",
+          "pairs": 3047
+        },
+        {
+          "division": "Femme Footwear",
+          "pairs": 1820
+        },
+        {
+          "division": "Junior Apparel",
+          "pairs": 1063
+        }
+      ]
+    },
+    {
+      "group": "ge_90",
+      "sales_active_pairs": 4120,
+      "mean_first18_gross_units": 2.438106796116505,
+      "median_first18_gross_units": 2.0,
+      "mean_first18_sale_weeks": 2.129854368932039,
+      "mean_first18_return_units": 0.145873786407767,
+      "mean_first18_sales_amount": 210.65370145630737,
+      "mean_training_inventory_coverage": 0.9631376175065279,
+      "division_mix": [
+        {
+          "division": "Scholar Footwear",
+          "pairs": 2012
+        },
+        {
+          "division": "Femme Footwear",
+          "pairs": 1459
+        },
+        {
+          "division": "Junior Apparel",
+          "pairs": 649
+        }
+      ]
+    },
+    {
+      "group": "eq_100",
+      "sales_active_pairs": 1268,
+      "mean_first18_gross_units": 2.2610410094637223,
+      "median_first18_gross_units": 2.0,
+      "mean_first18_sale_weeks": 1.9850157728706626,
+      "mean_first18_return_units": 0.15220820189274448,
+      "mean_first18_sales_amount": 212.2290930599366,
+      "mean_training_inventory_coverage": 1.0,
+      "division_mix": [
+        {
+          "division": "Femme Footwear",
+          "pairs": 850
+        },
+        {
+          "division": "Scholar Footwear",
+          "pairs": 353
+        },
+        {
+          "division": "Junior Apparel",
+          "pairs": 65
+        }
+      ]
+    }
+  ],
+  "coverage_counts_all_pairs": {
+    "all_inventory_pairs": 40124,
+    "ge_60": 17949,
+    "ge_80": 8879,
+    "ge_90": 6340,
+    "eq_100": 2417
+  },
+  "cleaning_policy": {
+    "negative_inventory": "raw value retained; clean_qty_on_hand clips to zero and flags anomaly",
+    "negative_cost": "raw value retained; clean_unit_cost_price is null and flagged",
+    "stock_cost": "recomputed from clean quantity x clean unit cost; raw Cost of Stocks retained",
+    "missing_sales": "zero is assigned only when inventory covers all 7 days and is positive all 7 days",
+    "returns": "kept as positive return_units; net_units = gross_units - return_units"
+  }
+}

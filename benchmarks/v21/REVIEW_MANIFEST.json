@@ -1,0 +1,284 @@
+{
+  "archive_name": "inventory-forecasting-v2.1-review.7z",
+  "excluded": [
+    "original raw datasets",
+    "benchmarks/retail_stocks/prepared/*.parquet",
+    "full V2.1 probability prediction parquet is retained only if small",
+    ".venv and caches",
+    "original V2 archive is preserved separately"
+  ],
+  "file_count_excluding_manifest": 54,
+  "uncompressed_bytes": 26551789,
+  "files": [
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/backend/src/analytics_agent/planning/global_planning.py",
+      "bytes": 30170,
+      "sha256": "0020f22d34bcfbfbcf1433af9a36914fad8336f1fa8e639ab4ddb94b2e660ea5"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store_v2_1/artifact.json",
+      "bytes": 596717,
+      "sha256": "e814da73bec61764a7a7106c7536d7c932205e4e0c2a489b6443a53efcd34488"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store_v2_1/checksums.json",
+      "bytes": 827,
+      "sha256": "db58d170ecc950255214d74a09523bc656eb83b4bdf4ed668f726e2ea5739f36"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store_v2_1/models/conditional_mean.txt",
+      "bytes": 2934253,
+      "sha256": "bb85c3030ad7770ce3ab47d4293e5609232e535c1c1c82ed922116aaeb09137d"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store_v2_1/models/q025.txt",
+      "bytes": 2251725,
+      "sha256": "f8cb54d86def1be30b09a1f07737aecfe4d25e38985ce4bd9d97b09a685bd794"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store_v2_1/models/q100.txt",
+      "bytes": 2149331,
+      "sha256": "fe3df9d17470209f0e345e91ebb776abdc070b6826e01d3036a83e4d866363d3"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store_v2_1/models/q500.txt",
+      "bytes": 2749707,
+      "sha256": "91a1aed77799fe26865b4ee3e83f75a9f456997f32450f5a440b56874496df06"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store_v2_1/models/q900.txt",
+      "bytes": 2738313,
+      "sha256": "8c8b892cba0827025669e03a1ecd956754dd1a548d811459cb9b704bdc595f53"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store_v2_1/models/q950.txt",
+      "bytes": 2660239,
+      "sha256": "4fbb6a7973b5dfe950136ac85d43bc540415fa59089b840d67e0a0e27a90300b"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store_v2_1/models/q975.txt",
+      "bytes": 2476133,
+      "sha256": "3d51afe5e5ae368b220c0836270f06d4d9ccae27088ea24a9e1abf5cf140dbd8"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store_v2_1/runtime_history.npz",
+      "bytes": 387799,
+      "sha256": "72efd708e9ba66b06dc0b65de6cd6ea79c592dc35fa67a4dbeb5d70558a91ac0"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/docs/GLOBAL_PLANNING_AGENT_INTEGRATION.md",
+      "bytes": 8419,
+      "sha256": "c741abb50d84a21f3b4eca43c7dc6c93a723ad3f9b92f19344540cbf7f4ba3e9"
+    },
+    {
+      "path": "02rickyyys-inventory-optimization-advanced/tests/unit/test_global_planning.py",
+      "bytes": 5449,
+      "sha256": "d21088fed67571d7bf911f7b8dc3b72983199c275cc04495cb8c9845a14b5db5"
+    },
+    {
+      "path": "benchmarks/AGENT_INTEGRATION_CHECKS.json",
+      "bytes": 8957,
+      "sha256": "62230db04488bade36b58098eae52832c4c880906e84d8a7a0f2cc1c0eb9a8d1"
+    },
+    {
+      "path": "benchmarks/v21/assemble_v21_report.py",
+      "bytes": 33091,
+      "sha256": "1b1bedfc01a49a319fdf0d4a7bdc55dfd2715691aefeaff94cbeecff9d2b705d"
+    },
+    {
+      "path": "benchmarks/v21/build_v21_diffs.py",
+      "bytes": 4830,
+      "sha256": "64c1b4aaead3c08256d393a3a31c058ec8404186334c7c1f827f360a5780b804"
+    },
+    {
+      "path": "benchmarks/v21/diffs/01_cold_start_v2_to_v21.diff",
+      "bytes": 74411,
+      "sha256": "2e6d9de3e4e236bec5d30df5a46f9349bb25d026453770c3a0f97f750a4ce39f"
+    },
+    {
+      "path": "benchmarks/v21/diffs/02_global_planning_v2_to_v21.diff",
+      "bytes": 3158,
+      "sha256": "e1e14dd216429ee4a0b4bd9e3cba5d9c7c36fa923d1e279478f2e2348dc6e350"
+    },
+    {
+      "path": "benchmarks/v21/diffs/03_global_tests_v2_to_v21.diff",
+      "bytes": 3329,
+      "sha256": "0a9af918ad22b99852c9423df2daf4a12d76de3cb7e8225e41d8b3aacab8ce23"
+    },
+    {
+      "path": "benchmarks/v21/diffs/04_integration_doc_v2_to_v21.diff",
+      "bytes": 2262,
+      "sha256": "7eddc6e2d0288fa42bfeecfcf4c247bc4de91df57b570df872151919d2960799"
+    },
+    {
+      "path": "benchmarks/v21/diffs/CODE_DIFF_SUMMARY.md",
+      "bytes": 1059,
+      "sha256": "2a82ca1133c72fc9013f0563bb0b5b7b1759637610967c68c8d5a132749e32ee"
+    },
+    {
+      "path": "benchmarks/v21/docs/FORECASTING_V2.1_REPORT.md",
+      "bytes": 18845,
+      "sha256": "df2ab26425938bc9aadedf7627d6129a744feed6d7679c239e8e46880d771ebb"
+    },
+    {
+      "path": "benchmarks/v21/figures/01_cold_protocol_wape.pdf",
+      "bytes": 15620,
+      "sha256": "123abeed20d63255ad97d28c77398d2af6abf89ce9519a2dc5d2cfcb9f9c261e"
+    },
+    {
+      "path": "benchmarks/v21/figures/01_cold_protocol_wape.png",
+      "bytes": 41669,
+      "sha256": "b92fdb5e96d4ed761ece4e268a961b03861633721a4a6d177dd5e26dbc5d11dd"
+    },
+    {
+      "path": "benchmarks/v21/figures/02_demand_model_selection.pdf",
+      "bytes": 17546,
+      "sha256": "b9095aa89e0d2015151c2e6add3ae44e3f9dfd9570a22212ddd3a4b6eda1f2f2"
+    },
+    {
+      "path": "benchmarks/v21/figures/02_demand_model_selection.png",
+      "bytes": 82049,
+      "sha256": "894c2f542d70830efe5731c9c36a6e3d687c87947c8dc732a100072f02a0781c"
+    },
+    {
+      "path": "benchmarks/v21/figures/03_probability_coverage_by_frequency.pdf",
+      "bytes": 15865,
+      "sha256": "10c9ff5405720e94fbf8f0283a770c95875421b6dd3ffe1bbe59dd318cc382ed"
+    },
+    {
+      "path": "benchmarks/v21/figures/03_probability_coverage_by_frequency.png",
+      "bytes": 73285,
+      "sha256": "01cc4936da750491c774c62a0fcdd5a2d119d57adac44efd970752eaa366f418"
+    },
+    {
+      "path": "benchmarks/v21/figures/04_inventory_optimizer_ablation.pdf",
+      "bytes": 16939,
+      "sha256": "9885a0f8e510bb8215c0fe612bf00e3f8da5d1edccab62b154819c46e9ff9612"
+    },
+    {
+      "path": "benchmarks/v21/figures/04_inventory_optimizer_ablation.png",
+      "bytes": 66011,
+      "sha256": "f02c25f1d3676c23be23f9a93de7be6a1bbe13961d1fa7398c4fbc5e15d97ce0"
+    },
+    {
+      "path": "benchmarks/v21/figures/05_inventory_forecaster_ablation.pdf",
+      "bytes": 16050,
+      "sha256": "bc3f1eaec5d857b859ca4cf24a187daa0baca2dd93a67c9c01dae2f5431201f5"
+    },
+    {
+      "path": "benchmarks/v21/figures/05_inventory_forecaster_ablation.png",
+      "bytes": 52942,
+      "sha256": "fb93b20be767984d4da0fb18706316d75bc8288c234619f991dbdadb11d62376"
+    },
+    {
+      "path": "benchmarks/v21/figures/06_inventory_sensitivity.pdf",
+      "bytes": 17936,
+      "sha256": "a6e0f1c8cb58c2e85d818f972d3c11a529050a09b19a2132c5d499e207e7d635"
+    },
+    {
+      "path": "benchmarks/v21/figures/06_inventory_sensitivity.png",
+      "bytes": 91685,
+      "sha256": "95be228538f09a6681b48792754e1ff0587ae80e8cace5b118e715f157b139eb"
+    },
+    {
+      "path": "benchmarks/v21/metrics_v21.json",
+      "bytes": 593614,
+      "sha256": "7947ad47194e0da44e08379e681bfb3835b5e38a34250f7307975c0734544e81"
+    },
+    {
+      "path": "benchmarks/v21/package_v21_review.py",
+      "bytes": 4284,
+      "sha256": "56303c38c87bbf9648c57cfc0802fc3b8d17c95276eef042c36652e8bfe4c2f8"
+    },
+    {
+      "path": "benchmarks/v21/prepare_agent_artifact_v21.py",
+      "bytes": 3453,
+      "sha256": "693239ffa3d01eca22c47d69275615245f72d8d8a907eedaf78b5b78e751a1b7"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/cold_start_v21_metrics.json",
+      "bytes": 35013,
+      "sha256": "48feb7fa1b466e42387082167e5ebe2a4772041e1f2727224ecdda2a7d7744af"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/cold_start_v21_sample.csv",
+      "bytes": 1924678,
+      "sha256": "e94bc3a4e6aaf10bf0aaff40d9af85a627a01890981bb792133cbc6e3e4de3a5"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/demand_v21_metrics.json",
+      "bytes": 35347,
+      "sha256": "fbce3402e6e5474ab101d7ba78464f7ce3c985deb090255d3fd1c65e5c4a8417"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/demand_v21_prediction_samples.csv",
+      "bytes": 2443983,
+      "sha256": "42a4adb4b142bdf1c087a2c4e9e73aa16601edd516e3f4530eb3ecbb9a12817f"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/inventory_closed_loop_v21_metrics.json",
+      "bytes": 332842,
+      "sha256": "5a58f3e634a5f72e1864e8fd935ffb27f857ca9fa0e07ffa8aec9fc10d351050"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/inventory_v21_orders.csv",
+      "bytes": 70625,
+      "sha256": "03f8cfd649d8bf42d8e166da9dab32135e7634b8cbde6b36199a83a2defb26f2"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/probability_v21_metrics.json",
+      "bytes": 14567,
+      "sha256": "b760d084f75cd5959cff7e77721727bb438bfae2b3a89b48223202f3aebbcff3"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/probability_v21_predictions.parquet",
+      "bytes": 290631,
+      "sha256": "4151d6d711cfa7500531e45a0177b3678fadb8474db4bc0e17836ca126988951"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/probability_v21_sample.csv",
+      "bytes": 1014215,
+      "sha256": "65f6529f2d9692f01a90a3025c14e6651aa6275abe5de0302984c02be33789e7"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/run_cold_start_v21.py",
+      "bytes": 42992,
+      "sha256": "782c9a55309898d49b3d17659f35c1028252abcc198ea6334db93c5cce946741"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/run_demand_models_v21.py",
+      "bytes": 22113,
+      "sha256": "f7732cbed3a08c6c04550409555080bb0a2ce6dc261ce2742b5233a538f030b3"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/run_inventory_closed_loop_v21.py",
+      "bytes": 38704,
+      "sha256": "7b0a81797618c32b5db4d832df6bc9c6d3c5dd907ccf6726077aa1f0f6c7c6dd"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/run_probability_v21.py",
+      "bytes": 17937,
+      "sha256": "87148500fe9b0926992e2516aea2176799dc8764140222ac592a0a49b443ec11"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/selected_model.json",
+      "bytes": 865,
+      "sha256": "75efd0fe1796fc6bd96083c0722518b02a79e86beebd07f6d0b52e31ee27e97d"
+    },
+    {
+      "path": "benchmarks/v21/retail_stocks/tests/test_cold_start_v21.py",
+      "bytes": 4080,
+      "sha256": "c96375f22207c57717ec3db9991e9cb50e83282c6262abbe10479c8736e15254"
+    },
+    {
+      "path": "benchmarks/v21/V21_PROTOCOL_CHECKS.json",
+      "bytes": 6716,
+      "sha256": "222af9cc163be768d8fc69f0ac91d5da1e41c7bfe36369c59240d3eb4c190661"
+    },
+    {
+      "path": "benchmarks/v21/verify_v21_protocols.py",
+      "bytes": 8509,
+      "sha256": "c6b3b2ff047091972ba2b438b8d34958807df7111520cfb22510723f137e2845"
+    }
+  ]
+}

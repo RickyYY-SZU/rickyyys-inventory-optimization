@@ -1,0 +1,192 @@
+D:\01workspace\03项目\anlyse\benchmarks\m5_sku_store\run_m5_sku_store.py:141: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  sales["_selection_hash"] = sales["id"].map(
+D:\01workspace\03项目\anlyse\benchmarks\m5_sku_store\run_m5_sku_store.py:146: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  sales["_rank"] = sales.groupby(["store_id", "dept_id"])[
+D:\01workspace\03项目\anlyse\benchmarks\m5_sku_store\run_m5_sku_store.py:210: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  selected["_series_id"] = (
+{
+  "selection": {
+    "selection": "For each of 70 store x department strata, select 25 series with the smallest SHA-256(id); no sales outcomes are used.",
+    "raw_series": 30490,
+    "selected_series": 1750,
+    "stores": 10,
+    "departments": 7,
+    "train_target_weeks": [
+      1,
+      217
+    ],
+    "calibration_target_weeks": [
+      218,
+      269
+    ],
+    "test_target_weeks": [
+      270,
+      273
+    ],
+    "training_origins": [
+      53,
+      57,
+      61,
+      65,
+      69,
+      73,
+      77,
+      81,
+      85,
+      89,
+      93,
+      97,
+      101,
+      105,
+      109,
+      113,
+      117,
+      121,
+      125,
+      129,
+      133,
+      137,
+      141,
+      145,
+      149,
+      153,
+      157,
+      161,
+      165,
+      169,
+      173,
+      177,
+      181,
+      185,
+      189,
+      193,
+      197,
+      201,
+      205,
+      209,
+      213
+    ],
+    "calibration_origins": [
+      217,
+      221,
+      225,
+      229,
+      233,
+      237,
+      241,
+      245,
+      249,
+      253,
+      257,
+      261,
+      265
+    ],
+    "test_origin_week": 269,
+    "target": "weekly item-store units summed from seven daily M5 sales",
+    "model": "Global LightGBM Tweedie conditional mean for B-E; native LightGBM quantile regression for probabilities; CQR uses validation targets only.",
+    "future_price_leakage": "Only price as-of the forecast origin and prior 13-week mean are features."
+  },
+  "counts": {
+    "train_rows": 287000,
+    "calibration_rows": 91000,
+    "test_rows": 7000
+  },
+  "overall": {
+    "A_naive": {
+      "n": 7000,
+      "actual_total": 55670.0,
+      "predicted_total": 53796.0,
+      "wape": 0.471529,
+      "mae": 3.75,
+      "rmse": 8.315957,
+      "bias": -0.033663
+    },
+    "A_mean4": {
+      "n": 7000,
+      "actual_total": 55670.0,
+      "predicted_total": 54812.0,
+      "wape": 0.419382,
+      "mae": 3.335286,
+      "rmse": 7.275963,
+      "bias": -0.015412
+    },
+    "A_seasonal_naive_52": {
+      "n": 7000,
+      "actual_total": 55670.0,
+      "predicted_total": 47636.0,
+      "wape": 0.658739,
+      "mae": 5.238857,
+      "rmse": 12.087207,
+      "bias": -0.144315
+    },
+    "B_history_time_price": {
+      "n": 7000,
+      "actual_total": 55670.0,
+      "predicted_total": 51701.016345,
+      "wape": 0.39997,
+      "mae": 3.180904,
+      "rmse": 8.077159,
+      "bias": -0.071295
+    },
+    "C_plus_item_id": {
+      "n": 7000,
+      "actual_total": 55670.0,
+      "predicted_total": 49835.571077,
+      "wape": 0.40652,
+      "mae": 3.232999,
+      "rmse": 8.118305,
+      "bias": -0.104804
+    },
+    "D_plus_product_attributes": {
+      "n": 7000,
+      "actual_total": 55670.0,
+      "predicted_total": 51766.294574,
+      "wape": 0.397592,
+      "mae": 3.161992,
+      "rmse": 8.057551,
+      "bias": -0.070122
+    },
+    "E_attributes_plus_item_id": {
+      "n": 7000,
+      "actual_total": 55670.0,
+      "predicted_total": 49729.427028,
+      "wape": 0.407256,
+      "mae": 3.238846,
+      "rmse": 8.265426,
+      "bias": -0.10671
+    }
+  },
+  "intervals_95": {
+    "uncalibrated_quantiles": {
+      "n": 7000,
+      "nominal_coverage": 0.95,
+      "empirical_coverage": 0.957286,
+      "mean_width": 16.162193,
+      "median_width": 9.582349,
+      "interval_score": 23.082214
+    },
+    "residual_conformal": {
+      "n": 7000,
+      "nominal_coverage": 0.95,
+      "empirical_coverage": 0.952143,
+      "mean_width": 15.481315,
+      "median_width": 14.123479,
+      "interval_score": 41.107999
+    },
+    "cqr": {
+      "n": 7000,
+      "nominal_coverage": 0.95,
+      "empirical_coverage": 0.957286,
+      "mean_width": 16.162193,
+      "median_width": 9.582349,
+      "interval_score": 23.082214
+    }
+  },
+  "agent_artifact": {
+    "path": "D:/01workspace/03项目/anlyse/02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store",
+    "schema_version": "m5-global-sku-artifact/1.0",
+    "origin_week": 269,
+    "series_count": 1750,
+    "checksums_manifest": "D:/01workspace/03项目/anlyse/02rickyyys-inventory-optimization-advanced/data-planning-global/m5_sku_store/checksums.json"
+  }
+}

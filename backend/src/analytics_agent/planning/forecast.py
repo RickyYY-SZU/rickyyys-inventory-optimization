@@ -20,6 +20,22 @@ _MODEL_SPECS = (
     {"name": "holt_additive", "trend": "add", "damped_trend": False},
     {"name": "holt_damped", "trend": "add", "damped_trend": True},
 )
+_SEASONAL_MODEL_SPECS = (
+    {
+        "name": "holt_winters_additive",
+        "trend": "add",
+        "damped_trend": True,
+        "seasonal": "add",
+        "seasonal_periods": 52,
+    },
+    {
+        "name": "holt_winters_multiplicative",
+        "trend": "add",
+        "damped_trend": True,
+        "seasonal": "mul",
+        "seasonal_periods": 52,
+    },
+)
 _FORECAST_CACHE: dict[tuple[Any, ...], dict[str, Any]] = {}
 
 
@@ -37,11 +53,18 @@ def _fit_model(values: list[float], spec: dict[str, Any]):
 
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
+        seasonal = spec.get("seasonal")
+        seasonal_periods = spec.get("seasonal_periods")
+        if seasonal and seasonal_periods and len(values) < seasonal_periods * 2:
+            raise ValueError(
+                f"{spec['name']} requires at least {seasonal_periods * 2} observations"
+            )
         model = ExponentialSmoothing(
             values,
             trend=spec["trend"],
             damped_trend=spec["damped_trend"],
-            seasonal=None,
+            seasonal=seasonal,
+            seasonal_periods=seasonal_periods if seasonal else None,
             initialization_method="estimated",
         )
         return model.fit(optimized=True, remove_bias=True)

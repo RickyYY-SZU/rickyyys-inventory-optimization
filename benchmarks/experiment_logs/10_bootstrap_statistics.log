@@ -1,0 +1,257 @@
+{
+  "method": "Paired cluster bootstrap with 1000 draws and fixed seed 42. WAPE comparisons resample product-store, product, or series clusters; nominal percentile intervals are descriptive.",
+  "ordinary": {
+    "B_vs_mean4_wape": {
+      "cluster": "pair",
+      "clusters": 7451,
+      "observations": 55873,
+      "bootstraps": 1000,
+      "seed": 42,
+      "baseline": "A_mean4",
+      "candidate": "B_history_time",
+      "baseline_wape": 1.527808,
+      "candidate_wape": 1.006228,
+      "relative_wape_improvement": 0.341391,
+      "bootstrap_ci": {
+        "lower_95": 0.326897,
+        "median": 0.340997,
+        "upper_95": 0.353914
+      },
+      "probability_positive_improvement": 1.0
+    },
+    "B_vs_naive_wape": {
+      "cluster": "pair",
+      "clusters": 7451,
+      "observations": 55873,
+      "bootstraps": 1000,
+      "seed": 42,
+      "baseline": "A_naive",
+      "candidate": "B_history_time",
+      "baseline_wape": 1.486096,
+      "candidate_wape": 1.006228,
+      "relative_wape_improvement": 0.322905,
+      "bootstrap_ci": {
+        "lower_95": 0.302822,
+        "median": 0.322568,
+        "upper_95": 0.341758
+      },
+      "probability_positive_improvement": 1.0
+    }
+  },
+  "cold_start": {
+    "H_vs_G_wape": {
+      "cluster": "product_no",
+      "clusters": 20,
+      "observations": 4379,
+      "bootstraps": 1000,
+      "seed": 42,
+      "baseline": "G_attributes_time_history",
+      "candidate": "H_similar_curve",
+      "baseline_wape": 1.408951,
+      "candidate_wape": 1.268873,
+      "relative_wape_improvement": 0.09942,
+      "bootstrap_ci": {
+        "lower_95": 0.065474,
+        "median": 0.099771,
+        "upper_95": 0.145414
+      },
+      "probability_positive_improvement": 1.0
+    },
+    "H_vs_F_wape": {
+      "cluster": "product_no",
+      "clusters": 20,
+      "observations": 4379,
+      "bootstraps": 1000,
+      "seed": 42,
+      "baseline": "F_category_curve_baseline",
+      "candidate": "H_similar_curve",
+      "baseline_wape": 1.131091,
+      "candidate_wape": 1.268873,
+      "relative_wape_improvement": -0.121814,
+      "bootstrap_ci": {
+        "lower_95": -0.185572,
+        "median": -0.12418,
+        "upper_95": -0.077343
+      },
+      "probability_positive_improvement": 0.0
+    }
+  },
+  "quantile_95": {
+    "cqr": {
+      "cluster": "pair",
+      "clusters": 6752,
+      "observations": 52167,
+      "bootstraps": 1000,
+      "seed": 42,
+      "coverage": 0.978761,
+      "coverage_ci": {
+        "lower_95": 0.977341,
+        "median": 0.978767,
+        "upper_95": 0.980216
+      },
+      "mean_width": 1.068187,
+      "mean_width_ci": {
+        "lower_95": 1.059316,
+        "median": 1.06813,
+        "upper_95": 1.077067
+      },
+      "interval_score": 1.555831,
+      "interval_score_ci": {
+        "lower_95": 1.497244,
+        "median": 1.557475,
+        "upper_95": 1.617226
+      }
+    },
+    "residual_conformal": {
+      "cluster": "pair",
+      "clusters": 6752,
+      "observations": 52167,
+      "bootstraps": 1000,
+      "seed": 42,
+      "coverage": 0.937259,
+      "coverage_ci": {
+        "lower_95": 0.934188,
+        "median": 0.937208,
+        "upper_95": 0.94011
+      },
+      "mean_width": 0.774397,
+      "mean_width_ci": {
+        "lower_95": 0.77064,
+        "median": 0.774425,
+        "upper_95": 0.777997
+      },
+      "interval_score": 2.0235,
+      "interval_score_ci": {
+        "lower_95": 1.924053,
+        "median": 2.025794,
+        "upper_95": 2.125513
+      }
+    },
+    "uncalibrated_quantiles": {
+      "cluster": "pair",
+      "clusters": 6752,
+      "observations": 52167,
+      "bootstraps": 1000,
+      "seed": 42,
+      "coverage": 0.978761,
+      "coverage_ci": {
+        "lower_95": 0.977341,
+        "median": 0.978767,
+        "upper_95": 0.980216
+      },
+      "mean_width": 1.068187,
+      "mean_width_ci": {
+        "lower_95": 1.059316,
+        "median": 1.06813,
+        "upper_95": 1.077067
+      },
+      "interval_score": 1.555831,
+      "interval_score_ci": {
+        "lower_95": 1.497244,
+        "median": 1.557475,
+        "upper_95": 1.617226
+      }
+    }
+  },
+  "freshretailnet": {
+    "lightgbm_vs_mean7_wape": {
+      "cluster": "series_id",
+      "clusters": 4969,
+      "observations": 34783,
+      "bootstraps": 1000,
+      "seed": 42,
+      "baseline": "A_mean_7",
+      "candidate": "B_lightgbm_observed_sales",
+      "baseline_wape": 0.36602,
+      "candidate_wape": 0.348095,
+      "relative_wape_improvement": 0.048972,
+      "bootstrap_ci": {
+        "lower_95": 0.038233,
+        "median": 0.049167,
+        "upper_95": 0.058921
+      },
+      "probability_positive_improvement": 1.0
+    },
+    "severe_stockout_lightgbm_vs_mean7_wape": {
+      "cluster": "series_id",
+      "clusters": 2617,
+      "observations": 4700,
+      "bootstraps": 1000,
+      "seed": 42,
+      "baseline": "A_mean_7",
+      "candidate": "B_lightgbm_observed_sales",
+      "baseline_wape": 0.909486,
+      "candidate_wape": 0.878162,
+      "relative_wape_improvement": 0.034442,
+      "bootstrap_ci": {
+        "lower_95": 0.019176,
+        "median": 0.034278,
+        "upper_95": 0.05022
+      },
+      "probability_positive_improvement": 1.0
+    }
+  },
+  "m5_global_sku_store": {
+    "D_attributes_vs_B_wape": {
+      "cluster": "series_cluster",
+      "clusters": 1750,
+      "observations": 7000,
+      "bootstraps": 1000,
+      "seed": 42,
+      "baseline": "B_history_time_price",
+      "candidate": "D_plus_product_attributes",
+      "baseline_wape": 0.39997,
+      "candidate_wape": 0.397592,
+      "relative_wape_improvement": 0.005945,
+      "bootstrap_ci": {
+        "lower_95": -0.000655,
+        "median": 0.005866,
+        "upper_95": 0.012562
+      },
+      "probability_positive_improvement": 0.954
+    },
+    "D_attributes_vs_C_item_wape": {
+      "cluster": "series_cluster",
+      "clusters": 1750,
+      "observations": 7000,
+      "bootstraps": 1000,
+      "seed": 42,
+      "baseline": "C_plus_item_id",
+      "candidate": "D_plus_product_attributes",
+      "baseline_wape": 0.40652,
+      "candidate_wape": 0.397592,
+      "relative_wape_improvement": 0.021963,
+      "bootstrap_ci": {
+        "lower_95": 0.001178,
+        "median": 0.022233,
+        "upper_95": 0.042598
+      },
+      "probability_positive_improvement": 0.983
+    },
+    "cqr_95": {
+      "cluster": "series_cluster",
+      "clusters": 1750,
+      "observations": 7000,
+      "bootstraps": 1000,
+      "seed": 42,
+      "coverage": 0.957286,
+      "coverage_ci": {
+        "lower_95": 0.951854,
+        "median": 0.957429,
+        "upper_95": 0.963143
+      },
+      "mean_width": 16.162193,
+      "mean_width_ci": {
+        "lower_95": 15.140807,
+        "median": 16.153405,
+        "upper_95": 17.227614
+      },
+      "interval_score": 23.082214,
+      "interval_score_ci": {
+        "lower_95": 19.600369,
+        "median": 22.800919,
+        "upper_95": 27.335504
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+--- 02rickyyys-inventory-optimization-advanced/backend/src/analytics_agent/planning/global_planning.py
++++ 02rickyyys-inventory-optimization-advanced/backend/src/analytics_agent/planning/global_planning.py
+@@ -19,7 +19,9 @@
+ import pandas as pd
+
+ PROJECT_ROOT = Path(__file__).resolve().parents[4]
+-DEFAULT_ARTIFACT_DIR = PROJECT_ROOT / "data-planning-global" / "m5_sku_store"
++DEFAULT_ARTIFACT_DIR = (
++    PROJECT_ROOT / "data-planning-global" / "m5_sku_store_v2_1"
++)
+ ARTIFACT_SCHEMA = "m5-global-sku-artifact/1.0"
+
+
+@@ -104,6 +106,13 @@
+     return {
+         "artifact_version": loaded["artifact_hash"],
+         "schema_version": artifact["schema_version"],
++        "model_version": artifact.get("model_version", "2.0.0-benchmark"),
++        "data_time_range": artifact.get("data_time_range", {}),
++        "deployment_scope": artifact.get(
++            "deployment_scope",
++            {"scope": "historical_benchmark_demonstration_only"},
++        ),
++        "model_registry": artifact.get("model_registry", {}),
+         "series_count": artifact["series_count"],
+         "runtime_origin_week": artifact["runtime_origin_week"],
+         "runtime_target_weeks": artifact["runtime_target_weeks"],
+@@ -291,8 +300,13 @@
+     max_relative_width = max(relative_widths, default=0.0)
+     result = {
+         "method": "global_lightgbm_tweedie_quantile_cqr",
++        "model_version": artifact.get("model_version", "2.0.0-benchmark"),
+         "scenario": "m5_sku_store",
+         "inventory_kind": "not_available_in_m5",
++        "deployment_scope": artifact.get(
++            "deployment_scope",
++            {"scope": "historical_benchmark_demonstration_only"},
++        ),
+         "lineage": {
+             "source": "frozen_m5_global_artifact",
+             "artifact_version": loaded["artifact_hash"],
+@@ -304,6 +318,7 @@
+         "service_level": service_level,
+         "interval_nominal_coverage": service_level,
+         "coverage_caveat": artifact["caveat"],
++        "data_time_range": artifact.get("data_time_range", {}),
+         "horizon_weeks": int(horizon_weeks),
+         "series_count": 1,
+         "series": [
+@@ -704,6 +719,9 @@
+         "forecast": forecast,
+         "inventory_kind": "simulated",
+         "inventory_basis": inventory_basis,
++        "model_version": forecast["model_version"],
++        "data_time_range": forecast["data_time_range"],
++        "deployment_scope": forecast["deployment_scope"],
+         "assumptions": {
+             "retail_price_source": "latest historical M5 sell price as of the frozen origin",
+             "unit_purchase_cost": unit_purchase_cost,
+@@ -718,6 +736,10 @@
+             "note": (
+                 "All inventory quantities and procurement constraints are explicit "
+                 "simulation assumptions; only demand history, calendar, and M5 price are observed."
++            ),
++            "production_status": (
++                "historical benchmark demonstration only; never use simulated "
++                "inventory and costs as a production purchase order"
+             ),
+         },
+     }

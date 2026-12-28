@@ -1,0 +1,422 @@
+{
+  "dataset": "Retail Transactions and Stocks Data",
+  "sales_columns": [
+    "Transaction Date",
+    "Sales Type",
+    "Is Return",
+    "Reason of Return",
+    "Supplier",
+    "Product No",
+    "Product Description",
+    "Product Division",
+    "Product Category",
+    "Product Subcategory",
+    "Product Segment",
+    "Store",
+    "Sales Channel",
+    "Qty Sold",
+    "Sales Amount",
+    "Cogs",
+    "Number of Transactions"
+  ],
+  "inventory_columns": [
+    "Start Date",
+    "End Date",
+    "Stock Status",
+    "Supplier",
+    "Product No",
+    "Product Description",
+    "Product Division",
+    "Product Category",
+    "Product Subcategory",
+    "Product Segment",
+    "Store",
+    "Store Type",
+    "Sales Channel",
+    "Qty on hand",
+    "Stocks Selling Amount",
+    "Cost of Stocks",
+    "Stock Unit Selling Price",
+    "Stock Unit Cost Price"
+  ],
+  "sales_summary": {
+    "rows": 125751,
+    "date_min": "2025-06-01",
+    "date_max": "2026-04-24",
+    "days": 326,
+    "stores": 40,
+    "products": 2326,
+    "suppliers": 30,
+    "divisions": 3,
+    "categories": 27,
+    "subcategories": 51,
+    "segments": 600,
+    "channels": 1,
+    "qty_sold_total": 116995.0,
+    "sales_amount_total": 10482110.250006657,
+    "cogs_total": 5847751.099899548,
+    "transaction_count_total": 131120,
+    "qty_min": -3.0,
+    "qty_max": 14.0,
+    "amount_min": -380.0,
+    "amount_max": 2660.0,
+    "exact_duplicate_extra_rows": 0,
+    "natural_key_extra_rows": 0
+  },
+  "sales_missing_counts": {
+    "Transaction Date": 0,
+    "Sales Type": 0,
+    "Is Return": 0,
+    "Reason of Return": 125751,
+    "Supplier": 0,
+    "Product No": 0,
+    "Product Description": 0,
+    "Product Division": 0,
+    "Product Category": 0,
+    "Product Subcategory": 0,
+    "Product Segment": 0,
+    "Store": 0,
+    "Sales Channel": 0,
+    "Qty Sold": 0,
+    "Sales Amount": 0,
+    "Cogs": 0,
+    "Number of Transactions": 0
+  },
+  "sales_types": [
+    {
+      "value": "Full Price",
+      "rows": 93929,
+      "qty": 87259.0,
+      "amount": 8896456.660001686
+    },
+    {
+      "value": "Promo",
+      "rows": 23651,
+      "qty": 21845.0,
+      "amount": 1312929.8599998339
+    },
+    {
+      "value": "Markdown Tier 1",
+      "rows": 4384,
+      "qty": 4025.0,
+      "amount": 177712.43999999814
+    },
+    {
+      "value": "Markdown Tier 2",
+      "rows": 2434,
+      "qty": 2367.0,
+      "amount": 77602.53000000045
+    },
+    {
+      "value": "Clearance",
+      "rows": 1353,
+      "qty": 1499.0,
+      "amount": 17408.75999999981
+    }
+  ],
+  "sales_channels": [
+    {
+      "value": "Channel Alpha",
+      "rows": 125751,
+      "qty": 116995.0,
+      "amount": 10482110.250006657
+    }
+  ],
+  "returns": {
+    "return_rows": 7491,
+    "non_return_rows": 118260,
+    "return_qty": -7547.0,
+    "return_amount": -733571.0099999837,
+    "return_reasons": 0,
+    "positive_qty_return_rows": 0,
+    "negative_qty_non_return_rows": 0
+  },
+  "return_reasons": [
+    {
+      "reason": "<NULL>",
+      "rows": 7491
+    }
+  ],
+  "sales_hierarchy": {
+    "products": 2326,
+    "conflicting_product_hierarchies": 0,
+    "product_store_pairs": 50447
+  },
+  "sales_implied_prices": {
+    "median_implied_price": 90.0,
+    "p95_implied_price": 160.0,
+    "min_implied_price": 0.0,
+    "max_implied_price": 250.0
+  },
+  "sample_products_by_qty": [
+    {
+      "product_no": "PROD-100805",
+      "description": "PROD-102578 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Flight Classic",
+      "subcategory": "Scholar Footwear Flight Classic Zephyr",
+      "segment": "SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "supplier": "Vendor 0166",
+      "qty_sold": 1170.0,
+      "sales_amount": 102481.98999999999,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-140871",
+      "description": "PROD-100439 SEG-500064 Scholar Footwear Boot Collection Woodland",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Boot Collection",
+      "subcategory": "Scholar Footwear Boot Collection Woodland",
+      "segment": "SEG-500064 Scholar Footwear Boot Collection Woodland",
+      "supplier": "Vendor 0246",
+      "qty_sold": 915.0,
+      "sales_amount": 104027.5,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-100804",
+      "description": "PROD-102576 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Flight Classic",
+      "subcategory": "Scholar Footwear Flight Classic Zephyr",
+      "segment": "SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "supplier": "Vendor 0166",
+      "qty_sold": 834.0,
+      "sales_amount": 72822.5,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-100803",
+      "description": "PROD-102577 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Flight Classic",
+      "subcategory": "Scholar Footwear Flight Classic Zephyr",
+      "segment": "SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "supplier": "Vendor 0166",
+      "qty_sold": 816.0,
+      "sales_amount": 71496.48,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-100802",
+      "description": "PROD-102574 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Flight Classic",
+      "subcategory": "Scholar Footwear Flight Classic Zephyr",
+      "segment": "SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "supplier": "Vendor 0166",
+      "qty_sold": 640.0,
+      "sales_amount": 56361.5,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-140870",
+      "description": "PROD-100438 SEG-500064 Scholar Footwear Boot Collection Woodland",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Boot Collection",
+      "subcategory": "Scholar Footwear Boot Collection Woodland",
+      "segment": "SEG-500064 Scholar Footwear Boot Collection Woodland",
+      "supplier": "Vendor 0246",
+      "qty_sold": 546.0,
+      "sales_amount": 61705.0,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-100801",
+      "description": "PROD-102575 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Flight Classic",
+      "subcategory": "Scholar Footwear Flight Classic Zephyr",
+      "segment": "SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "supplier": "Vendor 0166",
+      "qty_sold": 514.0,
+      "sales_amount": 44663.49,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-100439",
+      "description": "PROD-164668 SEG-515333 Scholar Footwear Court Casual Zephyr",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Court Casual",
+      "subcategory": "Scholar Footwear Court Casual Zephyr",
+      "segment": "SEG-515333 Scholar Footwear Court Casual Zephyr",
+      "supplier": "Vendor 0166",
+      "qty_sold": 499.0,
+      "sales_amount": 36847.11000000013,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-140869",
+      "description": "PROD-100437 SEG-500064 Scholar Footwear Boot Collection Woodland",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Boot Collection",
+      "subcategory": "Scholar Footwear Boot Collection Woodland",
+      "segment": "SEG-500064 Scholar Footwear Boot Collection Woodland",
+      "supplier": "Vendor 0246",
+      "qty_sold": 483.0,
+      "sales_amount": 55251.9,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-161865",
+      "description": "PROD-101708 SEG-500224 Scholar Footwear Sandals Varied",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Sandals",
+      "subcategory": "Scholar Footwear Sandals Varied",
+      "segment": "SEG-500224 Scholar Footwear Sandals Varied",
+      "supplier": "Vendor 0054",
+      "qty_sold": 466.0,
+      "sales_amount": 18009.239999999998,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-100800",
+      "description": "PROD-102572 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Flight Classic",
+      "subcategory": "Scholar Footwear Flight Classic Zephyr",
+      "segment": "SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "supplier": "Vendor 0166",
+      "qty_sold": 427.0,
+      "sales_amount": 37237.5,
+      "stores": 40
+    },
+    {
+      "product_no": "PROD-100799",
+      "description": "PROD-102573 SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "division": "Scholar Footwear",
+      "category": "Scholar Footwear Flight Classic",
+      "subcategory": "Scholar Footwear Flight Classic Zephyr",
+      "segment": "SEG-500351 Scholar Footwear Flight Classic Zephyr",
+      "supplier": "Vendor 0166",
+      "qty_sold": 405.0,
+      "sales_amount": 35463.5,
+      "stores": 40
+    }
+  ],
+  "inventory_summary": {
+    "rows": 284755,
+    "start_date_min": "2025-06-01",
+    "start_date_max": "2026-04-24",
+    "end_date_min": "2025-06-01",
+    "end_date_max": "9999-12-31",
+    "stores": 40,
+    "products": 2326,
+    "suppliers": 30,
+    "divisions": 3,
+    "categories": 27,
+    "subcategories": 51,
+    "segments": 600,
+    "stock_statuses": 5,
+    "store_types": 1,
+    "channels": 1,
+    "qty_on_hand_total": 653407,
+    "qty_on_hand_avg": 2.2946287159136802,
+    "qty_on_hand_min": -9,
+    "qty_on_hand_max": 56,
+    "zero_qty_rows": 13869,
+    "negative_qty_rows": 1380,
+    "open_ended_rows": 22701,
+    "negative_unit_cost_rows": 25,
+    "unit_selling_price_min": 0.0,
+    "unit_selling_price_max": 250.0,
+    "unit_cost_min": -16.94,
+    "unit_cost_max": 336.38,
+    "exact_duplicate_extra_rows": 0,
+    "natural_key_extra_rows": 0
+  },
+  "inventory_missing_counts": {
+    "Start Date": 0,
+    "End Date": 0,
+    "Stock Status": 0,
+    "Supplier": 0,
+    "Product No": 0,
+    "Product Description": 0,
+    "Product Division": 0,
+    "Product Category": 0,
+    "Product Subcategory": 0,
+    "Product Segment": 0,
+    "Store": 0,
+    "Store Type": 0,
+    "Sales Channel": 0,
+    "Qty on hand": 0,
+    "Stocks Selling Amount": 0,
+    "Cost of Stocks": 0,
+    "Stock Unit Selling Price": 0,
+    "Stock Unit Cost Price": 0
+  },
+  "stock_statuses": [
+    {
+      "value": "Full Price",
+      "rows": 261899,
+      "qty_on_hand": 603868
+    },
+    {
+      "value": "Markdown Tier 1",
+      "rows": 12091,
+      "qty_on_hand": 23900
+    },
+    {
+      "value": "Markdown Tier 2",
+      "rows": 6937,
+      "qty_on_hand": 15440
+    },
+    {
+      "value": "Clearance",
+      "rows": 3798,
+      "qty_on_hand": 10149
+    },
+    {
+      "value": "Promo",
+      "rows": 30,
+      "qty_on_hand": 50
+    }
+  ],
+  "inventory_channels": [
+    {
+      "store_type": "Retail Storefront",
+      "channel": "Channel Alpha",
+      "rows": 284755,
+      "stores": 40,
+      "products": 2326
+    }
+  ],
+  "inventory_arithmetic": {
+    "selling_amount_max_diff": 1.1368683772161603e-13,
+    "selling_amount_mismatch_rows": 0,
+    "stock_cost_max_diff": 245.47,
+    "stock_cost_mismatch_rows": 8402
+  },
+  "inventory_intervals": {
+    "mean_days": 232207.15215887342,
+    "min_days": 1,
+    "max_days": 2912657,
+    "inverted_intervals": 0
+  },
+  "inventory_overlap": {
+    "overlapping_same_sku_store_channel_pairs": 0
+  },
+  "daily_inventory_coverage": {
+    "pairs_with_inventory": 60968,
+    "min_days": 1,
+    "max_days": 328,
+    "mean_days": 153.63771158640597,
+    "fully_covered_pairs": 491,
+    "partial_coverage_pairs": 60477
+  },
+  "entity_coverage": {
+    "sales_products": 2326,
+    "inventory_products": 2326,
+    "sales_products_in_inventory": 2326,
+    "sales_stores_in_inventory": 40,
+    "common_product_store_pairs": 47859
+  },
+  "sales_missing_calendar_dates": [
+    {
+      "missing_date": "2025-11-27"
+    },
+    {
+      "missing_date": "2025-12-25"
+    }
+  ]
+}

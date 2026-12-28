@@ -1,0 +1,14 @@
+{
+  "report": "D:/01workspace/03项目/anlyse/benchmarks/docs/FORECASTING_V2_REPORT.md",
+  "metrics": "D:/01workspace/03项目/anlyse/benchmarks/metrics.json",
+  "figures": [
+    "01_ordinary_forecasting_wape.png",
+    "02_cold_start_wape.png",
+    "03_quantile_cqr_intervals.png",
+    "04_frn_stockout_wape.png",
+    "05_inventory_policy_comparison.png",
+    "06_inventory_sensitivity.png",
+    "07_m5_global_sku_store_wape.png"
+  ],
+  "sample_products": 12
+}

@@ -1,0 +1,24 @@
+Environment:
+- Windows 11
+- CPython 3.12.16 (uv-managed standard CPython)
+- OR-Tools 9.15.6755
+- SQLGlot 29.0.1
+
+Commands:
+- python -m pytest tests/unit -q
+- python scripts/benchmark_upgrade.py
+- frontend: pnpm build
+
+Results:
+- tests/unit: 303 passed
+- benchmark: 120 weekly observations
+- interval coverage: 64.1667% -> 93.3333%
+- WAPE: 17.8948% -> 18.5688%
+- mean interval width: 38.3333 -> 80.2917
+- frontend production build: passed
+
+Notes:
+- The holdout had been inspected before this run and is not an independent blind test.
+- The measured improvement is prediction-interval coverage, not point-forecast accuracy.
+- Inventory optimization has functional solver/simulation validation but no paired baseline
+  benchmark for cost or stockout reduction in this repository.

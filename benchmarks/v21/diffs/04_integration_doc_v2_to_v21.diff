@@ -1,0 +1,26 @@
+--- 02rickyyys-inventory-optimization-advanced/docs/GLOBAL_PLANNING_AGENT_INTEGRATION.md
++++ 02rickyyys-inventory-optimization-advanced/docs/GLOBAL_PLANNING_AGENT_INTEGRATION.md
+@@ -1,4 +1,9 @@
+ # M5 全局 SKU 需求预测与补货 Agent 集成说明
++
++> V2.1 更新：当前默认 artifact 为 `data-planning-global/m5_sku_store_v2_1/`，
++> `model_version=2.1.0-benchmark`。V2 artifact 保留不变。所有响应都返回
++> M5 数据时间范围、模型版本和 `historical_benchmark_demonstration_only`
++> 范围；补货结果明确 `not_for_production_purchase=true`。
+
+ ## 1. 目标与边界
+
+@@ -150,3 +155,13 @@
+ - CQR 使用滚动验证残差，时间相关与分布漂移下不保证严格覆盖率。
+ - M5 无真实库存和采购约束，因此当前工具用于可复现的模拟决策，不可直接作为生产采购指令。
+ - 当前只集成了通过离线验证的 M5 全局组件；Retail Stocks 与 FreshRetailNet 实验模块仍作为可复现 benchmark，不自动参与生产路由。
++
++## 9. V2.1 模型版本、服务水平与无解处理
++
++- 模型版本：`2.1.0-benchmark`，由 V2 artifact 逐文件复制并增加版本、数据时间范围和 deployment scope 元数据，V2 目录保持不变。
++- 数据时间范围：观测区间 `2011-01-29` 至 `2016-04-16`；训练目标周 1–217，校准周 218–269，冻结推理目标周 270–273。
++- 模型注册表同时保留 Retail Stocks V2.1 状态为 `benchmark_only_not_routed`：内部验证虽用 Tweedie 取代 L1 来控制 Bias，但回顾性 WAPE 仍高于 Zero baseline，因此不接入生产路由。
++- 服务水平：全局 SKU 预测支持 0.90 与 0.95 两个经 CQR 校准的水平；其他水平明确拒绝，避免把未校准分位数误标为任意覆盖率。
++- 无可行解：当初始库存/预算/服务水平冲突时返回 `INFEASIBLE`、冲突核心与显式重规划选项，不自动放宽约束。
++- 端到端校验：CP-SAT 后用独立分位数重采样场景重新检查容量与服务，并由测试覆盖最优解、无解、两个服务水平和旧接口兼容。
++- 历史 benchmark 演示与生产采购严格分离；模拟库存、MOQ、成本、容量和预算不能作为真实采购单。

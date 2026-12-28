@@ -1,0 +1,531 @@
+{
+  "seed": 42,
+  "version": "2.1",
+  "protocol": {
+    "point_model_from_internal_selection": "LGBM_Tweedie",
+    "training_target_weeks": [
+      1,
+      38
+    ],
+    "training_origins": [
+      13,
+      17,
+      21,
+      25,
+      29,
+      33
+    ],
+    "calibration_target_weeks": [
+      39,
+      42
+    ],
+    "test_target_weeks": [
+      43,
+      46
+    ],
+    "test_warning": "Weeks 43-46 were inspected in V2 and are retrospective, not untouched.",
+    "quantiles": [
+      0.025,
+      0.1,
+      0.5,
+      0.9,
+      0.95,
+      0.975
+    ],
+    "conditional_mean": "LGBM_Tweedie",
+    "cqr_qhat_95": 0.0,
+    "residual_conformal_qhat_95": 0.951968,
+    "raw_quantile_crossings": 907
+  },
+  "counts": {
+    "train": 154471,
+    "calibration": 14578,
+    "test": 11449
+  },
+  "overall": {
+    "point": {
+      "LGBM_Tweedie": {
+        "n": 11449,
+        "actual_total": 2016.0,
+        "predicted_total": 1233.859786,
+        "wape": 1.295483,
+        "mae": 0.228115,
+        "rmse": 0.48114,
+        "bias": -0.387966
+      },
+      "P50": {
+        "n": 11449,
+        "actual_total": 2016.0,
+        "predicted_total": 131.881082,
+        "wape": 1.029931,
+        "mae": 0.181356,
+        "rmse": 0.53232,
+        "bias": -0.934583
+      }
+    },
+    "interval_95": {
+      "uncalibrated": {
+        "n": 11449,
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.975194,
+        "mean_width": 1.159984,
+        "interval_score": 1.868269,
+        "mean_above_upper": 0.017707,
+        "mean_below_lower": 0.0
+      },
+      "residual_conformal": {
+        "n": 11449,
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.949603,
+        "mean_width": 1.059088,
+        "interval_score": 2.193554,
+        "mean_above_upper": 0.027812,
+        "mean_below_lower": 0.000549
+      },
+      "cqr": {
+        "n": 11449,
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.975194,
+        "mean_width": 1.159984,
+        "interval_score": 1.868269,
+        "mean_above_upper": 0.017707,
+        "mean_below_lower": 0.0
+      }
+    },
+    "pinball": {
+      "0.025": 0.004402,
+      "0.1": 0.017609,
+      "0.5": 0.090678,
+      "0.9": 0.112737,
+      "0.95": 0.074055,
+      "0.975": 0.042305
+    }
+  },
+  "by_horizon": {
+    "1": {
+      "point": {
+        "LGBM_Tweedie": {
+          "n": 3164,
+          "actual_total": 522.0,
+          "predicted_total": 356.595634,
+          "wape": 1.342853,
+          "mae": 0.221545,
+          "rmse": 0.44577,
+          "bias": -0.316867
+        },
+        "P50": {
+          "n": 3164,
+          "actual_total": 522.0,
+          "predicted_total": 37.283176,
+          "wape": 1.011947,
+          "mae": 0.166952,
+          "rmse": 0.48968,
+          "bias": -0.928576
+        }
+      },
+      "interval_95": {
+        "uncalibrated": {
+          "n": 3164,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.978824,
+          "mean_width": 1.190884,
+          "interval_score": 1.718824,
+          "mean_above_upper": 0.013199,
+          "mean_below_lower": 0.0
+        },
+        "residual_conformal": {
+          "n": 3164,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.956384,
+          "mean_width": 1.064058,
+          "interval_score": 1.959632,
+          "mean_above_upper": 0.021961,
+          "mean_below_lower": 0.000429
+        },
+        "cqr": {
+          "n": 3164,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.978824,
+          "mean_width": 1.190884,
+          "interval_score": 1.718824,
+          "mean_above_upper": 0.013199,
+          "mean_below_lower": 0.0
+        }
+      },
+      "pinball": {
+        "0.025": 0.004125,
+        "0.1": 0.016498,
+        "0.5": 0.083476,
+        "0.9": 0.104453,
+        "0.95": 0.07081,
+        "0.975": 0.038846
+      }
+    },
+    "2": {
+      "point": {
+        "LGBM_Tweedie": {
+          "n": 3001,
+          "actual_total": 690.0,
+          "predicted_total": 303.563803,
+          "wape": 1.165075,
+          "mae": 0.267878,
+          "rmse": 0.604492,
+          "bias": -0.560052
+        },
+        "P50": {
+          "n": 3001,
+          "actual_total": 690.0,
+          "predicted_total": 27.700044,
+          "wape": 1.025837,
+          "mae": 0.235864,
+          "rmse": 0.671428,
+          "bias": -0.959855
+        }
+      },
+      "interval_95": {
+        "uncalibrated": {
+          "n": 3001,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.962013,
+          "mean_width": 1.14097,
+          "interval_score": 2.493354,
+          "mean_above_upper": 0.03381,
+          "mean_below_lower": 0.0
+        },
+        "residual_conformal": {
+          "n": 3001,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.929357,
+          "mean_width": 1.052484,
+          "interval_score": 3.092359,
+          "mean_above_upper": 0.050397,
+          "mean_below_lower": 0.0006
+        },
+        "cqr": {
+          "n": 3001,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.962013,
+          "mean_width": 1.14097,
+          "interval_score": 2.493354,
+          "mean_above_upper": 0.03381,
+          "mean_below_lower": 0.0
+        }
+      },
+      "pinball": {
+        "0.025": 0.005748,
+        "0.1": 0.022992,
+        "0.5": 0.117932,
+        "0.9": 0.147661,
+        "0.95": 0.095085,
+        "0.975": 0.056586
+      }
+    },
+    "3": {
+      "point": {
+        "LGBM_Tweedie": {
+          "n": 2820,
+          "actual_total": 410.0,
+          "predicted_total": 291.002359,
+          "wape": 1.39097,
+          "mae": 0.202233,
+          "rmse": 0.412465,
+          "bias": -0.290238
+        },
+        "P50": {
+          "n": 2820,
+          "actual_total": 410.0,
+          "predicted_total": 32.574823,
+          "wape": 1.043409,
+          "mae": 0.151701,
+          "rmse": 0.453226,
+          "bias": -0.920549
+        }
+      },
+      "interval_95": {
+        "uncalibrated": {
+          "n": 2820,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.98227,
+          "mean_width": 1.143265,
+          "interval_score": 1.582797,
+          "mean_above_upper": 0.010988,
+          "mean_below_lower": 0.0
+        },
+        "residual_conformal": {
+          "n": 2820,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.953191,
+          "mean_width": 1.054526,
+          "interval_score": 1.82029,
+          "mean_above_upper": 0.01851,
+          "mean_below_lower": 0.000634
+        },
+        "cqr": {
+          "n": 2820,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.98227,
+          "mean_width": 1.143265,
+          "interval_score": 1.582797,
+          "mean_above_upper": 0.010988,
+          "mean_below_lower": 0.0
+        }
+      },
+      "pinball": {
+        "0.025": 0.003635,
+        "0.1": 0.014539,
+        "0.5": 0.075851,
+        "0.9": 0.0941,
+        "0.95": 0.062871,
+        "0.975": 0.035935
+      }
+    },
+    "4": {
+      "point": {
+        "LGBM_Tweedie": {
+          "n": 2464,
+          "actual_total": 394.0,
+          "predicted_total": 282.697989,
+          "wape": 1.361738,
+          "mae": 0.217745,
+          "rmse": 0.425123,
+          "bias": -0.282492
+        },
+        "P50": {
+          "n": 2464,
+          "actual_total": 394.0,
+          "predicted_total": 34.323039,
+          "wape": 1.046901,
+          "mae": 0.167402,
+          "rmse": 0.473911,
+          "bias": -0.912886
+        }
+      },
+      "interval_95": {
+        "uncalibrated": {
+          "n": 2464,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.97849,
+          "mean_width": 1.162599,
+          "interval_score": 1.625573,
+          "mean_above_upper": 0.011574,
+          "mean_below_lower": 0.0
+        },
+        "residual_conformal": {
+          "n": 2464,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.961445,
+          "mean_width": 1.065971,
+          "interval_score": 1.826435,
+          "mean_above_upper": 0.018466,
+          "mean_below_lower": 0.000545
+        },
+        "cqr": {
+          "n": 2464,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.97849,
+          "mean_width": 1.162599,
+          "interval_score": 1.625573,
+          "mean_above_upper": 0.011574,
+          "mean_below_lower": 0.0
+        }
+      },
+      "pinball": {
+        "0.025": 0.003998,
+        "0.1": 0.01599,
+        "0.5": 0.083701,
+        "0.9": 0.10217,
+        "0.95": 0.065408,
+        "0.975": 0.036642
+      }
+    }
+  },
+  "by_history_frequency": {
+    "intermittent_lt_0p1": {
+      "point": {
+        "LGBM_Tweedie": {
+          "n": 7272,
+          "actual_total": 705.0,
+          "predicted_total": 378.949093,
+          "wape": 1.423331,
+          "mae": 0.137988,
+          "rmse": 0.331529,
+          "bias": -0.462484
+        },
+        "P50": {
+          "n": 7272,
+          "actual_total": 705.0,
+          "predicted_total": 5.553888,
+          "wape": 0.997969,
+          "mae": 0.09675,
+          "rmse": 0.342839,
+          "bias": -0.992122
+        }
+      },
+      "interval_95": {
+        "uncalibrated": {
+          "n": 7272,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.990649,
+          "mean_width": 1.030875,
+          "interval_score": 1.384981,
+          "mean_above_upper": 0.008853,
+          "mean_below_lower": 0.0
+        },
+        "residual_conformal": {
+          "n": 7272,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.955858,
+          "mean_width": 1.004078,
+          "interval_score": 1.385933,
+          "mean_above_upper": 0.009546,
+          "mean_below_lower": 0.0
+        },
+        "cqr": {
+          "n": 7272,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.990649,
+          "mean_width": 1.030875,
+          "interval_score": 1.384981,
+          "mean_above_upper": 0.008853,
+          "mean_below_lower": 0.0
+        }
+      },
+      "pinball": {
+        "0.025": 0.002424,
+        "0.1": 0.009695,
+        "0.5": 0.048375,
+        "0.9": 0.083229,
+        "0.95": 0.062537,
+        "0.975": 0.032201
+      }
+    },
+    "low_0p1_to_0p3": {
+      "point": {
+        "LGBM_Tweedie": {
+          "n": 3131,
+          "actual_total": 681.0,
+          "predicted_total": 421.997183,
+          "wape": 1.336257,
+          "mae": 0.290639,
+          "rmse": 0.500498,
+          "bias": -0.380327
+        },
+        "P50": {
+          "n": 3131,
+          "actual_total": 681.0,
+          "predicted_total": 33.228162,
+          "wape": 1.021538,
+          "mae": 0.222187,
+          "rmse": 0.545229,
+          "bias": -0.951207
+        }
+      },
+      "interval_95": {
+        "uncalibrated": {
+          "n": 3131,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.955925,
+          "mean_width": 1.160049,
+          "interval_score": 1.989892,
+          "mean_above_upper": 0.020746,
+          "mean_below_lower": 0.0
+        },
+        "residual_conformal": {
+          "n": 3131,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.969339,
+          "mean_width": 1.086748,
+          "interval_score": 2.124259,
+          "mean_above_upper": 0.025938,
+          "mean_below_lower": 0.0
+        },
+        "cqr": {
+          "n": 3131,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.955925,
+          "mean_width": 1.160049,
+          "interval_score": 1.989892,
+          "mean_above_upper": 0.020746,
+          "mean_below_lower": 0.0
+        }
+      },
+      "pinball": {
+        "0.025": 0.005438,
+        "0.1": 0.02175,
+        "0.5": 0.111093,
+        "0.9": 0.134658,
+        "0.95": 0.07342,
+        "0.975": 0.04431
+      }
+    },
+    "regular_ge_0p3": {
+      "point": {
+        "LGBM_Tweedie": {
+          "n": 1046,
+          "actual_total": 630.0,
+          "predicted_total": 432.913509,
+          "wape": 1.108339,
+          "mae": 0.667547,
+          "rmse": 1.009897,
+          "bias": -0.312836
+        },
+        "P50": {
+          "n": 1046,
+          "actual_total": 630.0,
+          "predicted_total": 93.099032,
+          "wape": 1.07477,
+          "mae": 0.647328,
+          "rmse": 1.180925,
+          "bias": -0.852224
+        }
+      },
+      "interval_95": {
+        "uncalibrated": {
+          "n": 1046,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.92543,
+          "mean_width": 2.057386,
+          "interval_score": 4.864128,
+          "mean_above_upper": 0.070169,
+          "mean_below_lower": 0.0
+        },
+        "residual_conformal": {
+          "n": 1046,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.847036,
+          "mean_width": 1.358734,
+          "interval_score": 8.01572,
+          "mean_above_upper": 0.160412,
+          "mean_below_lower": 0.006012
+        },
+        "cqr": {
+          "n": 1046,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.92543,
+          "mean_width": 2.057386,
+          "interval_score": 4.864128,
+          "mean_above_upper": 0.070169,
+          "mean_below_lower": 0.0
+        }
+      },
+      "pinball": {
+        "0.025": 0.015057,
+        "0.1": 0.060229,
+        "0.5": 0.323664,
+        "0.9": 0.252272,
+        "0.95": 0.15603,
+        "0.975": 0.106546
+      }
+    }
+  },
+  "metric_distinction": {
+    "prediction_interval_coverage": "Share of target observations between forecast interval bounds.",
+    "cycle_service_level": "Probability that demand in an inventory review cycle is fully met; computed only in the inventory simulation, not copied from interval coverage.",
+    "fill_rate": "Units sold divided by total demand in a scenario or the aggregate volume."
+  },
+  "limitations": [
+    "Calibration uses four correlated horizons for the same product-store pair.",
+    "The final weeks are already viewed and do not provide fresh external validation.",
+    "CQR is not forced to improve over uncalibrated quantiles."
+  ]
+}

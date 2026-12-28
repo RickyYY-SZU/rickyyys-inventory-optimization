@@ -1,0 +1,6 @@
+﻿warehouse_id,warehouse_name,city,country,source_capacity_value,source_capacity_uom,target_initial_utilization,model_capacity_units,capacity_basis
+CA_1,M5 Store CA_1,CA,USA,272751,units,0.2321,272751,m5_history_plus_documented_simulation_assumptions
+CA_3,M5 Store CA_3,CA,USA,395145,units,0.2335,395145,m5_history_plus_documented_simulation_assumptions
+TX_2,M5 Store TX_2,TX,USA,252204,units,0.2349,252204,m5_history_plus_documented_simulation_assumptions
+WI_2,M5 Store WI_2,WI,USA,320003,units,0.247,320003,m5_history_plus_documented_simulation_assumptions
+WI_3,M5 Store WI_3,WI,USA,243254,units,0.2391,243254,m5_history_plus_documented_simulation_assumptions

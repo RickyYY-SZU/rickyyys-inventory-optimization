@@ -1,0 +1,1273 @@
+{
+  "seed": 42,
+  "version": "2.1",
+  "selection_protocol": {
+    "training_targets": [
+      1,
+      18
+    ],
+    "internal_validation_targets": [
+      19,
+      22
+    ],
+    "final_retrospective_targets": [
+      43,
+      46
+    ],
+    "final_window_warning": "Weeks 43-46 were already inspected in V2 and are not an untouched external test set. They are reported only after the selection rule is frozen.",
+    "score": "0.50*WAPE + 0.25*abs(total Bias) + 0.25*RMSE/mean(actual), fixed before retrospective evaluation.",
+    "selection_gate": "Absolute internal-validation total Bias must be <=0.25; among models passing this gate, choose the lowest composite score. This prevents a median-like model with -98% bias from winning.",
+    "no_test_tuning": true
+  },
+  "candidates": [
+    "Zero",
+    "Naive",
+    "Mean4",
+    "SES",
+    "Croston",
+    "SBA",
+    "TSB",
+    "LGBM_L1",
+    "LGBM_L2",
+    "LGBM_Poisson",
+    "LGBM_Tweedie",
+    "Hurdle"
+  ],
+  "internal_validation": {
+    "Zero": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 0.0,
+      "wape": 1.0,
+      "mae": 0.082311,
+      "rmse": 0.327098,
+      "bias": -1.0,
+      "rmse_over_mean_actual": 3.973946,
+      "median_pinball_loss": 0.041155
+    },
+    "Naive": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 3165.0,
+      "wape": 1.971807,
+      "mae": 0.162301,
+      "rmse": 0.446261,
+      "bias": 0.351986,
+      "rmse_over_mean_actual": 5.421665,
+      "median_pinball_loss": 0.08115
+    },
+    "Mean4": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 3086.25,
+      "wape": 1.890609,
+      "mae": 0.155617,
+      "rmse": 0.341314,
+      "bias": 0.318347,
+      "rmse_over_mean_actual": 4.146653,
+      "median_pinball_loss": 0.077809
+    },
+    "SES": {
+      "n": 27903,
+      "actual_total": 2202.0,
+      "predicted_total": 2592.300432,
+      "wape": 1.819512,
+      "mae": 0.143589,
+      "rmse": 0.336721,
+      "bias": 0.177248,
+      "rmse_over_mean_actual": 4.266819,
+      "median_pinball_loss": 0.071795
+    },
+    "Croston": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 4536.236244,
+      "wape": 2.470579,
+      "mae": 0.203355,
+      "rmse": 0.333939,
+      "bias": 0.937734,
+      "rmse_over_mean_actual": 4.057047,
+      "median_pinball_loss": 0.101678
+    },
+    "SBA": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 4309.424432,
+      "wape": 2.395321,
+      "mae": 0.197161,
+      "rmse": 0.329929,
+      "bias": 0.840848,
+      "rmse_over_mean_actual": 4.00834,
+      "median_pinball_loss": 0.09858
+    },
+    "TSB": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 3960.691205,
+      "wape": 2.248609,
+      "mae": 0.185085,
+      "rmse": 0.324604,
+      "bias": 0.69188,
+      "rmse_over_mean_actual": 3.943637,
+      "median_pinball_loss": 0.092542
+    },
+    "LGBM_L1": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 24.356977,
+      "wape": 1.00366,
+      "mae": 0.082612,
+      "rmse": 0.326127,
+      "bias": -0.989595,
+      "rmse_over_mean_actual": 3.962144,
+      "median_pinball_loss": 0.041306
+    },
+    "LGBM_L2": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 2926.143528,
+      "wape": 1.974848,
+      "mae": 0.162551,
+      "rmse": 0.312727,
+      "bias": 0.249955,
+      "rmse_over_mean_actual": 3.799346,
+      "median_pinball_loss": 0.081276
+    },
+    "LGBM_Poisson": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 2834.400063,
+      "wape": 1.95117,
+      "mae": 0.160602,
+      "rmse": 0.311502,
+      "bias": 0.210765,
+      "rmse_over_mean_actual": 3.784457,
+      "median_pinball_loss": 0.080301
+    },
+    "LGBM_Tweedie": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 2412.657225,
+      "wape": 1.809731,
+      "mae": 0.14896,
+      "rmse": 0.312144,
+      "bias": 0.03061,
+      "rmse_over_mean_actual": 3.792258,
+      "median_pinball_loss": 0.07448
+    },
+    "Hurdle": {
+      "n": 28441,
+      "actual_total": 2341.0,
+      "predicted_total": 2862.051226,
+      "wape": 1.962411,
+      "mae": 0.161527,
+      "rmse": 0.312233,
+      "bias": 0.222576,
+      "rmse_over_mean_actual": 3.793342,
+      "median_pinball_loss": 0.080764
+    }
+  },
+  "internal_scores": {
+    "Zero": 1.743486,
+    "Naive": 2.429316,
+    "Mean4": 2.061554,
+    "SES": 2.020773,
+    "Croston": 2.483985,
+    "SBA": 2.409957,
+    "TSB": 2.283184,
+    "LGBM_L1": 1.739765,
+    "LGBM_L2": 1.999749,
+    "LGBM_Poisson": 1.974391,
+    "LGBM_Tweedie": 1.860583,
+    "Hurdle": 1.985185
+  },
+  "bias_gate": 0.25,
+  "bias_gate_eligible_models": [
+    "SES",
+    "LGBM_L2",
+    "LGBM_Poisson",
+    "LGBM_Tweedie",
+    "Hurdle"
+  ],
+  "unconstrained_selected_model": "LGBM_L1",
+  "selected_model": "LGBM_Tweedie",
+  "selected_reason": "Lowest pre-registered composite score on internal validation 19-22: 1.860583.",
+  "retrospective_final_window": {
+    "Zero": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 0.0,
+      "wape": 1.0,
+      "mae": 0.176085,
+      "rmse": 0.530986,
+      "bias": -1.0,
+      "rmse_over_mean_actual": 3.015505,
+      "median_pinball_loss": 0.088043
+    },
+    "Naive": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 1731.0,
+      "wape": 1.36756,
+      "mae": 0.240807,
+      "rmse": 0.590267,
+      "bias": -0.141369,
+      "rmse_over_mean_actual": 3.352164,
+      "median_pinball_loss": 0.120404
+    },
+    "Mean4": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 1944.333333,
+      "wape": 1.40162,
+      "mae": 0.246805,
+      "rmse": 0.511949,
+      "bias": -0.035549,
+      "rmse_over_mean_actual": 2.907396,
+      "median_pinball_loss": 0.123402
+    },
+    "SES": {
+      "n": 11389,
+      "actual_total": 1990.0,
+      "predicted_total": 1744.681513,
+      "wape": 1.384316,
+      "mae": 0.241881,
+      "rmse": 0.508112,
+      "bias": -0.123276,
+      "rmse_over_mean_actual": 2.907986,
+      "median_pinball_loss": 0.120941
+    },
+    "Croston": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 1768.984749,
+      "wape": 1.429538,
+      "mae": 0.251721,
+      "rmse": 0.479249,
+      "bias": -0.122527,
+      "rmse_over_mean_actual": 2.721685,
+      "median_pinball_loss": 0.12586
+    },
+    "SBA": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 1680.535512,
+      "wape": 1.406219,
+      "mae": 0.247614,
+      "rmse": 0.47863,
+      "bias": -0.166401,
+      "rmse_over_mean_actual": 2.71817,
+      "median_pinball_loss": 0.123807
+    },
+    "TSB": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 1559.375027,
+      "wape": 1.331609,
+      "mae": 0.234477,
+      "rmse": 0.482302,
+      "bias": -0.2265,
+      "rmse_over_mean_actual": 2.739027,
+      "median_pinball_loss": 0.117238
+    },
+    "LGBM_L1": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 351.333218,
+      "wape": 1.006042,
+      "mae": 0.177149,
+      "rmse": 0.496842,
+      "bias": -0.825728,
+      "rmse_over_mean_actual": 2.821602,
+      "median_pinball_loss": 0.088575
+    },
+    "LGBM_L2": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 2400.596129,
+      "wape": 1.616146,
+      "mae": 0.284579,
+      "rmse": 0.464377,
+      "bias": 0.190772,
+      "rmse_over_mean_actual": 2.637227,
+      "median_pinball_loss": 0.14229
+    },
+    "LGBM_Poisson": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 2291.400504,
+      "wape": 1.608498,
+      "mae": 0.283233,
+      "rmse": 0.464082,
+      "bias": 0.136607,
+      "rmse_over_mean_actual": 2.635556,
+      "median_pinball_loss": 0.141616
+    },
+    "LGBM_Tweedie": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 2040.982611,
+      "wape": 1.522974,
+      "mae": 0.268173,
+      "rmse": 0.464002,
+      "bias": 0.012392,
+      "rmse_over_mean_actual": 2.6351,
+      "median_pinball_loss": 0.134087
+    },
+    "Hurdle": {
+      "n": 11449,
+      "actual_total": 2016.0,
+      "predicted_total": 2331.501524,
+      "wape": 1.60355,
+      "mae": 0.282362,
+      "rmse": 0.465632,
+      "bias": 0.156499,
+      "rmse_over_mean_actual": 2.644354,
+      "median_pinball_loss": 0.141181
+    }
+  },
+  "retrospective_by_horizon": {
+    "1": {
+      "Zero": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 0.0,
+        "wape": 1.0,
+        "mae": 0.164981,
+        "rmse": 0.492677,
+        "bias": -1.0,
+        "rmse_over_mean_actual": 2.986265,
+        "median_pinball_loss": 0.082491
+      },
+      "Naive": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 480.0,
+        "wape": 1.375479,
+        "mae": 0.226928,
+        "rmse": 0.56275,
+        "bias": -0.08046,
+        "rmse_over_mean_actual": 3.410999,
+        "median_pinball_loss": 0.113464
+      },
+      "Mean4": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 546.083333,
+        "wape": 1.432791,
+        "mae": 0.236383,
+        "rmse": 0.482675,
+        "bias": 0.046137,
+        "rmse_over_mean_actual": 2.925636,
+        "median_pinball_loss": 0.118192
+      },
+      "SES": {
+        "n": 3145,
+        "actual_total": 513.0,
+        "predicted_total": 485.437348,
+        "wape": 1.416447,
+        "mae": 0.231045,
+        "rmse": 0.477841,
+        "bias": -0.053728,
+        "rmse_over_mean_actual": 2.929455,
+        "median_pinball_loss": 0.115523
+      },
+      "Croston": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 489.250918,
+        "wape": 1.486759,
+        "mae": 0.245287,
+        "rmse": 0.450227,
+        "bias": -0.062738,
+        "rmse_over_mean_actual": 2.728962,
+        "median_pinball_loss": 0.122644
+      },
+      "SBA": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 464.788372,
+        "wape": 1.460778,
+        "mae": 0.241001,
+        "rmse": 0.448872,
+        "bias": -0.109601,
+        "rmse_over_mean_actual": 2.720749,
+        "median_pinball_loss": 0.1205
+      },
+      "TSB": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 433.122722,
+        "wape": 1.370921,
+        "mae": 0.226176,
+        "rmse": 0.450428,
+        "bias": -0.170263,
+        "rmse_over_mean_actual": 2.730181,
+        "median_pinball_loss": 0.113088
+      },
+      "LGBM_L1": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 99.86778,
+        "wape": 1.023795,
+        "mae": 0.168907,
+        "rmse": 0.465122,
+        "bias": -0.808682,
+        "rmse_over_mean_actual": 2.819247,
+        "median_pinball_loss": 0.084453
+      },
+      "LGBM_L2": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 683.688189,
+        "wape": 1.702155,
+        "mae": 0.280823,
+        "rmse": 0.438287,
+        "bias": 0.309747,
+        "rmse_over_mean_actual": 2.65659,
+        "median_pinball_loss": 0.140412
+      },
+      "LGBM_Poisson": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 656.46656,
+        "wape": 1.687995,
+        "mae": 0.278487,
+        "rmse": 0.43329,
+        "bias": 0.257599,
+        "rmse_over_mean_actual": 2.626302,
+        "median_pinball_loss": 0.139244
+      },
+      "LGBM_Tweedie": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 575.519774,
+        "wape": 1.587623,
+        "mae": 0.261928,
+        "rmse": 0.43389,
+        "bias": 0.102528,
+        "rmse_over_mean_actual": 2.629938,
+        "median_pinball_loss": 0.130964
+      },
+      "Hurdle": {
+        "n": 3164,
+        "actual_total": 522.0,
+        "predicted_total": 671.373591,
+        "wape": 1.6897,
+        "mae": 0.278768,
+        "rmse": 0.43889,
+        "bias": 0.286156,
+        "rmse_over_mean_actual": 2.660243,
+        "median_pinball_loss": 0.139384
+      }
+    },
+    "2": {
+      "Zero": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 0.0,
+        "wape": 1.0,
+        "mae": 0.229923,
+        "rmse": 0.669216,
+        "bias": -1.0,
+        "rmse_over_mean_actual": 2.910607,
+        "median_pinball_loss": 0.114962
+      },
+      "Naive": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 444.0,
+        "wape": 1.197101,
+        "mae": 0.275242,
+        "rmse": 0.681062,
+        "bias": -0.356522,
+        "rmse_over_mean_actual": 2.962126,
+        "median_pinball_loss": 0.137621
+      },
+      "Mean4": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 501.0,
+        "wape": 1.198551,
+        "mae": 0.275575,
+        "rmse": 0.597081,
+        "bias": -0.273913,
+        "rmse_over_mean_actual": 2.596871,
+        "median_pinball_loss": 0.137787
+      },
+      "SES": {
+        "n": 2984,
+        "actual_total": 684.0,
+        "predicted_total": 448.19421,
+        "wape": 1.212712,
+        "mae": 0.277981,
+        "rmse": 0.609141,
+        "bias": -0.344745,
+        "rmse_over_mean_actual": 2.657421,
+        "median_pinball_loss": 0.13899
+      },
+      "Croston": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 456.801405,
+        "wape": 1.257773,
+        "mae": 0.289191,
+        "rmse": 0.589139,
+        "bias": -0.337969,
+        "rmse_over_mean_actual": 2.562326,
+        "median_pinball_loss": 0.144596
+      },
+      "SBA": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 433.961335,
+        "wape": 1.243331,
+        "mae": 0.285871,
+        "rmse": 0.590733,
+        "bias": -0.371071,
+        "rmse_over_mean_actual": 2.56926,
+        "median_pinball_loss": 0.142935
+      },
+      "TSB": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 399.999119,
+        "wape": 1.176795,
+        "mae": 0.270573,
+        "rmse": 0.59042,
+        "bias": -0.420291,
+        "rmse_over_mean_actual": 2.567898,
+        "median_pinball_loss": 0.135286
+      },
+      "LGBM_L1": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 89.725802,
+        "wape": 0.974083,
+        "mae": 0.223964,
+        "rmse": 0.619583,
+        "bias": -0.869963,
+        "rmse_over_mean_actual": 2.694737,
+        "median_pinball_loss": 0.111982
+      },
+      "LGBM_L2": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 622.089681,
+        "wape": 1.375939,
+        "mae": 0.316361,
+        "rmse": 0.564987,
+        "bias": -0.098421,
+        "rmse_over_mean_actual": 2.457286,
+        "median_pinball_loss": 0.15818
+      },
+      "LGBM_Poisson": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 591.334614,
+        "wape": 1.379237,
+        "mae": 0.317119,
+        "rmse": 0.573231,
+        "bias": -0.142993,
+        "rmse_over_mean_actual": 2.49314,
+        "median_pinball_loss": 0.158559
+      },
+      "LGBM_Tweedie": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 530.974503,
+        "wape": 1.324736,
+        "mae": 0.304588,
+        "rmse": 0.574212,
+        "bias": -0.230472,
+        "rmse_over_mean_actual": 2.497405,
+        "median_pinball_loss": 0.152294
+      },
+      "Hurdle": {
+        "n": 3001,
+        "actual_total": 690.0,
+        "predicted_total": 600.042306,
+        "wape": 1.369996,
+        "mae": 0.314994,
+        "rmse": 0.567046,
+        "bias": -0.130373,
+        "rmse_over_mean_actual": 2.466241,
+        "median_pinball_loss": 0.157497
+      }
+    },
+    "3": {
+      "Zero": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 0.0,
+        "wape": 1.0,
+        "mae": 0.14539,
+        "rmse": 0.450374,
+        "bias": -1.0,
+        "rmse_over_mean_actual": 3.097695,
+        "median_pinball_loss": 0.072695
+      },
+      "Naive": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 426.0,
+        "wape": 1.512195,
+        "mae": 0.219858,
+        "rmse": 0.54121,
+        "bias": 0.039024,
+        "rmse_over_mean_actual": 3.722466,
+        "median_pinball_loss": 0.109929
+      },
+      "Mean4": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 470.25,
+        "wape": 1.577439,
+        "mae": 0.229344,
+        "rmse": 0.467399,
+        "bias": 0.146951,
+        "rmse_over_mean_actual": 3.214794,
+        "median_pinball_loss": 0.114672
+      },
+      "SES": {
+        "n": 2806,
+        "actual_total": 403.0,
+        "predicted_total": 425.739865,
+        "wape": 1.534183,
+        "mae": 0.220341,
+        "rmse": 0.451088,
+        "bias": 0.056426,
+        "rmse_over_mean_actual": 3.140825,
+        "median_pinball_loss": 0.11017
+      },
+      "Croston": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 432.229235,
+        "wape": 1.572308,
+        "mae": 0.228598,
+        "rmse": 0.415649,
+        "bias": 0.054218,
+        "rmse_over_mean_actual": 2.858856,
+        "median_pinball_loss": 0.114299
+      },
+      "SBA": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 410.617774,
+        "wape": 1.54182,
+        "mae": 0.224165,
+        "rmse": 0.413657,
+        "bias": 0.001507,
+        "rmse_over_mean_actual": 2.845152,
+        "median_pinball_loss": 0.112083
+      },
+      "TSB": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 380.129514,
+        "wape": 1.464401,
+        "mae": 0.212909,
+        "rmse": 0.421967,
+        "bias": -0.072855,
+        "rmse_over_mean_actual": 2.902311,
+        "median_pinball_loss": 0.106455
+      },
+      "LGBM_L1": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 82.117258,
+        "wape": 1.038002,
+        "mae": 0.150915,
+        "rmse": 0.425665,
+        "bias": -0.799714,
+        "rmse_over_mean_actual": 2.927744,
+        "median_pinball_loss": 0.075458
+      },
+      "LGBM_L2": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 578.972349,
+        "wape": 1.842145,
+        "mae": 0.26783,
+        "rmse": 0.412125,
+        "bias": 0.412128,
+        "rmse_over_mean_actual": 2.834618,
+        "median_pinball_loss": 0.133915
+      },
+      "LGBM_Poisson": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 553.042522,
+        "wape": 1.814979,
+        "mae": 0.26388,
+        "rmse": 0.405228,
+        "bias": 0.348884,
+        "rmse_over_mean_actual": 2.787178,
+        "median_pinball_loss": 0.13194
+      },
+      "LGBM_Tweedie": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 495.905169,
+        "wape": 1.712851,
+        "mae": 0.249031,
+        "rmse": 0.404228,
+        "bias": 0.209525,
+        "rmse_over_mean_actual": 2.780302,
+        "median_pinball_loss": 0.124516
+      },
+      "Hurdle": {
+        "n": 2820,
+        "actual_total": 410.0,
+        "predicted_total": 563.06444,
+        "wape": 1.816498,
+        "mae": 0.264101,
+        "rmse": 0.411219,
+        "bias": 0.373328,
+        "rmse_over_mean_actual": 2.828386,
+        "median_pinball_loss": 0.13205
+      }
+    },
+    "4": {
+      "Zero": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 0.0,
+        "wape": 1.0,
+        "mae": 0.159903,
+        "rmse": 0.469871,
+        "bias": -1.0,
+        "rmse_over_mean_actual": 2.938486,
+        "median_pinball_loss": 0.079951
+      },
+      "Naive": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 381.0,
+        "wape": 1.505076,
+        "mae": 0.240666,
+        "rmse": 0.558654,
+        "bias": -0.032995,
+        "rmse_over_mean_actual": 3.493714,
+        "median_pinball_loss": 0.120333
+      },
+      "Mean4": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 427.0,
+        "wape": 1.532995,
+        "mae": 0.24513,
+        "rmse": 0.484175,
+        "bias": 0.083756,
+        "rmse_over_mean_actual": 3.027939,
+        "median_pinball_loss": 0.122565
+      },
+      "SES": {
+        "n": 2454,
+        "actual_total": 390.0,
+        "predicted_total": 385.31009,
+        "wape": 1.488154,
+        "mae": 0.236504,
+        "rmse": 0.470871,
+        "bias": -0.012025,
+        "rmse_over_mean_actual": 2.962867,
+        "median_pinball_loss": 0.118252
+      },
+      "Croston": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 390.703191,
+        "wape": 1.505969,
+        "mae": 0.240808,
+        "rmse": 0.431814,
+        "bias": -0.008368,
+        "rmse_over_mean_actual": 2.700482,
+        "median_pinball_loss": 0.120404
+      },
+      "SBA": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 371.168031,
+        "wape": 1.478087,
+        "mae": 0.23635,
+        "rmse": 0.429969,
+        "bias": -0.057949,
+        "rmse_over_mean_actual": 2.688942,
+        "median_pinball_loss": 0.118175
+      },
+      "TSB": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 346.123672,
+        "wape": 1.412462,
+        "mae": 0.225856,
+        "rmse": 0.438151,
+        "bias": -0.121514,
+        "rmse_over_mean_actual": 2.740114,
+        "median_pinball_loss": 0.112928
+      },
+      "LGBM_L1": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 79.622379,
+        "wape": 1.005235,
+        "mae": 0.16074,
+        "rmse": 0.440781,
+        "bias": -0.797913,
+        "rmse_over_mean_actual": 2.756562,
+        "median_pinball_loss": 0.08037
+      },
+      "LGBM_L2": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 515.845909,
+        "wape": 1.687683,
+        "mae": 0.269865,
+        "rmse": 0.414929,
+        "bias": 0.309254,
+        "rmse_over_mean_actual": 2.594889,
+        "median_pinball_loss": 0.134932
+      },
+      "LGBM_Poisson": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 490.556807,
+        "wape": 1.689809,
+        "mae": 0.270205,
+        "rmse": 0.414141,
+        "bias": 0.245068,
+        "rmse_over_mean_actual": 2.589961,
+        "median_pinball_loss": 0.135102
+      },
+      "LGBM_Tweedie": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 438.583165,
+        "wape": 1.586904,
+        "mae": 0.25375,
+        "rmse": 0.412377,
+        "bias": 0.113155,
+        "rmse_over_mean_actual": 2.578927,
+        "median_pinball_loss": 0.126875
+      },
+      "Hurdle": {
+        "n": 2464,
+        "actual_total": 394.0,
+        "predicted_total": 497.021187,
+        "wape": 1.676835,
+        "mae": 0.26813,
+        "rmse": 0.418241,
+        "bias": 0.261475,
+        "rmse_over_mean_actual": 2.6156,
+        "median_pinball_loss": 0.134065
+      }
+    }
+  },
+  "retrospective_by_history_frequency": {
+    "intermittent_lt_0p1": {
+      "Zero": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 0.0,
+        "wape": 1.0,
+        "mae": 0.093193,
+        "rmse": 0.338417,
+        "bias": -1.0,
+        "rmse_over_mean_actual": 3.631361,
+        "median_pinball_loss": 0.046596
+      },
+      "Naive": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 331.0,
+        "wape": 1.353916,
+        "mae": 0.126175,
+        "rmse": 0.388068,
+        "bias": -0.501506,
+        "rmse_over_mean_actual": 4.164129,
+        "median_pinball_loss": 0.063088
+      },
+      "Mean4": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 285.75,
+        "wape": 1.318148,
+        "mae": 0.122842,
+        "rmse": 0.33747,
+        "bias": -0.569654,
+        "rmse_over_mean_actual": 3.621195,
+        "median_pinball_loss": 0.061421
+      },
+      "SES": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 306.639404,
+        "wape": 1.350992,
+        "mae": 0.125903,
+        "rmse": 0.345716,
+        "bias": -0.538194,
+        "rmse_over_mean_actual": 3.709682,
+        "median_pinball_loss": 0.062951
+      },
+      "Croston": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 414.735391,
+        "wape": 1.51415,
+        "mae": 0.141108,
+        "rmse": 0.327337,
+        "bias": -0.375399,
+        "rmse_over_mean_actual": 3.512465,
+        "median_pinball_loss": 0.070554
+      },
+      "SBA": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 393.998622,
+        "wape": 1.488442,
+        "mae": 0.138712,
+        "rmse": 0.327596,
+        "bias": -0.406629,
+        "rmse_over_mean_actual": 3.515248,
+        "median_pinball_loss": 0.069356
+      },
+      "TSB": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 237.076797,
+        "wape": 1.278151,
+        "mae": 0.119115,
+        "rmse": 0.329797,
+        "bias": -0.642957,
+        "rmse_over_mean_actual": 3.538863,
+        "median_pinball_loss": 0.059557
+      },
+      "LGBM_L1": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 3.321054,
+        "wape": 1.002476,
+        "mae": 0.093424,
+        "rmse": 0.33807,
+        "bias": -0.994998,
+        "rmse_over_mean_actual": 3.627639,
+        "median_pinball_loss": 0.046712
+      },
+      "LGBM_L2": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 906.916532,
+        "wape": 2.109281,
+        "mae": 0.19657,
+        "rmse": 0.326133,
+        "bias": 0.365838,
+        "rmse_over_mean_actual": 3.499549,
+        "median_pinball_loss": 0.098285
+      },
+      "LGBM_Poisson": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 908.14608,
+        "wape": 2.112183,
+        "mae": 0.196841,
+        "rmse": 0.326263,
+        "bias": 0.36769,
+        "rmse_over_mean_actual": 3.500944,
+        "median_pinball_loss": 0.09842
+      },
+      "LGBM_Tweedie": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 782.88975,
+        "wape": 1.956895,
+        "mae": 0.182369,
+        "rmse": 0.325066,
+        "bias": 0.179051,
+        "rmse_over_mean_actual": 3.488098,
+        "median_pinball_loss": 0.091184
+      },
+      "Hurdle": {
+        "n": 7125,
+        "actual_total": 664.0,
+        "predicted_total": 896.945913,
+        "wape": 2.100953,
+        "mae": 0.195794,
+        "rmse": 0.327539,
+        "bias": 0.350822,
+        "rmse_over_mean_actual": 3.514636,
+        "median_pinball_loss": 0.097897
+      }
+    },
+    "low_0p1_to_0p3": {
+      "Zero": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 0.0,
+        "wape": 1.0,
+        "mae": 0.213833,
+        "rmse": 0.536778,
+        "bias": -1.0,
+        "rmse_over_mean_actual": 2.51027,
+        "median_pinball_loss": 0.106916
+      },
+      "Naive": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 732.0,
+        "wape": 1.508475,
+        "mae": 0.322561,
+        "rmse": 0.650256,
+        "bias": 0.033898,
+        "rmse_over_mean_actual": 3.040957,
+        "median_pinball_loss": 0.161281
+      },
+      "Mean4": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 794.5,
+        "wape": 1.576977,
+        "mae": 0.337209,
+        "rmse": 0.537375,
+        "bias": 0.122175,
+        "rmse_over_mean_actual": 2.513065,
+        "median_pinball_loss": 0.168605
+      },
+      "SES": {
+        "n": 3293,
+        "actual_total": 705.0,
+        "predicted_total": 679.99969,
+        "wape": 1.51543,
+        "mae": 0.324439,
+        "rmse": 0.538244,
+        "bias": -0.035461,
+        "rmse_over_mean_actual": 2.514095,
+        "median_pinball_loss": 0.16222
+      },
+      "Croston": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 659.368858,
+        "wape": 1.55487,
+        "mae": 0.332482,
+        "rmse": 0.489307,
+        "bias": -0.068688,
+        "rmse_over_mean_actual": 2.288273,
+        "median_pinball_loss": 0.166241
+      },
+      "SBA": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 626.400415,
+        "wape": 1.527127,
+        "mae": 0.32655,
+        "rmse": 0.489562,
+        "bias": -0.115254,
+        "rmse_over_mean_actual": 2.289464,
+        "median_pinball_loss": 0.163275
+      },
+      "TSB": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 609.591439,
+        "wape": 1.485021,
+        "mae": 0.317546,
+        "rmse": 0.491704,
+        "bias": -0.138995,
+        "rmse_over_mean_actual": 2.299479,
+        "median_pinball_loss": 0.158773
+      },
+      "LGBM_L1": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 27.911949,
+        "wape": 1.011488,
+        "mae": 0.216289,
+        "rmse": 0.530452,
+        "bias": -0.960576,
+        "rmse_over_mean_actual": 2.480688,
+        "median_pinball_loss": 0.108145
+      },
+      "LGBM_L2": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 817.267721,
+        "wape": 1.618061,
+        "mae": 0.345994,
+        "rmse": 0.480553,
+        "bias": 0.154333,
+        "rmse_over_mean_actual": 2.247332,
+        "median_pinball_loss": 0.172997
+      },
+      "LGBM_Poisson": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 787.579878,
+        "wape": 1.612713,
+        "mae": 0.344851,
+        "rmse": 0.48063,
+        "bias": 0.112401,
+        "rmse_over_mean_actual": 2.247692,
+        "median_pinball_loss": 0.172425
+      },
+      "LGBM_Tweedie": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 683.432602,
+        "wape": 1.521808,
+        "mae": 0.325412,
+        "rmse": 0.480008,
+        "bias": -0.0347,
+        "rmse_over_mean_actual": 2.244781,
+        "median_pinball_loss": 0.162706
+      },
+      "Hurdle": {
+        "n": 3311,
+        "actual_total": 708.0,
+        "predicted_total": 744.562589,
+        "wape": 1.569666,
+        "mae": 0.335646,
+        "rmse": 0.479111,
+        "bias": 0.051642,
+        "rmse_over_mean_actual": 2.240589,
+        "median_pinball_loss": 0.167823
+      }
+    },
+    "regular_ge_0p3": {
+      "Zero": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 0.0,
+        "wape": 1.0,
+        "mae": 0.635735,
+        "rmse": 1.199704,
+        "bias": -1.0,
+        "rmse_over_mean_actual": 1.887112,
+        "median_pinball_loss": 0.317868
+      },
+      "Naive": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 668.0,
+        "wape": 1.226708,
+        "mae": 0.779862,
+        "rmse": 1.223334,
+        "bias": 0.037267,
+        "rmse_over_mean_actual": 1.924281,
+        "median_pinball_loss": 0.389931
+      },
+      "Mean4": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 864.083333,
+        "wape": 1.294902,
+        "mae": 0.823215,
+        "rmse": 1.103316,
+        "bias": 0.341744,
+        "rmse_over_mean_actual": 1.735496,
+        "median_pinball_loss": 0.411607
+      },
+      "SES": {
+        "n": 971,
+        "actual_total": 621.0,
+        "predicted_total": 758.042418,
+        "wape": 1.271096,
+        "mae": 0.812926,
+        "rmse": 1.081065,
+        "bias": 0.22068,
+        "rmse_over_mean_actual": 1.690361,
+        "median_pinball_loss": 0.406463
+      },
+      "Croston": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 694.8805,
+        "wape": 1.204512,
+        "mae": 0.765751,
+        "rmse": 1.029396,
+        "bias": 0.079007,
+        "rmse_over_mean_actual": 1.619221,
+        "median_pinball_loss": 0.382876
+      },
+      "SBA": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 660.136475,
+        "wape": 1.188518,
+        "mae": 0.755583,
+        "rmse": 1.025156,
+        "bias": 0.025057,
+        "rmse_over_mean_actual": 1.612552,
+        "median_pinball_loss": 0.377792
+      },
+      "TSB": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 712.706791,
+        "wape": 1.21807,
+        "mae": 0.77437,
+        "rmse": 1.036237,
+        "bias": 0.106688,
+        "rmse_over_mean_actual": 1.629981,
+        "median_pinball_loss": 0.387185
+      },
+      "LGBM_L1": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 320.100216,
+        "wape": 1.003733,
+        "mae": 0.638109,
+        "rmse": 1.032654,
+        "bias": -0.50295,
+        "rmse_over_mean_actual": 1.624346,
+        "median_pinball_loss": 0.319054
+      },
+      "LGBM_L2": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 676.411875,
+        "wape": 1.10559,
+        "mae": 0.702863,
+        "rmse": 0.966609,
+        "bias": 0.050329,
+        "rmse_over_mean_actual": 1.520458,
+        "median_pinball_loss": 0.351431
+      },
+      "LGBM_Poisson": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 595.674546,
+        "wape": 1.084537,
+        "mae": 0.689479,
+        "rmse": 0.964576,
+        "bias": -0.07504,
+        "rmse_over_mean_actual": 1.51726,
+        "median_pinball_loss": 0.344739
+      },
+      "LGBM_Tweedie": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 574.660259,
+        "wape": 1.076858,
+        "mae": 0.684597,
+        "rmse": 0.967989,
+        "bias": -0.10767,
+        "rmse_over_mean_actual": 1.522629,
+        "median_pinball_loss": 0.342298
+      },
+      "Hurdle": {
+        "n": 1013,
+        "actual_total": 644.0,
+        "predicted_total": 689.993022,
+        "wape": 1.127953,
+        "mae": 0.71708,
+        "rmse": 0.972411,
+        "bias": 0.071418,
+        "rmse_over_mean_actual": 1.529584,
+        "median_pinball_loss": 0.35854
+      }
+    }
+  },
+  "zero_baseline_note": "Zero Forecast has WAPE=1 and Bias=-1. The old V2 L1 WAPE=1.0062 was worse than Zero on WAPE.",
+  "frequency_definition": "Nonzero share among known targets in weeks 1-42, calculated before the retrospective test window."
+}

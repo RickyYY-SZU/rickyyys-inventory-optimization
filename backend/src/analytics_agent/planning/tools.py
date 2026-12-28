@@ -6,10 +6,19 @@ import orjson
 from langchain_core.tools import BaseTool, tool
 
 from analytics_agent.planning.data import dataset_available
-from analytics_agent.planning.probabilistic import probability_forecast as _forecast_demand
-from analytics_agent.planning.stochastic import risk_optimize
+from analytics_agent.planning.global_planning import (
+    global_catalog as _global_catalog,
+)
+from analytics_agent.planning.global_planning import (
+    global_sku_forecast as _global_sku_forecast,
+)
+from analytics_agent.planning.global_planning import (
+    global_sku_replenish as _global_sku_replenish,
+)
 from analytics_agent.planning.lineage import require_actual_inventory
 from analytics_agent.planning.optimization import optimize_inventory as _optimize_inventory
+from analytics_agent.planning.probabilistic import probability_forecast as _forecast_demand
+from analytics_agent.planning.stochastic import risk_optimize
 
 
 def _json(data: dict) -> str:
@@ -158,5 +167,103 @@ async def analyze_inventory_health(
         return _json({"error": f"库存健康分析失败：{exc}"})
 
 
+@tool
+async def sku_demand_forecast(
+    product_id: str,
+    store_id: str,
+    horizon_weeks: int = 4,
+    service_level: float = 0.95,
+) -> str:
+    """Forecast one M5 SKU at one store with global LightGBM and CQR.
+
+    Use this when the user supplies an item/product ID and store ID. The
+    underlying frozen M5 model uses a global LightGBM Tweedie mean plus native
+    quantile regression and independently calibrated CQR intervals. M5 has no
+    inventory quantity; this tool returns demand only.
+
+    Args:
+        product_id: M5 item ID, for example FOODS_1_001.
+        store_id: M5 store ID, for example WI_2 or CA_1.
+        horizon_weeks: Direct horizon from 1 to 4 weeks.
+        service_level: Calibrated interval level, currently 0.90 or 0.95.
+    """
+    try:
+        result = await asyncio.to_thread(
+            _global_sku_forecast,
+            product_id,
+            store_id,
+            horizon_weeks,
+            service_level,
+        )
+        return _json(result)
+    except Exception as exc:
+        return _json({"error": f"Global SKU forecast failed: {exc}"})
+
+
+@tool
+async def sku_inventory_plan(
+    product_id: str,
+    store_id: str,
+    horizon_weeks: int = 4,
+    service_level: float = 0.95,
+    risk_weight: float = 0.5,
+    mode: str = "auto",
+    scenario_count: int = 12,
+    initial_inventory_units: int = -1,
+    budget: float = -1.0,
+) -> str:
+    """Run SKU forecast, risk scenarios, and constrained CP-SAT replenishment.
+
+    M5 provides observed demand and price only. Inventory, procurement cost,
+    holding/stockout costs, MOQ, lead time, capacity, and budget are returned
+    as explicit simulation assumptions in every result. The default initial
+    inventory is simulated from the 95th percentile first-week scenario.
+
+    Args:
+        product_id: M5 item ID in the frozen global subset.
+        store_id: M5 store ID.
+        horizon_weeks: Planning horizon from 1 to 4 weeks.
+        service_level: Hard modeled service level, 0.90 or 0.95.
+        risk_weight: CVaR objective weight from 0 to 5 in stochastic mode.
+        mode: auto, deterministic, or stochastic.
+        scenario_count: 2-30 optimization scenarios in stochastic mode.
+        initial_inventory_units: simulated starting stock; -1 uses the default rule.
+        budget: simulated purchase budget; -1 uses the documented automatic rule.
+    """
+    try:
+        result = await asyncio.to_thread(
+            _global_sku_replenish,
+            product_id=product_id,
+            store_id=store_id,
+            horizon_weeks=horizon_weeks,
+            service_level=service_level,
+            risk_weight=risk_weight,
+            mode=mode,
+            scenario_count=scenario_count,
+            initial_inventory_units=initial_inventory_units,
+            budget=budget,
+        )
+        return _json(result)
+    except Exception as exc:
+        return _json({"error": f"Global SKU inventory planning failed: {exc}"})
+
+
+@tool
+async def global_sku_catalog() -> str:
+    """Return metadata and example product-store pairs for the frozen M5 model."""
+    try:
+        result = await asyncio.to_thread(_global_catalog)
+        return _json(result)
+    except Exception as exc:
+        return _json({"error": f"Global SKU catalog failed: {exc}"})
+
+
 def get_planning_tools() -> list[BaseTool]:
-    return [forecast_demand, optimize_inventory, analyze_inventory_health]
+    return [
+        forecast_demand,
+        optimize_inventory,
+        analyze_inventory_health,
+        sku_demand_forecast,
+        sku_inventory_plan,
+        global_sku_catalog,
+    ]

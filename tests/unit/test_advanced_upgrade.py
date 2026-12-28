@@ -42,6 +42,14 @@ def test_conformal_order_statistic():
     assert conformal_radius([1,2],.95) is None
 
 
+def test_seasonal_prediction_and_rolling_origins():
+    from analytics_agent.planning.probabilistic import _selection_origins, predict
+    values=[float(i) for i in range(1,105)]
+    assert predict(values,'seasonal_naive',4)==[53.0,54.0,55.0,56.0]
+    origins=_selection_origins(217,4)
+    assert origins[0]==104 and origins[-1]==213 and len(origins)>=8
+
+
 def test_probability_and_scenarios():
     f=probability_forecast('apparel','Dallas',4)
     assert f['series_count']==1 and len(f['rows'])==4

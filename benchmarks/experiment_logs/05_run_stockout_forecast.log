@@ -1,0 +1,184 @@
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+D:\01workspace\03项目\anlyse\benchmarks\frn50k\run_stockout_forecast.py:210: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+  values["day_of_week"] = target_date.dayofweek
+{
+  "selection": {
+    "rule": "First four bytes of SHA-256(store_id|product_id) modulo 10 equals 0; selection uses identifiers only and never sale or stockout outcomes.",
+    "all_series": 50000,
+    "selected_series": 4969,
+    "sampling_fraction_actual": 0.09938
+  },
+  "training_rows": 765226,
+  "test": {
+    "A_last_value": {
+      "n": 34783,
+      "actual_sale_amount": 40073.811,
+      "predicted_sale_amount": 39333.966,
+      "wape": 0.434025,
+      "mae": 0.500044,
+      "rmse": 0.800986,
+      "bias": -0.018462
+    },
+    "A_mean_7": {
+      "n": 34783,
+      "actual_sale_amount": 40073.811,
+      "predicted_sale_amount": 40293.197,
+      "wape": 0.36602,
+      "mae": 0.421695,
+      "rmse": 0.679054,
+      "bias": 0.005475
+    },
+    "B_lightgbm_observed_sales": {
+      "n": 34783,
+      "actual_sale_amount": 40073.811,
+      "predicted_sale_amount": 38696.437959,
+      "wape": 0.348095,
+      "mae": 0.401043,
+      "rmse": 0.664116,
+      "bias": -0.034371
+    }
+  },
+  "test_by_target_stockout_group": {
+    "A_last_value": {
+      "mild_1_4h": {
+        "n": 4610,
+        "actual_sale_amount": 6660.751,
+        "predicted_sale_amount": 5662.688,
+        "wape": 0.355181,
+        "mae": 0.513183,
+        "rmse": 0.822053,
+        "bias": -0.149842
+      },
+      "moderate_5_8h": {
+        "n": 4892,
+        "actual_sale_amount": 6076.18,
+        "predicted_sale_amount": 5399.668,
+        "wape": 0.387166,
+        "mae": 0.480886,
+        "rmse": 0.755656,
+        "bias": -0.111338
+      },
+      "no_stockout": {
+        "n": 20581,
+        "actual_sale_amount": 24473.95,
+        "predicted_sale_amount": 23871.703,
+        "wape": 0.408784,
+        "mae": 0.486107,
+        "rmse": 0.781133,
+        "bias": -0.024608
+      },
+      "severe_9_16h": {
+        "n": 4700,
+        "actual_sale_amount": 2862.93,
+        "predicted_sale_amount": 4399.907,
+        "wape": 0.93268,
+        "mae": 0.568127,
+        "rmse": 0.904998,
+        "bias": 0.536855
+      }
+    },
+    "A_mean_7": {
+      "mild_1_4h": {
+        "n": 4610,
+        "actual_sale_amount": 6660.751,
+        "predicted_sale_amount": 5815.780857,
+        "wape": 0.290881,
+        "mae": 0.420278,
+        "rmse": 0.656725,
+        "bias": -0.126858
+      },
+      "moderate_5_8h": {
+        "n": 4892,
+        "actual_sale_amount": 6076.18,
+        "predicted_sale_amount": 5568.892286,
+        "wape": 0.313474,
+        "mae": 0.389356,
+        "rmse": 0.621132,
+        "bias": -0.083488
+      },
+      "no_stockout": {
+        "n": 20581,
+        "actual_sale_amount": 24473.95,
+        "predicted_sale_amount": 24287.968857,
+        "wape": 0.335941,
+        "mae": 0.399485,
+        "rmse": 0.64938,
+        "bias": -0.007599
+      },
+      "severe_9_16h": {
+        "n": 4700,
+        "actual_sale_amount": 2862.93,
+        "predicted_sale_amount": 4620.555,
+        "wape": 0.909486,
+        "mae": 0.553999,
+        "rmse": 0.861032,
+        "bias": 0.613925
+      }
+    },
+    "B_lightgbm_observed_sales": {
+      "mild_1_4h": {
+        "n": 4610,
+        "actual_sale_amount": 6660.751,
+        "predicted_sale_amount": 5582.278101,
+        "wape": 0.28241,
+        "mae": 0.408039,
+        "rmse": 0.627375,
+        "bias": -0.161915
+      },
+      "moderate_5_8h": {
+        "n": 4892,
+        "actual_sale_amount": 6076.18,
+        "predicted_sale_amount": 5393.460644,
+        "wape": 0.287686,
+        "mae": 0.357324,
+        "rmse": 0.583881,
+        "bias": -0.11236
+      },
+      "no_stockout": {
+        "n": 20581,
+        "actual_sale_amount": 24473.95,
+        "predicted_sale_amount": 23043.976034,
+        "wape": 0.318963,
+        "mae": 0.379296,
+        "rmse": 0.649974,
+        "bias": -0.058428
+      },
+      "severe_9_16h": {
+        "n": 4700,
+        "actual_sale_amount": 2862.93,
+        "predicted_sale_amount": 4676.723181,
+        "wape": 0.878162,
+        "mae": 0.534918,
+        "rmse": 0.820482,
+        "bias": 0.633544
+      }
+    }
+  }
+}

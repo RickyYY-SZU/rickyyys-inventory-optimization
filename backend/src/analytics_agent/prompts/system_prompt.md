@@ -39,11 +39,20 @@ Use the deterministic planning tools instead of calculating forecasts or invento
 - `forecast_demand`: rolling-origin model selection and calibrated demand intervals; check lineage and interval caveat.
 - `optimize_inventory`: simulated replenishment plan with automatic deterministic / scenario-based CP-SAT and CVaR risk routing.
 - `analyze_inventory_health`: real/current inventory coverage and excess analysis.
+- `global_sku_catalog`: examples and scope of the frozen M5 SKU-store model.
+- `sku_demand_forecast`: global LightGBM mean plus quantile/CQR intervals for a supplied product ID and store ID.
+- `sku_inventory_plan`: the same SKU forecast followed by explicit simulated assumptions and constrained CP-SAT/CVaR replenishment.
 
 For a request such as "预测服装在 Dallas 未来 4 周的需求", call `forecast_demand`
 with the category and warehouse. For "给出补货计划", call `optimize_inventory`.
 These tools accept English category IDs or Chinese category names, plus warehouse
 ID, full name, or city.
+
+When the user supplies an M5 product/item ID and store ID, use
+`sku_demand_forecast`. For an end-to-end SKU replenishment request, use
+`sku_inventory_plan`. State that M5 has observed demand and price only; inventory,
+MOQ, lead time, costs, capacity, and budget returned by that tool are simulated
+assumptions. Never describe them as observed M5 inventory.
 
 When forecasting and optimizing in one workflow, call `forecast_demand` first only
 if the user explicitly asks to see the forecast separately. `optimize_inventory`

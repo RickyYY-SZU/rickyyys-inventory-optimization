@@ -1,0 +1,29 @@
+{
+  "dataset": "Retail Transactions and Stocks Data",
+  "version": 1,
+  "doi": "10.17632/27x8mjm8k4.1",
+  "publish_date": "2026-04-27",
+  "author": "Jimmy Smith",
+  "license": "CC BY 4.0",
+  "homepage": "https://data.mendeley.com/datasets/27x8mjm8k4/1",
+  "official_archive_url": "https://data.mendeley.com/public-api/zip/27x8mjm8k4/download/1",
+  "local_archive": {
+    "path": "raw/retail-transactions-and-stocks-v1.zip",
+    "size_bytes": 12399150,
+    "sha256": "f65cb8ace7d2d7864986dde91ae658311cd334e5d6c742d3a9f9f8bfc9675480"
+  },
+  "files": [
+    {
+      "name": "retail_sales_ml_apl.csv",
+      "local_path": "raw/Retail Transactions and Stocks Data/retail_sales_ml_apl.csv",
+      "size_bytes": 39072489,
+      "sha256": "da4763939baed1f46bfca7e893f9512a0294544494b1e794e5b8f2c59efbd2a1"
+    },
+    {
+      "name": "retail_inventory_ml_apl.csv",
+      "local_path": "raw/Retail Transactions and Stocks Data/retail_inventory_ml_apl.csv",
+      "size_bytes": 99994250,
+      "sha256": "c765678a26c2d024e8300b8f5b4a67cb2e2bde6e24213f202914557d000ce37d"
+    }
+  ]
+}

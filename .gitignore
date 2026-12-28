@@ -31,13 +31,17 @@ backend/src/analytics_agent/static/
 # Logs
 *.log
 nohup.out
+!benchmarks/**/*.log
 
 # Playwright test artifacts
 .playwright-mcp/
 *.png
 !docs/*.png
+!benchmarks/**/*.png
 # Playwright default output dir (traces, .last-run.json)
 test-results/
+!docs/test-results/
+!docs/test-results/**
 # Personal dev configs pointing at an already-running server
 tests/e2e/*.local.config.ts
 
@@ -52,6 +56,14 @@ backups/
 *.tmp
 *.bak
 frontend/.eslintcache
+!benchmarks/m5/data/
+!benchmarks/m5/data/**
+
+# Large raw datasets and full regenerated panels are local-only
+benchmarks/m5-raw/
+benchmarks/retail_stocks/raw/
+benchmarks/frn50k/raw/
+benchmarks/retail_stocks/prepared/*.parquet
 
 # Claude Code session state (local-only)
 .claude/

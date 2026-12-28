@@ -70,6 +70,9 @@ dependencies = [
     "langchain-google-genai>=4.2.2",
     "statsmodels>=0.15.0",
     "ortools>=9.15.6755",
+    "lightgbm>=4.7.0,<5",
+    "scikit-learn>=1.5.0",
+    "pandas>=2.2.0",
     "sqlglot>=26.0,<30",
 ]
 

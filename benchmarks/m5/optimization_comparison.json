@@ -1,0 +1,101 @@
+{
+  "protocol": {
+    "dataset": "M5 Forecasting Accuracy (Walmart)",
+    "horizon_weeks": 4,
+    "test_period": "2016-03-26 to 2016-04-16",
+    "series": 30,
+    "service_level": 0.95,
+    "lead_time_weeks": 1,
+    "moq_units": 10,
+    "risk_weight": 0.5,
+    "scenario_count": 8
+  },
+  "solver": {
+    "baseline_status": "OPTIMAL",
+    "baseline_planning_seconds_limit": 60,
+    "risk_status": "OPTIMAL",
+    "risk_planning_seconds_limit": 60
+  },
+  "realized_test_metrics": {
+    "baseline_deterministic": {
+      "demand": 671989,
+      "lost": 16869,
+      "purchase_cost": 730553.37,
+      "fixed_order_cost": 3000.0,
+      "holding_cost": 2312.6697,
+      "stockout_cost": 76602.27,
+      "order_units": 315320,
+      "order_events": 30,
+      "capacity_violation_units": 0,
+      "stockout_weeks": 22,
+      "fill_rate": 0.974897,
+      "minimum_series_fill_rate": 0.894081,
+      "total_cost": 812468.3097
+    },
+    "risk_aware": {
+      "demand": 671989,
+      "lost": 3455,
+      "purchase_cost": 842891.94,
+      "fixed_order_cost": 3500.0,
+      "holding_cost": 3919.2521,
+      "stockout_cost": 20057.41,
+      "order_units": 369964,
+      "order_events": 35,
+      "capacity_violation_units": 0,
+      "stockout_weeks": 9,
+      "fill_rate": 0.994859,
+      "minimum_series_fill_rate": 0.91575,
+      "total_cost": 870368.6021
+    }
+  },
+  "optimization_scenarios": {
+    "baseline_deterministic": {
+      "scenario_count": 8,
+      "mean_cost": 857021.474038,
+      "worst_cost": 941199.9778,
+      "empirical_cvar_90": 941199.9778,
+      "mean_lost_units": 28555.375,
+      "mean_fill_rate": 0.958687,
+      "worst_fill_rate": 0.925697,
+      "mean_required_order_units": 315320.0
+    },
+    "risk_aware": {
+      "scenario_count": 8,
+      "mean_cost": 872708.349825,
+      "worst_cost": 895007.6714,
+      "empirical_cvar_90": 895007.6714,
+      "mean_lost_units": 4707.125,
+      "mean_fill_rate": 0.993217,
+      "worst_fill_rate": 0.983323,
+      "mean_required_order_units": 369964.0
+    }
+  },
+  "resampled_scenarios": {
+    "baseline_deterministic": {
+      "scenario_count": 8,
+      "mean_cost": 856721.78765,
+      "worst_cost": 906506.2588,
+      "empirical_cvar_90": 906506.2588,
+      "mean_lost_units": 28144.0,
+      "mean_fill_rate": 0.959179,
+      "worst_fill_rate": 0.943004,
+      "mean_required_order_units": 315320.0
+    },
+    "risk_aware": {
+      "scenario_count": 8,
+      "mean_cost": 877607.196475,
+      "worst_cost": 900074.3929,
+      "empirical_cvar_90": 900074.3929,
+      "mean_lost_units": 5369.75,
+      "mean_fill_rate": 0.992228,
+      "worst_fill_rate": 0.985674,
+      "mean_required_order_units": 369964.0
+    }
+  },
+  "risk_optimizer_reported": {
+    "expected_cost": 872708.349825,
+    "empirical_cvar_90": 895007.6714,
+    "verification": "passed_on_optimization_scenarios"
+  },
+  "caveat": "The test comparison uses realized M5 demand. The risk policy is optimized on the simulated optimization scenarios, so those scenarios are not independent; resampled scenarios reuse the same finite calibration pool."
+}

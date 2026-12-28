@@ -1,6 +1,6 @@
 # Risk-aware Analytics Agent — 高级升级交付说明
 
-原始快照：`6df7bdefd05fc3db3339a4dfebbeb3157b9770c3`。本升级保留原前端、连接器、数据库迁移、部署文件、原始预测/确定性库存算法和 Apache-2.0 LICENSE。本仓库实现主要升级并通过本地功能回归，但不是已经生产验收的版本。
+原始快照：`6df7bdefd05fc3db3339a4dfebbeb3157b9770c3`。本升级保留原前端、连接器、数据库迁移、部署文件、原始预测/确定性库存算法和 Apache-2.0 LICENSE。本包是**已实现主要升级、待完整环境联调的源码版**，不是已经生产验收的版本。
 
 ## 四项技术实现
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | Plan-and-Execute + 动态 DAG | `agent/dag_runtime.py`, `agent/advanced_graph.py`, `agent/graph.py`, `agent/state.py`, `api/chat.py` | 关键词复杂度路由；Pydantic 计划、任务依赖、并行、超时、失败传播、一次局部重规划、原子 JSON checkpoint、显式相同任务恢复。普通任务保留原 ReAct。不是 LangGraph 原生持久化 checkpointer；不承诺进程崩溃前后的外部工具恰好一次语义。 |
 | Planner–Executor–Verifier + Evidence | `agent/dag_runtime.py`, `agent/advanced_graph.py`, `agent/streaming.py`, `engines/sqlalchemy/sql_guard.py`, `planning/lineage.py` | LLM Planner 和独立 Critic 调用、确定性工具执行器、哈希证据、结果直接渲染、基于证据的简单图表、SQLGlot AST 门禁。Executor 是确定性组件，不是独立 LLM Agent。未完整实现 SQL 用户意图的形式化语义验证；SQL 快照与 CSV 不能自动认作同源。SQL 门禁需结合数据库只读账号及访问控制。 |
-| Adaptive Forecast + Conformal | `planning/probabilistic.py`, `planning/forecast.py`, `planning/tools.py` | 训练集滚动模型选择（3 个 ETS + naive + mean4），验证集滚动残差校准、按预测步长池化归一化残差、风险路由。旧 ETS 接口作为基线保留。校准非独立同分布，不能承诺精确 95% 理论覆盖。0.5 相对区间宽度阈值为工程默认值，尚未基于业务成本调参。 |
+| Adaptive Forecast + Conformal | `planning/probabilistic.py`, `planning/forecast.py`, `planning/tools.py` | 训练集多季节滚动模型选择（3 个非季节 ETS、52 周加性/乘性 Holt-Winters、Naive、Mean4、Seasonal Naive），按验证集滚动残差校准并绑定预测步长，支持风险路由。旧 ETS 接口作为基线保留。校准非独立同分布，不能承诺精确 95% 理论覆盖。 |
 | Stochastic CP-SAT + CVaR + Diagnosis | `planning/stochastic.py`, `planning/tools.py` | 共享非预知订货决策、多需求场景、成本与 CVaR、MOQ、提前期、分序列服务水平、期末容量（包括预留与非选品库存）、assumption 冲突诊断、独立仿真、换种子重采样压力测试。不可行时不自行放宽约束。滚动时域在线再优化、多阶段场景树、真正独立未来场景测试尚未实现；当前为开放环联合优化。 |
 
 ## 运行步骤
@@ -48,16 +48,23 @@ API 工具 `optimize_inventory` 的 `mode` 支持 `auto`、`deterministic`、`st
 
 ## 测试与实验
 
-当前标准 CPython 3.12 环境已经安装完整依赖。执行：
+实际执行：
 
 ```bash
-uv run pytest tests/unit -q
-uv run python scripts/benchmark_upgrade.py
-cd frontend && pnpm build
+PYTHONPATH=backend/src python -m compileall -q backend/src scripts
+PYTHONPATH=backend/src pytest -q tests/unit/test_advanced_upgrade.py
+PYTHONPATH=backend/src python scripts/benchmark_upgrade.py
 ```
 
-后端全量单元测试通过，SQLGlot 和 OR-Tools 均已加载，CP-SAT 求解返回可行解并通过
-优化场景仿真校验。详细环境结果见 `upgrade-test-results.txt`。
+8 passed / 2 skipped（SQLGlot 和 OR-Tools 不可用）；详见 `upgrade-test-results.txt`。完整依赖无法联网安装，未运行原 293 项测试、LLM LangGraph 端到端、Docker、前端生产构建、Ruff/Mypy 或真实 CP-SAT 求解。`uv.lock` 原样保留，`uv lock --offline` 因缓存缺少依赖而失败；不要使用旧锁执行 `--frozen`。在联网环境执行上述 `uv lock` 后再运行：
+
+```bash
+uv run pytest tests/unit/test_advanced_upgrade.py -q
+uv run pytest tests/unit -q
+uv run ruff check backend/src tests/unit/test_advanced_upgrade.py scripts
+uv run mypy backend/src
+uv run python scripts/benchmark_upgrade.py
+```
 
 预测实验使用原 120 个测试点，详见 `upgrade-benchmark.json`。测试集在此前已查看，不算全新盲测。
 
@@ -68,9 +75,7 @@ cd frontend && pnpm build
 | 平均区间宽度 | 38.3333 | 80.2917 |
 | 预测总量 | 9,977 | 9,929 |
 
-点预测误差略升、区间覆盖提升且宽度增加。不能声称整体预测准确率提高。当前区间升级
-指标可以作为实验性结果。风险优化已验证求解与仿真一致性，但没有同口径的旧方案成本
-对比，因此不宣称库存成本改善幅度。
+点预测误差略升、区间覆盖提升且宽度增加。不能声称整体预测准确率提高。当前区间升级指标可以作为实验性结果，不能把未执行的 CP-SAT 或在线 Agent 实验写成已验证成果。
 
 ## 后续验收清单
 

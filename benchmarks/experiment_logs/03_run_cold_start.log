@@ -1,0 +1,67 @@
+{
+  "counts": {
+    "train_products": 1097,
+    "calibration_products": 24,
+    "test_products": 20,
+    "train_rows": 198154,
+    "calibration_rows": 9922,
+    "test_rows": 4379,
+    "matched_test_rows": 4379
+  },
+  "isolation_checks": {
+    "product_overlap": {
+      "train_calibration": 0,
+      "train_test": 0,
+      "calibration_test": 0
+    },
+    "product_subcategory_group_overlap": {
+      "train_calibration": 0,
+      "train_test": 0,
+      "calibration_test": 0
+    },
+    "target_week_ranges": {
+      "train": [
+        1,
+        22
+      ],
+      "calibration": [
+        23,
+        33
+      ],
+      "test": [
+        36,
+        46
+      ]
+    },
+    "target_product_history_rule": "The target product is absent from model training. Zero-shot hides all target-product history; 1/2/4-week scenarios expose only the preceding observed sales weeks and never future values."
+  },
+  "test": {
+    "F_category_curve_baseline": {
+      "n": 4379,
+      "actual_total": 1260.0,
+      "predicted_total": 285.460983,
+      "wape": 1.131091,
+      "mae": 0.325457,
+      "rmse": 0.697908,
+      "bias": -0.773444
+    },
+    "G_attributes_time_history": {
+      "n": 4379,
+      "actual_total": 1260.0,
+      "predicted_total": 1239.142624,
+      "wape": 1.408951,
+      "mae": 0.405407,
+      "rmse": 0.640476,
+      "bias": -0.016553
+    },
+    "H_similar_curve": {
+      "n": 4379,
+      "actual_total": 1260.0,
+      "predicted_total": 805.741123,
+      "wape": 1.268873,
+      "mae": 0.365102,
+      "rmse": 0.670484,
+      "bias": -0.360523
+    }
+  }
+}

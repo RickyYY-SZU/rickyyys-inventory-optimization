@@ -37,6 +37,9 @@ def test_planning_dataset_and_filter_resolution() -> None:
         "forecast_demand",
         "optimize_inventory",
         "analyze_inventory_health",
+        "sku_demand_forecast",
+        "sku_inventory_plan",
+        "global_sku_catalog",
     }
 
 

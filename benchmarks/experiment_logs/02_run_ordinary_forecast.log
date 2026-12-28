@@ -1,0 +1,72 @@
+{
+  "sample_counts": {
+    "known_test_rows": 56602,
+    "matched_rows_with_all_models": 55873,
+    "unknown_target_rows_in_cohort_panel": 227702
+  },
+  "matched": {
+    "A_naive": {
+      "n": 55873,
+      "actual_total": 5466.0,
+      "predicted_total": 4753.0,
+      "wape": 1.486096,
+      "mae": 0.145383,
+      "rmse": 0.439022,
+      "bias": -0.130443
+    },
+    "A_mean4": {
+      "n": 55873,
+      "actual_total": 5466.0,
+      "predicted_total": 5327.0,
+      "wape": 1.527808,
+      "mae": 0.149464,
+      "rmse": 0.36983,
+      "bias": -0.02543
+    },
+    "A_ses": {
+      "n": 55873,
+      "actual_total": 5466.0,
+      "predicted_total": 5677.897236,
+      "wape": 1.609263,
+      "mae": 0.157433,
+      "rmse": 0.369469,
+      "bias": 0.038766
+    },
+    "B_history_time": {
+      "n": 55873,
+      "actual_total": 5466.0,
+      "predicted_total": 455.650181,
+      "wape": 1.006228,
+      "mae": 0.098438,
+      "rmse": 0.360643,
+      "bias": -0.916639
+    },
+    "C_history_time_id": {
+      "n": 55873,
+      "actual_total": 5466.0,
+      "predicted_total": 464.689543,
+      "wape": 1.009179,
+      "mae": 0.098727,
+      "rmse": 0.360663,
+      "bias": -0.914985
+    },
+    "D_history_time_attrs": {
+      "n": 55873,
+      "actual_total": 5466.0,
+      "predicted_total": 652.722465,
+      "wape": 1.010846,
+      "mae": 0.09889,
+      "rmse": 0.356268,
+      "bias": -0.880585
+    },
+    "E_attrs_id": {
+      "n": 55873,
+      "actual_total": 5466.0,
+      "predicted_total": 511.901741,
+      "wape": 1.011538,
+      "mae": 0.098958,
+      "rmse": 0.360126,
+      "bias": -0.906348
+    }
+  }
+}

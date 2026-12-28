@@ -1,0 +1,221 @@
+{
+  "passed": true,
+  "check_count": 6,
+  "checks": [
+    {
+      "check": "cold_start_exact_history_and_group_time_isolation",
+      "passed": true,
+      "evidence": {
+        "seen_category_unseen_sku": {
+          "product_overlap": {
+            "train_calibration": 0,
+            "train_test": 0,
+            "calibration_test": 0
+          },
+          "group_overlap": {
+            "train_calibration": 0,
+            "train_test": 0,
+            "calibration_test": 0
+          },
+          "target_week_ranges": {
+            "train": [
+              2,
+              22
+            ],
+            "calibration": [
+              23,
+              33
+            ],
+            "test": [
+              36,
+              46
+            ]
+          }
+        },
+        "whole_category_unseen": {
+          "product_overlap": {
+            "train_calibration": 0,
+            "train_test": 0,
+            "calibration_test": 0
+          },
+          "group_overlap": {
+            "train_calibration": 0,
+            "train_test": 0,
+            "calibration_test": 0
+          },
+          "target_week_ranges": {
+            "train": [
+              19,
+              22
+            ],
+            "calibration": [
+              27,
+              30
+            ],
+            "test": [
+              31,
+              34
+            ]
+          }
+        }
+      }
+    },
+    {
+      "check": "demand_model_selection_uses_internal_validation_and_bias_gate",
+      "passed": true,
+      "evidence": {
+        "selected": "LGBM_Tweedie",
+        "unconstrained_selected": "LGBM_L1",
+        "eligible": [
+          "SES",
+          "LGBM_L2",
+          "LGBM_Poisson",
+          "LGBM_Tweedie",
+          "Hurdle"
+        ],
+        "L1_internal_bias": -0.989595,
+        "Tweedie_internal_bias": 0.03061,
+        "retrospective_warning": "Weeks 43-46 were already inspected in V2 and are not an untouched external test set. They are reported only after the selection rule is frozen."
+      }
+    },
+    {
+      "check": "probability_train_calibration_test_time_isolation",
+      "passed": true,
+      "evidence": {
+        "training": [
+          1,
+          38
+        ],
+        "calibration": [
+          39,
+          42
+        ],
+        "test": [
+          43,
+          46
+        ],
+        "coverage_by_frequency": {
+          "intermittent_lt_0p1": 0.990649,
+          "low_0p1_to_0p3": 0.955925,
+          "regular_ge_0p3": 0.92543
+        }
+      }
+    },
+    {
+      "check": "inventory_multi_store_fair_loop_and_feasible_classical_policies",
+      "passed": true,
+      "evidence": {
+        "stores": [
+          "STR-1198",
+          "STR-1044",
+          "STR-1006"
+        ],
+        "pair_count": 36,
+        "cp": {
+          "Deterministic_CP_SAT": {
+            "status": "OPTIMAL",
+            "evaluation": {
+              "scenarios": 60,
+              "mean_scenario_fill_rate": 0.96479,
+              "aggregate_volume_fill_rate": 0.959195,
+              "item_week_cycle_service_level": 0.991782,
+              "expected_cost": 196.275791,
+              "cvar_90_cost": 393.554768,
+              "lost_units": 1.183333,
+              "capacity_violation_units": 0.0,
+              "budget_violation_cost": 0.0,
+              "moq_violation_lines": 0.0,
+              "average_inventory": 75.291667
+            }
+          },
+          "Stochastic_CP_SAT": {
+            "status": "OPTIMAL",
+            "evaluation": {
+              "scenarios": 60,
+              "mean_scenario_fill_rate": 0.96479,
+              "aggregate_volume_fill_rate": 0.959195,
+              "item_week_cycle_service_level": 0.991782,
+              "expected_cost": 196.275791,
+              "cvar_90_cost": 393.554768,
+              "lost_units": 1.183333,
+              "capacity_violation_units": 0.0,
+              "budget_violation_cost": 0.0,
+              "moq_violation_lines": 0.0,
+              "average_inventory": 75.291667
+            }
+          },
+          "Stochastic_CP_SAT_CVaR": {
+            "status": "OPTIMAL",
+            "evaluation": {
+              "scenarios": 60,
+              "mean_scenario_fill_rate": 0.96479,
+              "aggregate_volume_fill_rate": 0.959195,
+              "item_week_cycle_service_level": 0.991782,
+              "expected_cost": 196.275791,
+              "cvar_90_cost": 393.554768,
+              "lost_units": 1.183333,
+              "capacity_violation_units": 0.0,
+              "budget_violation_cost": 0.0,
+              "moq_violation_lines": 0.0,
+              "average_inventory": 75.291667
+            }
+          }
+        },
+        "classical_constraints_zero": true,
+        "forecaster_ablations": [
+          "Mean4",
+          "Intermittent_TSB",
+          "LightGBM_Tweedie_Probability"
+        ],
+        "sensitivity_count": 6
+      }
+    },
+    {
+      "check": "agent_v21_version_range_service_and_infeasible_handling",
+      "passed": true,
+      "evidence": {
+        "model_version": "2.1.0-benchmark",
+        "data_time_range": {
+          "observed_start": "2011-01-29",
+          "observed_end": "2016-04-16",
+          "training_target_weeks": [
+            1,
+            217
+          ],
+          "calibration_target_weeks": [
+            218,
+            269
+          ],
+          "runtime_origin_week": 269,
+          "runtime_target_weeks": [
+            270,
+            273
+          ]
+        },
+        "deployment_scope": {
+          "scope": "historical_benchmark_demonstration_only",
+          "not_for_production_purchase": true,
+          "reason": "M5 contains demand and price only. Inventory, costs, MOQ, lead time, budget, capacity and service targets in Agent replenishment are explicit simulated assumptions."
+        },
+        "service_level_90_nominal": 0.9,
+        "infeasible_status": "INFEASIBLE",
+        "infeasible_conflict_core": [
+          "service_level scenario=0"
+        ],
+        "infeasible_replanning_options": [
+          "provide a higher simulated initial inventory or budget",
+          "explicitly approve a lower service level or higher capacity"
+        ]
+      }
+    },
+    {
+      "check": "v2_original_archive_preserved",
+      "passed": true,
+      "evidence": {
+        "path": "D:/01workspace/03项目/anlyse/03rickyyys-inventory-optimization-release/benchmarks/archives/inventory-forecasting-v2-review.7z",
+        "sha256": "1f6d27a0c8704cd6a5cba07309a9f96e90d705f94ecf5f290b9af4b988fa0ad5",
+        "expected": "1f6d27a0c8704cd6a5cba07309a9f96e90d705f94ecf5f290b9af4b988fa0ad5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1088 @@
+{
+  "seed": 42,
+  "protocol": {
+    "model": "Direct multi-horizon global LightGBM",
+    "target": "gross units on 7/7 inventory-covered weeks only",
+    "feature_set": [
+      "history_known_count",
+      "lag_1",
+      "lag_2",
+      "lag_4",
+      "lag_8",
+      "lag_13",
+      "lag_26",
+      "known_count_4",
+      "known_count_13",
+      "rolling_mean_4",
+      "rolling_std_4",
+      "rolling_mean_13",
+      "rolling_std_13",
+      "nonzero_rate_4",
+      "nonzero_rate_13",
+      "recent_growth",
+      "observed_sales_age",
+      "last_price",
+      "price_mean_13",
+      "price_change_13",
+      "promo_ratio_4",
+      "non_full_price_ratio_4",
+      "horizon",
+      "origin_week",
+      "target_week",
+      "week_of_year",
+      "month",
+      "quarter",
+      "year",
+      "sin1",
+      "cos1",
+      "sin2",
+      "cos2",
+      "product_division_code",
+      "product_category_code",
+      "product_subcategory_code",
+      "product_segment_code",
+      "supplier_code",
+      "product_id_code"
+    ],
+    "categorical_features": [
+      "product_division_code",
+      "product_category_code",
+      "product_subcategory_code",
+      "product_segment_code",
+      "supplier_code",
+      "product_id_code"
+    ],
+    "quantiles": [
+      0.025,
+      0.1,
+      0.5,
+      0.9,
+      0.95,
+      0.975
+    ],
+    "mean_model": "separate regression_l2 LightGBM",
+    "crossing_policy": "row-wise sorting of predicted quantiles; raw crossing count is reported",
+    "calibration": "Each window uses one independent future four-week block. CQR uses finite-sample max(lo-y, y-hi) conformal quantiles; residual conformal uses absolute conditional-mean residuals.",
+    "test_isolation": "Model weights use target weeks <= cutoff, calibration uses cutoff+1..+4, and test uses cutoff+5..+8. No test labels enter fitting, early stopping, feature selection, or calibration."
+  },
+  "bootstrap_note": "Four horizons for the same product-store pair are correlated. The rolling calibration gives empirical finite-sample marginal calibration for each window, not an unconditional guarantee under distribution shift or within-product dependence.",
+  "overall": {
+    "point": {
+      "conditional_mean": {
+        "n": 52167,
+        "actual_total": 4743.0,
+        "predicted_total": 4872.261551,
+        "wape": 1.64837,
+        "mae": 0.149869,
+        "rmse": 0.360419,
+        "bias": 0.027253
+      },
+      "median_q50": {
+        "n": 52167,
+        "actual_total": 4743.0,
+        "predicted_total": 585.538713,
+        "wape": 1.023253,
+        "mae": 0.093034,
+        "rmse": 0.373196,
+        "bias": -0.876547
+      }
+    },
+    "interval_95": {
+      "uncalibrated_quantiles": {
+        "n": 52167,
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.978761,
+        "mean_width": 1.068187,
+        "median_width": 1.0,
+        "interval_score": 1.555831,
+        "mean_underprediction_excess": 0.012191,
+        "mean_overprediction_excess": 0.0
+      },
+      "residual_conformal": {
+        "n": 52167,
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.937259,
+        "mean_width": 0.774397,
+        "median_width": 0.763615,
+        "interval_score": 2.0235,
+        "mean_underprediction_excess": 0.028516,
+        "mean_overprediction_excess": 0.002711
+      },
+      "cqr": {
+        "n": 52167,
+        "nominal_coverage": 0.95,
+        "empirical_coverage": 0.978761,
+        "mean_width": 1.068187,
+        "median_width": 1.0,
+        "interval_score": 1.555831,
+        "mean_underprediction_excess": 0.012191,
+        "mean_overprediction_excess": 0.0
+      }
+    }
+  },
+  "pinball_loss": {
+    "q0.025": 0.002273,
+    "q0.1": 0.009198,
+    "q0.5": 0.046517,
+    "q0.9": 0.067569,
+    "q0.95": 0.054132,
+    "q0.975": 0.036623
+  },
+  "by_window": {
+    "30": {
+      "point": {
+        "conditional_mean": {
+          "n": 23983,
+          "actual_total": 2513.0,
+          "predicted_total": 1407.094093,
+          "wape": 1.282491,
+          "mae": 0.134383,
+          "rmse": 0.378177,
+          "bias": -0.440074
+        },
+        "median_q50": {
+          "n": 23983,
+          "actual_total": 2513.0,
+          "predicted_total": 75.967448,
+          "wape": 0.9923,
+          "mae": 0.103976,
+          "rmse": 0.413697,
+          "bias": -0.96977
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 23983,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.971105,
+          "mean_width": 0.989603,
+          "median_width": 1.0,
+          "interval_score": 1.730935,
+          "mean_underprediction_excess": 0.018533,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 23983,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.917108,
+          "mean_width": 0.588967,
+          "median_width": 0.55621,
+          "interval_score": 2.504726,
+          "mean_underprediction_excess": 0.046991,
+          "mean_overprediction_excess": 0.000903
+        },
+        "cqr": {
+          "n": 23983,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.971105,
+          "mean_width": 0.989603,
+          "median_width": 1.0,
+          "interval_score": 1.730935,
+          "mean_underprediction_excess": 0.018533,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    },
+    "38": {
+      "point": {
+        "conditional_mean": {
+          "n": 17365,
+          "actual_total": 942.0,
+          "predicted_total": 2410.669156,
+          "wape": 2.923146,
+          "mae": 0.158572,
+          "rmse": 0.298447,
+          "bias": 1.559097
+        },
+        "median_q50": {
+          "n": 17365,
+          "actual_total": 942.0,
+          "predicted_total": 352.555552,
+          "wape": 1.124929,
+          "mae": 0.061024,
+          "rmse": 0.260018,
+          "bias": -0.625737
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 17365,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.992974,
+          "mean_width": 1.142541,
+          "median_width": 1.0,
+          "interval_score": 1.255419,
+          "mean_underprediction_excess": 0.002822,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 17365,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.956349,
+          "mean_width": 0.867776,
+          "median_width": 0.810733,
+          "interval_score": 1.447575,
+          "mean_underprediction_excess": 0.008189,
+          "mean_overprediction_excess": 0.006306
+        },
+        "cqr": {
+          "n": 17365,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.992974,
+          "mean_width": 1.142541,
+          "median_width": 1.0,
+          "interval_score": 1.255419,
+          "mean_underprediction_excess": 0.002822,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    },
+    "46": {
+      "point": {
+        "conditional_mean": {
+          "n": 10819,
+          "actual_total": 1288.0,
+          "predicted_total": 1054.498301,
+          "wape": 1.429905,
+          "mae": 0.17023,
+          "rmse": 0.407877,
+          "bias": -0.18129
+        },
+        "median_q50": {
+          "n": 10819,
+          "actual_total": 1288.0,
+          "predicted_total": 157.015713,
+          "wape": 1.009282,
+          "mae": 0.120155,
+          "rmse": 0.428549,
+          "bias": -0.878093
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 10819,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.972918,
+          "mean_width": 1.123047,
+          "median_width": 1.0,
+          "interval_score": 1.649845,
+          "mean_underprediction_excess": 0.01317,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 10819,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.951289,
+          "mean_width": 1.035571,
+          "median_width": 0.981047,
+          "interval_score": 1.881133,
+          "mean_underprediction_excess": 0.02019,
+          "mean_overprediction_excess": 0.000949
+        },
+        "cqr": {
+          "n": 10819,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.972918,
+          "mean_width": 1.123047,
+          "median_width": 1.0,
+          "interval_score": 1.649845,
+          "mean_underprediction_excess": 0.01317,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    }
+  },
+  "by_horizon": {
+    "1": {
+      "point": {
+        "conditional_mean": {
+          "n": 14028,
+          "actual_total": 955.0,
+          "predicted_total": 1330.081859,
+          "wape": 1.962716,
+          "mae": 0.133618,
+          "rmse": 0.310601,
+          "bias": 0.392756
+        },
+        "median_q50": {
+          "n": 14028,
+          "actual_total": 955.0,
+          "predicted_total": 162.347185,
+          "wape": 1.046101,
+          "mae": 0.071217,
+          "rmse": 0.311532,
+          "bias": -0.830003
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 14028,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.986242,
+          "mean_width": 1.070023,
+          "median_width": 1.0,
+          "interval_score": 1.355237,
+          "mean_underprediction_excess": 0.00713,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 14028,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.951027,
+          "mean_width": 0.776481,
+          "median_width": 0.765382,
+          "interval_score": 1.631803,
+          "mean_underprediction_excess": 0.018204,
+          "mean_overprediction_excess": 0.003179
+        },
+        "cqr": {
+          "n": 14028,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.986242,
+          "mean_width": 1.070023,
+          "median_width": 1.0,
+          "interval_score": 1.355237,
+          "mean_underprediction_excess": 0.00713,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    },
+    "2": {
+      "point": {
+        "conditional_mean": {
+          "n": 13448,
+          "actual_total": 1115.0,
+          "predicted_total": 1250.666452,
+          "wape": 1.755146,
+          "mae": 0.145523,
+          "rmse": 0.359633,
+          "bias": 0.121674
+        },
+        "median_q50": {
+          "n": 13448,
+          "actual_total": 1115.0,
+          "predicted_total": 151.248606,
+          "wape": 1.03977,
+          "mae": 0.086209,
+          "rmse": 0.365209,
+          "bias": -0.864351
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 13448,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.980741,
+          "mean_width": 1.066681,
+          "median_width": 1.0,
+          "interval_score": 1.538657,
+          "mean_underprediction_excess": 0.011799,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 13448,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.943114,
+          "mean_width": 0.773048,
+          "median_width": 0.762375,
+          "interval_score": 1.923891,
+          "mean_underprediction_excess": 0.025118,
+          "mean_overprediction_excess": 0.003653
+        },
+        "cqr": {
+          "n": 13448,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.980741,
+          "mean_width": 1.066681,
+          "median_width": 1.0,
+          "interval_score": 1.538657,
+          "mean_underprediction_excess": 0.011799,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    },
+    "3": {
+      "point": {
+        "conditional_mean": {
+          "n": 12782,
+          "actual_total": 1250.0,
+          "predicted_total": 1182.570975,
+          "wape": 1.560441,
+          "mae": 0.152601,
+          "rmse": 0.372761,
+          "bias": -0.053943
+        },
+        "median_q50": {
+          "n": 12782,
+          "actual_total": 1250.0,
+          "predicted_total": 140.394463,
+          "wape": 1.010984,
+          "mae": 0.098868,
+          "rmse": 0.392728,
+          "bias": -0.887684
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 12782,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.976138,
+          "mean_width": 1.06748,
+          "median_width": 1.0,
+          "interval_score": 1.613771,
+          "mean_underprediction_excess": 0.013657,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 12782,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.934283,
+          "mean_width": 0.774628,
+          "median_width": 0.763615,
+          "interval_score": 2.1219,
+          "mean_underprediction_excess": 0.03153,
+          "mean_overprediction_excess": 0.002151
+        },
+        "cqr": {
+          "n": 12782,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.976138,
+          "mean_width": 1.06748,
+          "median_width": 1.0,
+          "interval_score": 1.613771,
+          "mean_underprediction_excess": 0.013657,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    },
+    "4": {
+      "point": {
+        "conditional_mean": {
+          "n": 11909,
+          "actual_total": 1423.0,
+          "predicted_total": 1108.942265,
+          "wape": 1.430982,
+          "mae": 0.170987,
+          "rmse": 0.400257,
+          "bias": -0.220701
+        },
+        "median_q50": {
+          "n": 11909,
+          "actual_total": 1423.0,
+          "predicted_total": 131.548459,
+          "wape": 1.005754,
+          "mae": 0.120177,
+          "rmse": 0.42381,
+          "bias": -0.907556
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 11909,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.970526,
+          "mean_width": 1.068485,
+          "median_width": 1.0,
+          "interval_score": 1.749323,
+          "mean_underprediction_excess": 0.017021,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 11909,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.917625,
+          "mean_width": 0.773218,
+          "median_width": 0.762787,
+          "interval_score": 2.491762,
+          "mean_underprediction_excess": 0.041266,
+          "mean_overprediction_excess": 0.001698
+        },
+        "cqr": {
+          "n": 11909,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.970526,
+          "mean_width": 1.068485,
+          "median_width": 1.0,
+          "interval_score": 1.749323,
+          "mean_underprediction_excess": 0.017021,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    }
+  },
+  "by_coverage": {
+    "ge_60": {
+      "point": {
+        "conditional_mean": {
+          "n": 52167,
+          "actual_total": 4743.0,
+          "predicted_total": 4872.261551,
+          "wape": 1.64837,
+          "mae": 0.149869,
+          "rmse": 0.360419,
+          "bias": 0.027253
+        },
+        "median_q50": {
+          "n": 52167,
+          "actual_total": 4743.0,
+          "predicted_total": 585.538713,
+          "wape": 1.023253,
+          "mae": 0.093034,
+          "rmse": 0.373196,
+          "bias": -0.876547
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 52167,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.978761,
+          "mean_width": 1.068187,
+          "median_width": 1.0,
+          "interval_score": 1.555831,
+          "mean_underprediction_excess": 0.012191,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 52167,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.937259,
+          "mean_width": 0.774397,
+          "median_width": 0.763615,
+          "interval_score": 2.0235,
+          "mean_underprediction_excess": 0.028516,
+          "mean_overprediction_excess": 0.002711
+        },
+        "cqr": {
+          "n": 52167,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.978761,
+          "mean_width": 1.068187,
+          "median_width": 1.0,
+          "interval_score": 1.555831,
+          "mean_underprediction_excess": 0.012191,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    },
+    "ge_80": {
+      "point": {
+        "conditional_mean": {
+          "n": 28609,
+          "actual_total": 2402.0,
+          "predicted_total": 2532.758349,
+          "wape": 1.766657,
+          "mae": 0.148328,
+          "rmse": 0.342249,
+          "bias": 0.054437
+        },
+        "median_q50": {
+          "n": 28609,
+          "actual_total": 2402.0,
+          "predicted_total": 173.722305,
+          "wape": 1.018314,
+          "mae": 0.085497,
+          "rmse": 0.347649,
+          "bias": -0.927676
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 28609,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.977455,
+          "mean_width": 1.047888,
+          "median_width": 1.0,
+          "interval_score": 1.537393,
+          "mean_underprediction_excess": 0.012238,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 28609,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.940194,
+          "mean_width": 0.767994,
+          "median_width": 0.759639,
+          "interval_score": 1.934722,
+          "mean_underprediction_excess": 0.027202,
+          "mean_overprediction_excess": 0.001966
+        },
+        "cqr": {
+          "n": 28609,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.977455,
+          "mean_width": 1.047888,
+          "median_width": 1.0,
+          "interval_score": 1.537393,
+          "mean_underprediction_excess": 0.012238,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    },
+    "ge_90": {
+      "point": {
+        "conditional_mean": {
+          "n": 20420,
+          "actual_total": 1805.0,
+          "predicted_total": 1847.174181,
+          "wape": 1.743169,
+          "mae": 0.154085,
+          "rmse": 0.356133,
+          "bias": 0.023365
+        },
+        "median_q50": {
+          "n": 20420,
+          "actual_total": 1805.0,
+          "predicted_total": 128.662027,
+          "wape": 1.018242,
+          "mae": 0.090006,
+          "rmse": 0.362856,
+          "bias": -0.928719
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 20420,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.977718,
+          "mean_width": 1.05897,
+          "median_width": 1.0,
+          "interval_score": 1.590263,
+          "mean_underprediction_excess": 0.013282,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 20420,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.938737,
+          "mean_width": 0.772385,
+          "median_width": 0.762805,
+          "interval_score": 2.01071,
+          "mean_underprediction_excess": 0.02894,
+          "mean_overprediction_excess": 0.002018
+        },
+        "cqr": {
+          "n": 20420,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.977718,
+          "mean_width": 1.05897,
+          "median_width": 1.0,
+          "interval_score": 1.590263,
+          "mean_underprediction_excess": 0.013282,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    },
+    "eq_100": {
+      "point": {
+        "conditional_mean": {
+          "n": 5847,
+          "actual_total": 410.0,
+          "predicted_total": 472.721008,
+          "wape": 1.901724,
+          "mae": 0.133352,
+          "rmse": 0.294022,
+          "bias": 0.152978
+        },
+        "median_q50": {
+          "n": 5847,
+          "actual_total": 410.0,
+          "predicted_total": 42.218016,
+          "wape": 1.052062,
+          "mae": 0.073772,
+          "rmse": 0.294527,
+          "bias": -0.897029
+        }
+      },
+      "interval_95": {
+        "uncalibrated_quantiles": {
+          "n": 5847,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.982384,
+          "mean_width": 1.025616,
+          "median_width": 1.0,
+          "interval_score": 1.296355,
+          "mean_underprediction_excess": 0.006768,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 5847,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.941337,
+          "mean_width": 0.748159,
+          "median_width": 0.744326,
+          "interval_score": 1.719232,
+          "mean_underprediction_excess": 0.023675,
+          "mean_overprediction_excess": 0.000602
+        },
+        "cqr": {
+          "n": 5847,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.982384,
+          "mean_width": 1.025616,
+          "median_width": 1.0,
+          "interval_score": 1.296355,
+          "mean_underprediction_excess": 0.006768,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    }
+  },
+  "rolling_windows": [
+    {
+      "train_target_cutoff": 22,
+      "calibration_weeks": [
+        23,
+        26
+      ],
+      "test_weeks": [
+        27,
+        30
+      ],
+      "training_origins": [
+        13,
+        17,
+        18
+      ],
+      "counts": {
+        "train": 86648,
+        "calibration": 26670,
+        "test": 23983
+      },
+      "raw_crossing_adjustments": {
+        "calibration_adjacent_pairs": 3643,
+        "test_adjacent_pairs": 3103,
+        "policy": "row-wise sort after all quantile predictions"
+      },
+      "conformal_adjustment": {
+        "qhat_95_cqr": 0.0,
+        "qhat_95_residual": 0.533407,
+        "qhat_90_cqr": 0.0,
+        "qhat_90_residual": 0.173734
+      },
+      "point_metrics": {
+        "conditional_mean": {
+          "n": 23983,
+          "actual_total": 2513.0,
+          "predicted_total": 1407.094093,
+          "wape": 1.282491,
+          "mae": 0.134383,
+          "rmse": 0.378177,
+          "bias": -0.440074
+        },
+        "median_q50": {
+          "n": 23983,
+          "actual_total": 2513.0,
+          "predicted_total": 75.967448,
+          "wape": 0.9923,
+          "mae": 0.103976,
+          "rmse": 0.413697,
+          "bias": -0.96977
+        }
+      },
+      "interval_metrics_95": {
+        "uncalibrated_quantiles": {
+          "n": 23983,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.971105,
+          "mean_width": 0.989603,
+          "median_width": 1.0,
+          "interval_score": 1.730935,
+          "mean_underprediction_excess": 0.018533,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 23983,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.917108,
+          "mean_width": 0.588967,
+          "median_width": 0.55621,
+          "interval_score": 2.504726,
+          "mean_underprediction_excess": 0.046991,
+          "mean_overprediction_excess": 0.000903
+        },
+        "cqr": {
+          "n": 23983,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.971105,
+          "mean_width": 0.989603,
+          "median_width": 1.0,
+          "interval_score": 1.730935,
+          "mean_underprediction_excess": 0.018533,
+          "mean_overprediction_excess": 0.0
+        }
+      },
+      "interval_metrics_90": {
+        "uncalibrated_quantiles": {
+          "n": 23983,
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.928699,
+          "mean_width": 0.162877,
+          "median_width": 0.0,
+          "interval_score": 1.506157,
+          "mean_underprediction_excess": 0.067164,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 23983,
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.872535,
+          "mean_width": 0.217866,
+          "median_width": 0.196537,
+          "interval_score": 1.866354,
+          "mean_underprediction_excess": 0.075642,
+          "mean_overprediction_excess": 0.006782
+        },
+        "cqr": {
+          "n": 23983,
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.928699,
+          "mean_width": 0.162877,
+          "median_width": 0.0,
+          "interval_score": 1.506157,
+          "mean_underprediction_excess": 0.067164,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    },
+    {
+      "train_target_cutoff": 30,
+      "calibration_weeks": [
+        31,
+        34
+      ],
+      "test_weeks": [
+        35,
+        38
+      ],
+      "training_origins": [
+        13,
+        17,
+        21,
+        25,
+        26
+      ],
+      "counts": {
+        "train": 134966,
+        "calibration": 19757,
+        "test": 17365
+      },
+      "raw_crossing_adjustments": {
+        "calibration_adjacent_pairs": 4158,
+        "test_adjacent_pairs": 3444,
+        "policy": "row-wise sort after all quantile predictions"
+      },
+      "conformal_adjustment": {
+        "qhat_95_cqr": 0.0,
+        "qhat_95_residual": 0.739194,
+        "qhat_90_cqr": 0.0,
+        "qhat_90_residual": 0.365417
+      },
+      "point_metrics": {
+        "conditional_mean": {
+          "n": 17365,
+          "actual_total": 942.0,
+          "predicted_total": 2410.669156,
+          "wape": 2.923146,
+          "mae": 0.158572,
+          "rmse": 0.298447,
+          "bias": 1.559097
+        },
+        "median_q50": {
+          "n": 17365,
+          "actual_total": 942.0,
+          "predicted_total": 352.555552,
+          "wape": 1.124929,
+          "mae": 0.061024,
+          "rmse": 0.260018,
+          "bias": -0.625737
+        }
+      },
+      "interval_metrics_95": {
+        "uncalibrated_quantiles": {
+          "n": 17365,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.992974,
+          "mean_width": 1.142541,
+          "median_width": 1.0,
+          "interval_score": 1.255419,
+          "mean_underprediction_excess": 0.002822,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 17365,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.956349,
+          "mean_width": 0.867776,
+          "median_width": 0.810733,
+          "interval_score": 1.447575,
+          "mean_underprediction_excess": 0.008189,
+          "mean_overprediction_excess": 0.006306
+        },
+        "cqr": {
+          "n": 17365,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.992974,
+          "mean_width": 1.142541,
+          "median_width": 1.0,
+          "interval_score": 1.255419,
+          "mean_underprediction_excess": 0.002822,
+          "mean_overprediction_excess": 0.0
+        }
+      },
+      "interval_metrics_90": {
+        "uncalibrated_quantiles": {
+          "n": 17365,
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.967175,
+          "mean_width": 0.391779,
+          "median_width": 0.133298,
+          "interval_score": 0.776115,
+          "mean_underprediction_excess": 0.018816,
+          "mean_overprediction_excess": 0.000401
+        },
+        "residual_conformal": {
+          "n": 17365,
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.90573,
+          "mean_width": 0.479034,
+          "median_width": 0.436956,
+          "interval_score": 1.263515,
+          "mean_underprediction_excess": 0.021557,
+          "mean_overprediction_excess": 0.017667
+        },
+        "cqr": {
+          "n": 17365,
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.967175,
+          "mean_width": 0.391779,
+          "median_width": 0.133298,
+          "interval_score": 0.776115,
+          "mean_underprediction_excess": 0.018816,
+          "mean_overprediction_excess": 0.000401
+        }
+      }
+    },
+    {
+      "train_target_cutoff": 38,
+      "calibration_weeks": [
+        39,
+        42
+      ],
+      "test_weeks": [
+        43,
+        46
+      ],
+      "training_origins": [
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        34
+      ],
+      "counts": {
+        "train": 166774,
+        "calibration": 13793,
+        "test": 10819
+      },
+      "raw_crossing_adjustments": {
+        "calibration_adjacent_pairs": 1199,
+        "test_adjacent_pairs": 1090,
+        "policy": "row-wise sort after all quantile predictions"
+      },
+      "conformal_adjustment": {
+        "qhat_95_cqr": 0.0,
+        "qhat_95_residual": 0.940365,
+        "qhat_90_cqr": 0.0,
+        "qhat_90_residual": 0.464639
+      },
+      "point_metrics": {
+        "conditional_mean": {
+          "n": 10819,
+          "actual_total": 1288.0,
+          "predicted_total": 1054.498301,
+          "wape": 1.429905,
+          "mae": 0.17023,
+          "rmse": 0.407877,
+          "bias": -0.18129
+        },
+        "median_q50": {
+          "n": 10819,
+          "actual_total": 1288.0,
+          "predicted_total": 157.015713,
+          "wape": 1.009282,
+          "mae": 0.120155,
+          "rmse": 0.428549,
+          "bias": -0.878093
+        }
+      },
+      "interval_metrics_95": {
+        "uncalibrated_quantiles": {
+          "n": 10819,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.972918,
+          "mean_width": 1.123047,
+          "median_width": 1.0,
+          "interval_score": 1.649845,
+          "mean_underprediction_excess": 0.01317,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 10819,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.951289,
+          "mean_width": 1.035571,
+          "median_width": 0.981047,
+          "interval_score": 1.881133,
+          "mean_underprediction_excess": 0.02019,
+          "mean_overprediction_excess": 0.000949
+        },
+        "cqr": {
+          "n": 10819,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.972918,
+          "mean_width": 1.123047,
+          "median_width": 1.0,
+          "interval_score": 1.649845,
+          "mean_underprediction_excess": 0.01317,
+          "mean_overprediction_excess": 0.0
+        }
+      },
+      "interval_metrics_90": {
+        "uncalibrated_quantiles": {
+          "n": 10819,
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.927997,
+          "mean_width": 0.23284,
+          "median_width": 0.0,
+          "interval_score": 1.595817,
+          "mean_underprediction_excess": 0.068149,
+          "mean_overprediction_excess": 0.0
+        },
+        "residual_conformal": {
+          "n": 10819,
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.889639,
+          "mean_width": 0.54817,
+          "median_width": 0.50532,
+          "interval_score": 1.796606,
+          "mean_underprediction_excess": 0.055065,
+          "mean_overprediction_excess": 0.007357
+        },
+        "cqr": {
+          "n": 10819,
+          "nominal_coverage": 0.9,
+          "empirical_coverage": 0.927997,
+          "mean_width": 0.23284,
+          "median_width": 0.0,
+          "interval_score": 1.595817,
+          "mean_underprediction_excess": 0.068149,
+          "mean_overprediction_excess": 0.0
+        }
+      }
+    }
+  ],
+  "sample_count": 52167
+}
