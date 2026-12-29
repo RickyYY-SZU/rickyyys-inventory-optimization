@@ -281,7 +281,12 @@ async def stream_graph_events(
     # Advanced reports are rendered from verified artifacts, not internal LLM streams.
     if final_state.get("advanced_report"):
         final_text_parts[:] = [final_state["advanced_report"]]
-        yield {"event":"TEXT","conversation_id":conversation_id,"message_id":str(uuid.uuid4()),"payload":{"text":final_state["advanced_report"]}}
+        yield {
+            "event": "TEXT",
+            "conversation_id": conversation_id,
+            "message_id": str(uuid.uuid4()),
+            "payload": {"text": final_state["advanced_report"]},
+        }
 
     # Emit CHART if chart_node populated pending_chart
     # Emit CHART from chart_node state (SQL-path charts)

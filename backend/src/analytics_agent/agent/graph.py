@@ -83,7 +83,9 @@ def build_graph(
                 "Use forecast_demand for weekly demand forecasts and safety stock. "
                 "Use optimize_inventory for replenishment quantities and integer inventory plans. "
                 "Use sku_demand_forecast for a supplied M5 product ID and store ID, and "
-                "sku_inventory_plan for its end-to-end constrained simulation. "
+                "sku_inventory_plan for its final-route deterministic constrained simulation. "
+                "Report model selection basis and constraint verification; treat CVaR as a "
+                "historical explicit mode, never the default. "
                 "These tools use the prepared planning dataset and deterministic Python models; "
                 "never invent forecast or optimization numbers."
             )
@@ -133,8 +135,13 @@ def build_graph(
     graph.add_node("agent", react_agent)
     graph.add_node("chart", chart_node)
     from analytics_agent.agent.advanced_graph import is_complex, make_advanced_node
+
     graph.add_node("advanced", make_advanced_node(llm, all_tools, engine_name, mcp=is_mcp))
-    graph.add_conditional_edges(START, lambda state: "advanced" if is_complex(state.get("user_question", "")) else "agent", {"advanced": "advanced", "agent": "agent"})
+    graph.add_conditional_edges(
+        START,
+        lambda state: "advanced" if is_complex(state.get("user_question", "")) else "agent",
+        {"advanced": "advanced", "agent": "agent"},
+    )
     graph.add_edge("advanced", END)
     graph.add_conditional_edges(
         "agent",

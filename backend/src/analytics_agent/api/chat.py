@@ -367,7 +367,12 @@ async def send_message(
         raise HTTPException(status_code=409, detail="该会话已有任务运行")
     if body.resume_execution_id:
         old = await session.get(Message, body.resume_execution_id)
-        if not old or old.conversation_id != conversation_id or old.role != "user" or orjson.loads(old.payload).get("text") != body.text.strip():
+        if (
+            not old
+            or old.conversation_id != conversation_id
+            or old.role != "user"
+            or orjson.loads(old.payload).get("text") != body.text.strip()
+        ):
             raise HTTPException(status_code=400, detail="只能恢复本会话同一条用户任务")
     stream = ConvStream(task=None)
     _active_streams[conversation_id] = stream

@@ -1,0 +1,609 @@
+{
+  "version": "final-simplified-inventory",
+  "seed": 42,
+  "algorithm_boundary": "No model is trained or tuned. Deterministic CP-SAT and Base-stock call the frozen V2.1 implementations. CVaR remains historical only.",
+  "selection": {
+    "stores": [
+      "STR-1198",
+      "STR-1044",
+      "STR-1006"
+    ],
+    "pair_count": 36,
+    "rule": "Top 3 stores by weeks 13-42 demand; up to 12 products per store ranked by training demand among pairs with complete inventory coverage in weeks 31-42 and 43-46.",
+    "store_ranking_top10": [
+      {
+        "store_id": "STR-1198",
+        "eligible_pairs": 126,
+        "training_units": 348.0
+      },
+      {
+        "store_id": "STR-1044",
+        "eligible_pairs": 131,
+        "training_units": 253.0
+      },
+      {
+        "store_id": "STR-1006",
+        "eligible_pairs": 55,
+        "training_units": 234.0
+      },
+      {
+        "store_id": "STR-1109",
+        "eligible_pairs": 104,
+        "training_units": 209.0
+      },
+      {
+        "store_id": "STR-1350",
+        "eligible_pairs": 37,
+        "training_units": 188.0
+      },
+      {
+        "store_id": "STR-1107",
+        "eligible_pairs": 98,
+        "training_units": 184.0
+      },
+      {
+        "store_id": "STR-1157",
+        "eligible_pairs": 104,
+        "training_units": 183.0
+      },
+      {
+        "store_id": "STR-1235",
+        "eligible_pairs": 61,
+        "training_units": 183.0
+      },
+      {
+        "store_id": "STR-1010",
+        "eligible_pairs": 100,
+        "training_units": 179.0
+      },
+      {
+        "store_id": "STR-1145",
+        "eligible_pairs": 89,
+        "training_units": 178.0
+      }
+    ]
+  },
+  "fixed_parameters": {
+    "forecast_source": "benchmarks/v21/retail_stocks/probability_v21_predictions.parquet (selected Retail Stocks conditional_mean, origin_week=42)",
+    "horizon_weeks": 4,
+    "lead_time_weeks": 1,
+    "moq_units": 5,
+    "holding_cost_rate": 0.01,
+    "shortage_cost_multiplier": 2.0,
+    "demand_rounding": "floor(forecast + 0.5)",
+    "random_seed": 42
+  },
+  "scenarios": {
+    "normal_inventory": {
+      "initial_forecast_weeks": 2.0,
+      "capacity_extra_forecast_weeks": 4.0,
+      "budget_scale": 1.25,
+      "evaluation_demand": "observed_weeks_43_46"
+    },
+    "low_inventory": {
+      "initial_forecast_weeks": 0.5,
+      "capacity_extra_forecast_weeks": 4.0,
+      "budget_scale": 1.25,
+      "evaluation_demand": "observed_weeks_43_46"
+    },
+    "high_inventory": {
+      "initial_forecast_weeks": 4.0,
+      "capacity_extra_forecast_weeks": 4.0,
+      "budget_scale": 1.25,
+      "evaluation_demand": "observed_weeks_43_46"
+    },
+    "budget_constrained": {
+      "initial_forecast_weeks": 2.0,
+      "capacity_extra_forecast_weeks": 4.0,
+      "budget_mode": "one_cheapest_product_moq_per_store",
+      "evaluation_demand": "observed_weeks_43_46"
+    },
+    "capacity_constrained": {
+      "initial_forecast_weeks": 2.0,
+      "capacity_mode": "existing_initial_inventory_only",
+      "budget_scale": 1.25,
+      "evaluation_demand": "observed_weeks_43_46"
+    },
+    "demand_surge_50pct": {
+      "initial_forecast_weeks": 2.0,
+      "capacity_extra_forecast_weeks": 4.0,
+      "budget_scale": 1.25,
+      "evaluation_demand": "independent_simulated_1p5x_forecast",
+      "surge_multiplier": 1.5
+    }
+  },
+  "evaluation_data": {
+    "normal_inventory": "observed_weeks_43_46",
+    "low_inventory": "observed_weeks_43_46",
+    "high_inventory": "observed_weeks_43_46",
+    "budget_constrained": "observed_weeks_43_46",
+    "capacity_constrained": "observed_weeks_43_46",
+    "demand_surge_50pct": "independent_simulated_1p5x_forecast"
+  },
+  "results": {
+    "normal_inventory": {
+      "Deterministic_CP_SAT": {
+        "total_cost": 4345.901539,
+        "purchase_cost": 227.678179,
+        "holding_cost": 10.369332,
+        "shortage_cost": 4107.854029,
+        "fill_rate": 0.25,
+        "order_units": 5,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.159722,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.036666
+      },
+      "Constrained_BaseStock": {
+        "total_cost": 4571.302936,
+        "purchase_cost": 0.0,
+        "holding_cost": 8.09255,
+        "shortage_cost": 4563.210386,
+        "fill_rate": 0.184211,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.125,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.048073
+      },
+      "No_Reorder": {
+        "total_cost": 4571.302936,
+        "purchase_cost": 0.0,
+        "holding_cost": 8.09255,
+        "shortage_cost": 4563.210386,
+        "fill_rate": 0.184211,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.125,
+        "solver_status": "DIAGNOSTIC_REFERENCE",
+        "solve_time_seconds": 0.0
+      }
+    },
+    "low_inventory": {
+      "Deterministic_CP_SAT": {
+        "total_cost": 4779.258569,
+        "purchase_cost": 680.144679,
+        "holding_cost": 2.726577,
+        "shortage_cost": 4096.387314,
+        "fill_rate": 0.236842,
+        "order_units": 15,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.041667,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.025499
+      },
+      "Constrained_BaseStock": {
+        "total_cost": 5457.126466,
+        "purchase_cost": 0.0,
+        "holding_cost": 0.449795,
+        "shortage_cost": 5456.676671,
+        "fill_rate": 0.039474,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.006944,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.048475
+      },
+      "No_Reorder": {
+        "total_cost": 5457.126466,
+        "purchase_cost": 0.0,
+        "holding_cost": 0.449795,
+        "shortage_cost": 5456.676671,
+        "fill_rate": 0.039474,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.006944,
+        "solver_status": "DIAGNOSTIC_REFERENCE",
+        "solve_time_seconds": 0.0
+      }
+    },
+    "high_inventory": {
+      "Deterministic_CP_SAT": {
+        "total_cost": 3723.644532,
+        "purchase_cost": 0.0,
+        "holding_cost": 19.115646,
+        "shortage_cost": 3704.528886,
+        "fill_rate": 0.328947,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.291667,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.039562
+      },
+      "Constrained_BaseStock": {
+        "total_cost": 3723.644532,
+        "purchase_cost": 0.0,
+        "holding_cost": 19.115646,
+        "shortage_cost": 3704.528886,
+        "fill_rate": 0.328947,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.291667,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.030395
+      },
+      "No_Reorder": {
+        "total_cost": 3723.644532,
+        "purchase_cost": 0.0,
+        "holding_cost": 19.115646,
+        "shortage_cost": 3704.528886,
+        "fill_rate": 0.328947,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.291667,
+        "solver_status": "DIAGNOSTIC_REFERENCE",
+        "solve_time_seconds": 0.0
+      }
+    },
+    "budget_constrained": {
+      "Deterministic_CP_SAT": {
+        "total_cost": 4571.302936,
+        "purchase_cost": 0.0,
+        "holding_cost": 8.09255,
+        "shortage_cost": 4563.210386,
+        "fill_rate": 0.184211,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.125,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.025482
+      },
+      "Constrained_BaseStock": {
+        "total_cost": 4571.302936,
+        "purchase_cost": 0.0,
+        "holding_cost": 8.09255,
+        "shortage_cost": 4563.210386,
+        "fill_rate": 0.184211,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.125,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.029369
+      },
+      "No_Reorder": {
+        "total_cost": 4571.302936,
+        "purchase_cost": 0.0,
+        "holding_cost": 8.09255,
+        "shortage_cost": 4563.210386,
+        "fill_rate": 0.184211,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.125,
+        "solver_status": "DIAGNOSTIC_REFERENCE",
+        "solve_time_seconds": 0.0
+      }
+    },
+    "capacity_constrained": {
+      "Deterministic_CP_SAT": {
+        "total_cost": 4571.302936,
+        "purchase_cost": 0.0,
+        "holding_cost": 8.09255,
+        "shortage_cost": 4563.210386,
+        "fill_rate": 0.184211,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.125,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.024925
+      },
+      "Constrained_BaseStock": {
+        "total_cost": 4571.302936,
+        "purchase_cost": 0.0,
+        "holding_cost": 8.09255,
+        "shortage_cost": 4563.210386,
+        "fill_rate": 0.184211,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.125,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.033025
+      },
+      "No_Reorder": {
+        "total_cost": 4571.302936,
+        "purchase_cost": 0.0,
+        "holding_cost": 8.09255,
+        "shortage_cost": 4563.210386,
+        "fill_rate": 0.184211,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.125,
+        "solver_status": "DIAGNOSTIC_REFERENCE",
+        "solve_time_seconds": 0.0
+      }
+    },
+    "demand_surge_50pct": {
+      "Deterministic_CP_SAT": {
+        "total_cost": 1460.301749,
+        "purchase_cost": 227.678179,
+        "holding_cost": 17.633199,
+        "shortage_cost": 1214.990371,
+        "fill_rate": 0.458333,
+        "order_units": 5,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.298611,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.042244
+      },
+      "Constrained_BaseStock": {
+        "total_cost": 1501.739177,
+        "purchase_cost": 0.0,
+        "holding_cost": 13.534992,
+        "shortage_cost": 1488.204186,
+        "fill_rate": 0.333333,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.236111,
+        "solver_status": "OPTIMAL",
+        "solve_time_seconds": 0.042782
+      },
+      "No_Reorder": {
+        "total_cost": 1501.739177,
+        "purchase_cost": 0.0,
+        "holding_cost": 13.534992,
+        "shortage_cost": 1488.204186,
+        "fill_rate": 0.333333,
+        "order_units": 0,
+        "capacity_violation_units": 0,
+        "budget_violation_cost": 0.0,
+        "moq_violation_lines": 0,
+        "average_inventory": 0.236111,
+        "solver_status": "DIAGNOSTIC_REFERENCE",
+        "solve_time_seconds": 0.0
+      }
+    }
+  },
+  "scenario_metadata": {
+    "normal_inventory": {
+      "parameters": {
+        "initial_forecast_weeks": 2.0,
+        "capacity_extra_forecast_weeks": 4.0,
+        "budget_scale": 1.25,
+        "evaluation_demand": "observed_weeks_43_46"
+      },
+      "initial_inventory_units": 16,
+      "capacity_by_store": {
+        "STR-1006": 20,
+        "STR-1044": 20,
+        "STR-1198": 20
+      },
+      "budget_by_store": {
+        "STR-1006": 3450.0,
+        "STR-1044": 3050.0,
+        "STR-1198": 2000.0
+      },
+      "forecast_demand_units": 13,
+      "evaluation_demand_units": 76,
+      "cp_sat_model": {
+        "status": "OPTIMAL",
+        "wall_time_seconds": 0.025905,
+        "objective_scaled": 61105.0,
+        "planning_wall_time_seconds": 0.036666
+      },
+      "base_stock_projection": {
+        "status": "OPTIMAL",
+        "feasible": true,
+        "deviation": 30,
+        "planning_wall_time_seconds": 0.048073
+      }
+    },
+    "low_inventory": {
+      "parameters": {
+        "initial_forecast_weeks": 0.5,
+        "capacity_extra_forecast_weeks": 4.0,
+        "budget_scale": 1.25,
+        "evaluation_demand": "observed_weeks_43_46"
+      },
+      "initial_inventory_units": 3,
+      "capacity_by_store": {
+        "STR-1006": 20,
+        "STR-1044": 20,
+        "STR-1198": 20
+      },
+      "budget_by_store": {
+        "STR-1006": 3450.0,
+        "STR-1044": 3050.0,
+        "STR-1198": 2000.0
+      },
+      "forecast_demand_units": 13,
+      "evaluation_demand_units": 76,
+      "cp_sat_model": {
+        "status": "OPTIMAL",
+        "wall_time_seconds": 0.015747,
+        "objective_scaled": 88659.0,
+        "planning_wall_time_seconds": 0.025499
+      },
+      "base_stock_projection": {
+        "status": "OPTIMAL",
+        "feasible": true,
+        "deviation": 43,
+        "planning_wall_time_seconds": 0.048475
+      }
+    },
+    "high_inventory": {
+      "parameters": {
+        "initial_forecast_weeks": 4.0,
+        "capacity_extra_forecast_weeks": 4.0,
+        "budget_scale": 1.25,
+        "evaluation_demand": "observed_weeks_43_46"
+      },
+      "initial_inventory_units": 30,
+      "capacity_by_store": {
+        "STR-1006": 30,
+        "STR-1044": 20,
+        "STR-1198": 20
+      },
+      "budget_by_store": {
+        "STR-1006": 3450.0,
+        "STR-1044": 3050.0,
+        "STR-1198": 2000.0
+      },
+      "forecast_demand_units": 13,
+      "evaluation_demand_units": 76,
+      "cp_sat_model": {
+        "status": "OPTIMAL",
+        "wall_time_seconds": 0.029956,
+        "objective_scaled": 40080.0,
+        "planning_wall_time_seconds": 0.039562
+      },
+      "base_stock_projection": {
+        "status": "OPTIMAL",
+        "feasible": true,
+        "deviation": 18,
+        "planning_wall_time_seconds": 0.030395
+      }
+    },
+    "budget_constrained": {
+      "parameters": {
+        "initial_forecast_weeks": 2.0,
+        "capacity_extra_forecast_weeks": 4.0,
+        "budget_mode": "one_cheapest_product_moq_per_store",
+        "evaluation_demand": "observed_weeks_43_46"
+      },
+      "initial_inventory_units": 16,
+      "capacity_by_store": {
+        "STR-1006": 20,
+        "STR-1044": 20,
+        "STR-1198": 20
+      },
+      "budget_by_store": {
+        "STR-1006": 28.0,
+        "STR-1044": 28.0,
+        "STR-1198": 37.0
+      },
+      "forecast_demand_units": 13,
+      "evaluation_demand_units": 76,
+      "cp_sat_model": {
+        "status": "OPTIMAL",
+        "wall_time_seconds": 0.01591,
+        "objective_scaled": 65242.0,
+        "planning_wall_time_seconds": 0.025482
+      },
+      "base_stock_projection": {
+        "status": "OPTIMAL",
+        "feasible": true,
+        "deviation": 30,
+        "planning_wall_time_seconds": 0.029369
+      }
+    },
+    "capacity_constrained": {
+      "parameters": {
+        "initial_forecast_weeks": 2.0,
+        "capacity_mode": "existing_initial_inventory_only",
+        "budget_scale": 1.25,
+        "evaluation_demand": "observed_weeks_43_46"
+      },
+      "initial_inventory_units": 16,
+      "capacity_by_store": {
+        "STR-1006": 6,
+        "STR-1044": 5,
+        "STR-1198": 5
+      },
+      "budget_by_store": {
+        "STR-1006": 3450.0,
+        "STR-1044": 3050.0,
+        "STR-1198": 2000.0
+      },
+      "forecast_demand_units": 13,
+      "evaluation_demand_units": 76,
+      "cp_sat_model": {
+        "status": "OPTIMAL",
+        "wall_time_seconds": 0.014111,
+        "objective_scaled": 65242.0,
+        "planning_wall_time_seconds": 0.024925
+      },
+      "base_stock_projection": {
+        "status": "OPTIMAL",
+        "feasible": true,
+        "deviation": 30,
+        "planning_wall_time_seconds": 0.033025
+      }
+    },
+    "demand_surge_50pct": {
+      "parameters": {
+        "initial_forecast_weeks": 2.0,
+        "capacity_extra_forecast_weeks": 4.0,
+        "budget_scale": 1.25,
+        "evaluation_demand": "independent_simulated_1p5x_forecast",
+        "surge_multiplier": 1.5
+      },
+      "initial_inventory_units": 16,
+      "capacity_by_store": {
+        "STR-1006": 20,
+        "STR-1044": 20,
+        "STR-1198": 20
+      },
+      "budget_by_store": {
+        "STR-1006": 3450.0,
+        "STR-1044": 3050.0,
+        "STR-1198": 2000.0
+      },
+      "forecast_demand_units": 13,
+      "evaluation_demand_units": 24,
+      "cp_sat_model": {
+        "status": "OPTIMAL",
+        "wall_time_seconds": 0.030392,
+        "objective_scaled": 61105.0,
+        "planning_wall_time_seconds": 0.042244
+      },
+      "base_stock_projection": {
+        "status": "OPTIMAL",
+        "feasible": true,
+        "deviation": 30,
+        "planning_wall_time_seconds": 0.042782
+      }
+    }
+  },
+  "validation": {
+    "all_cp_sat_optimal": true,
+    "all_capacity_budget_moq_violations_zero": true,
+    "forecast_models_retrained": false,
+    "fixed_random_seed": 42
+  },
+  "data_boundaries": {
+    "observed_evaluation": "Uncensored Retail Stocks targets in weeks 43-46. These weeks were inspected in V2/V2.1 and are not a fresh blind test.",
+    "demand_surge": "Independent simulated evaluation demand = round(1.5 × frozen forecast). It is a forecast-bias stress test, not observed sales.",
+    "simulated_inventory": "Initial inventory and capacities are scenario assumptions derived from the frozen forecast. Costs come from training medians; holding and shortage costs are simulated assumptions."
+  },
+  "forecast_route": {
+    "route_file": "data-planning-global/final_forecast_routes.json",
+    "route_sha256": "2d156f58d14cfb0b3b42ef7fcd50d53266332fc101db32e5864254e3096b1e1b",
+    "selected_model": "Global_LightGBM_Tweedie",
+    "predictions": "benchmarks/v21/retail_stocks/probability_v21_predictions.parquet",
+    "predictions_sha256": "4151d6d711cfa7500531e45a0177b3678fadb8474db4bc0e17836ca126988951",
+    "retrained": false
+  }
+}

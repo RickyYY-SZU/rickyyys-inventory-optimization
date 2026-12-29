@@ -1,0 +1,37 @@
+Final simplified route validation
+Date: 2026-12-29
+Seed: 42
+
+Backend unit tests
+  command: pytest tests/unit -q
+  result: 318 passed, 8 warnings in 27.82s
+
+Backend integration and cold-start regression
+  command: pytest tests/integration/test_mcp_transports.py benchmarks/v21/retail_stocks/tests/test_cold_start_v21.py -q
+  result: 9 passed, 4 warnings in 11.18s
+
+Backend lint, format and typecheck
+  command: ruff check backend/src tests
+  result: All checks passed
+  command: ruff format --check backend/src tests
+  result: 84 files already formatted
+  command: mypy backend/src/analytics_agent
+  result: Success: no issues found in 60 source files
+
+Frontend
+  command: corepack pnpm build
+  result: TypeScript check and Vite production build passed
+  command: corepack pnpm lint
+  result: 0 errors, 8 existing React Hook warnings
+
+Final inventory scenarios
+  scenarios: 6
+  methods: Deterministic CP-SAT / Constrained Base-stock / No-reorder
+  deterministic CP-SAT status: OPTIMAL in all scenarios
+  capacity, budget and MOQ verification violations: 0
+  forecast models retrained: false
+
+Final PDF report
+  file: docs/FINAL_MODEL_REVIEW_REPORT.pdf
+  pages: 15
+  embedded figures: 10

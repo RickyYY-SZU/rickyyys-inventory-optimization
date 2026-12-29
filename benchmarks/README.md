@@ -10,6 +10,7 @@ This directory contains the frozen V1/V2/V2.1 experiment records for the invento
 | V2 | `m5/`, `retail_stocks/` (V2 outputs), `frn50k/`, `docs/FORECASTING_V2_REPORT.md`, `archives/inventory-forecasting-v2-review.7z` | Frozen |
 | V2.1 | `v21/`, `archives/inventory-forecasting-v2.1-review.7z` | Frozen release candidate |
 | Final inventory supplement | `inventory_scenarios/` | Post-freeze engineering scenario validation; no forecast retraining |
+| Final simplified route | `final_selection/`, `../data-planning-global/final_forecast_routes.json` | Frozen default: five forecast families, unified validation selection, deterministic CP-SAT |
 
 The V2 cold-start results are explicitly marked **invalid for effective claims** because `history_weeks > 0` overwrote one/two-week histories with the four-week block and used non-as-of price/cost fields. They remain in the repository only as the leakage-fix audit trail. The replacement experiment is under `v21/retail_stocks/cold_start_v21_metrics.json`.
 
@@ -36,6 +37,11 @@ The three datasets are **not pooled**. Each experiment uses independently docume
 - `experiment_logs/` and `experiment_run_log.jsonl`: V2 run logs.
 - `v21/diffs/`: unified V2 → V2.1 code diffs.
 - `inventory_scenarios/REPORT.md`, `metrics.json`, CSV and PNG/PDF charts: final engineering inventory scenarios using the frozen V2.1 forecast.
+- `final_selection/m5_selection_metrics.json`: M5 ETS selection and residual Conformal calibration.
+- `final_selection/retail_selection_metrics.json`: Retail Stocks Tweedie selection, CQR and cold-start evidence.
+- `final_selection/frn_selection_metrics.json`: the single matrix-required Tweedie supplement.
+- `final_selection/inventory/metrics.json`: the six frozen scenarios using the final selected Retail forecast.
+- `final_selection/figures/`: 10 PNG/PDF charts used by the unified final report.
 - `comparison_report/figures/`: all 16 cross-experiment PNG and PDF comparison figures; narrative in `docs/ALL_COMPARISON_REPORT.md`.
 - `archives/`: exact frozen review packages and SHA-256 files; neither package contains raw datasets or full intermediate panels.
 
@@ -65,6 +71,13 @@ python benchmarks/inventory_scenarios/run_inventory_scenario_experiment.py
 python benchmarks/inventory_scenarios/build_report.py
 python benchmarks/build_all_comparison_report.py
 python benchmarks/build_all_comparison_report_pdf.py
+
+python benchmarks/final_selection/run_m5_selection.py
+python benchmarks/final_selection/run_retail_selection.py
+python benchmarks/final_selection/run_frn_selection.py
+python benchmarks/final_selection/build_final_routes.py
+python benchmarks/final_selection/run_final_inventory_scenarios.py
+python benchmarks/final_selection/build_final_report.py
 ```
 
 The scripts write to their own benchmark directories. The release workflow only archives existing frozen outputs; it does not retrain or tune models.

@@ -1,0 +1,592 @@
+{
+  "version": "final-simplified-selection",
+  "dataset": "FreshRetailNet-50K",
+  "seed": 42,
+  "selection": {
+    "rule": "First four bytes of SHA-256(store_id|product_id) modulo 10 equals 0; identifiers only, never outcomes.",
+    "all_series": 50000,
+    "selected_series": 4969,
+    "sampling_fraction_actual": 0.09938
+  },
+  "protocol": {
+    "train_target_days": [
+      1,
+      83
+    ],
+    "validation_target_days": [
+      84,
+      90
+    ],
+    "test_target_dates": [
+      "2024-06-26",
+      "2024-06-27",
+      "2024-06-28",
+      "2024-06-29",
+      "2024-06-30",
+      "2024-07-01",
+      "2024-07-02"
+    ],
+    "candidate_models": [
+      "Naive",
+      "Mean7",
+      "Global_LightGBM_Tweedie"
+    ],
+    "target": "observed sale_amount normalized by the dataset's undocumented global factor",
+    "latent_demand_label": false,
+    "future_stockout_feature": false,
+    "test_stockout_usage": "evaluation stratification only",
+    "model_change": "Reused frozen V2 sampling, features, split and hyperparameters; only LightGBM objective changed from L2 to the approved Tweedie objective.",
+    "selection_gate": "abs(validation Bias) <= 0.25",
+    "selection_score": "0.5*WAPE + 0.25*abs(Bias) + 0.25*RMSE/mean(actual)",
+    "test_warning": "Official eval days were previously inspected in V2 and are reported retrospectively, not as fresh blind data."
+  },
+  "training_rows": 765226,
+  "sample_counts": {
+    "validation": 34783,
+    "test": 34783
+  },
+  "validation": {
+    "Naive": {
+      "n": 34783,
+      "actual_sale_amount": 40293.197,
+      "predicted_sale_amount": 35130.55,
+      "wape": 0.429497,
+      "mae": 0.497536,
+      "rmse": 0.831404,
+      "bias": -0.128127,
+      "rmse_over_mean_actual": 0.717707
+    },
+    "Mean7": {
+      "n": 34783,
+      "actual_sale_amount": 40293.197,
+      "predicted_sale_amount": 35762.916,
+      "wape": 0.370874,
+      "mae": 0.429627,
+      "rmse": 0.698036,
+      "bias": -0.112433,
+      "rmse_over_mean_actual": 0.602578
+    },
+    "Global_LightGBM_Tweedie": {
+      "n": 34783,
+      "actual_sale_amount": 40293.197,
+      "predicted_sale_amount": 35567.484636,
+      "wape": 0.351352,
+      "mae": 0.407012,
+      "rmse": 0.677411,
+      "bias": -0.117283,
+      "rmse_over_mean_actual": 0.584773
+    }
+  },
+  "eligible_models": [
+    "Naive",
+    "Mean7",
+    "Global_LightGBM_Tweedie"
+  ],
+  "selection_scores": {
+    "Naive": 0.426207,
+    "Mean7": 0.36419,
+    "Global_LightGBM_Tweedie": 0.35119
+  },
+  "selected_model": "Global_LightGBM_Tweedie",
+  "selected_basis": "Global_LightGBM_Tweedie has the lowest predeclared composite score among models passing the 25% Bias gate.",
+  "test": {
+    "Naive": {
+      "n": 34783,
+      "actual_sale_amount": 40073.811,
+      "predicted_sale_amount": 39333.966,
+      "wape": 0.434025,
+      "mae": 0.500044,
+      "rmse": 0.800986,
+      "bias": -0.018462,
+      "rmse_over_mean_actual": 0.695234
+    },
+    "Mean7": {
+      "n": 34783,
+      "actual_sale_amount": 40073.811,
+      "predicted_sale_amount": 40293.197,
+      "wape": 0.36602,
+      "mae": 0.421695,
+      "rmse": 0.679054,
+      "bias": 0.005475,
+      "rmse_over_mean_actual": 0.589401
+    },
+    "Global_LightGBM_Tweedie": {
+      "n": 34783,
+      "actual_sale_amount": 40073.811,
+      "predicted_sale_amount": 38036.493467,
+      "wape": 0.350879,
+      "mae": 0.40425,
+      "rmse": 0.684479,
+      "bias": -0.050839,
+      "rmse_over_mean_actual": 0.59411
+    }
+  },
+  "test_by_target_stockout_group": {
+    "Naive": {
+      "mild_1_4h": {
+        "n": 4610,
+        "actual_sale_amount": 6660.751,
+        "predicted_sale_amount": 5662.688,
+        "wape": 0.355181,
+        "mae": 0.513183,
+        "rmse": 0.822053,
+        "bias": -0.149842,
+        "rmse_over_mean_actual": 0.568954
+      },
+      "moderate_5_8h": {
+        "n": 4892,
+        "actual_sale_amount": 6076.18,
+        "predicted_sale_amount": 5399.668,
+        "wape": 0.387166,
+        "mae": 0.480886,
+        "rmse": 0.755656,
+        "bias": -0.111338,
+        "rmse_over_mean_actual": 0.608387
+      },
+      "no_stockout": {
+        "n": 20581,
+        "actual_sale_amount": 24473.95,
+        "predicted_sale_amount": 23871.703,
+        "wape": 0.408784,
+        "mae": 0.486107,
+        "rmse": 0.781133,
+        "bias": -0.024608,
+        "rmse_over_mean_actual": 0.656882
+      },
+      "severe_9_16h": {
+        "n": 4700,
+        "actual_sale_amount": 2862.93,
+        "predicted_sale_amount": 4399.907,
+        "wape": 0.93268,
+        "mae": 0.568127,
+        "rmse": 0.904998,
+        "bias": 0.536855,
+        "rmse_over_mean_actual": 1.485713
+      }
+    },
+    "Mean7": {
+      "mild_1_4h": {
+        "n": 4610,
+        "actual_sale_amount": 6660.751,
+        "predicted_sale_amount": 5815.780857,
+        "wape": 0.290881,
+        "mae": 0.420278,
+        "rmse": 0.656725,
+        "bias": -0.126858,
+        "rmse_over_mean_actual": 0.454529
+      },
+      "moderate_5_8h": {
+        "n": 4892,
+        "actual_sale_amount": 6076.18,
+        "predicted_sale_amount": 5568.892286,
+        "wape": 0.313474,
+        "mae": 0.389356,
+        "rmse": 0.621132,
+        "bias": -0.083488,
+        "rmse_over_mean_actual": 0.50008
+      },
+      "no_stockout": {
+        "n": 20581,
+        "actual_sale_amount": 24473.95,
+        "predicted_sale_amount": 24287.968857,
+        "wape": 0.335941,
+        "mae": 0.399485,
+        "rmse": 0.64938,
+        "bias": -0.007599,
+        "rmse_over_mean_actual": 0.546086
+      },
+      "severe_9_16h": {
+        "n": 4700,
+        "actual_sale_amount": 2862.93,
+        "predicted_sale_amount": 4620.555,
+        "wape": 0.909486,
+        "mae": 0.553999,
+        "rmse": 0.861032,
+        "bias": 0.613925,
+        "rmse_over_mean_actual": 1.413534
+      }
+    },
+    "Global_LightGBM_Tweedie": {
+      "mild_1_4h": {
+        "n": 4610,
+        "actual_sale_amount": 6660.751,
+        "predicted_sale_amount": 5492.266793,
+        "wape": 0.287551,
+        "mae": 0.415468,
+        "rmse": 0.633713,
+        "bias": -0.175428,
+        "rmse_over_mean_actual": 0.438602
+      },
+      "moderate_5_8h": {
+        "n": 4892,
+        "actual_sale_amount": 6076.18,
+        "predicted_sale_amount": 5308.739483,
+        "wape": 0.292808,
+        "mae": 0.363686,
+        "rmse": 0.608559,
+        "bias": -0.126303,
+        "rmse_over_mean_actual": 0.489958
+      },
+      "no_stockout": {
+        "n": 20581,
+        "actual_sale_amount": 24473.95,
+        "predicted_sale_amount": 22633.37333,
+        "wape": 0.322305,
+        "mae": 0.38327,
+        "rmse": 0.681525,
+        "bias": -0.075206,
+        "rmse_over_mean_actual": 0.573118
+      },
+      "severe_9_16h": {
+        "n": 4700,
+        "actual_sale_amount": 2862.93,
+        "predicted_sale_amount": 4602.11386,
+        "wape": 0.865719,
+        "mae": 0.527339,
+        "rmse": 0.808703,
+        "bias": 0.607484,
+        "rmse_over_mean_actual": 1.327628
+      }
+    }
+  },
+  "test_by_horizon": {
+    "Naive": {
+      "1": {
+        "n": 4969,
+        "actual_sale_amount": 5282.609,
+        "predicted_sale_amount": 5619.138,
+        "wape": 0.42107,
+        "mae": 0.447645,
+        "rmse": 0.703053,
+        "bias": 0.063705,
+        "rmse_over_mean_actual": 0.661316
+      },
+      "2": {
+        "n": 4969,
+        "actual_sale_amount": 5280.088,
+        "predicted_sale_amount": 5619.138,
+        "wape": 0.435051,
+        "mae": 0.462288,
+        "rmse": 0.738928,
+        "bias": 0.064213,
+        "rmse_over_mean_actual": 0.695392
+      },
+      "3": {
+        "n": 4969,
+        "actual_sale_amount": 5367.817,
+        "predicted_sale_amount": 5619.138,
+        "wape": 0.420879,
+        "mae": 0.454659,
+        "rmse": 0.713351,
+        "bias": 0.04682,
+        "rmse_over_mean_actual": 0.66035
+      },
+      "4": {
+        "n": 4969,
+        "actual_sale_amount": 6474.685,
+        "predicted_sale_amount": 5619.138,
+        "wape": 0.407676,
+        "mae": 0.531208,
+        "rmse": 0.846144,
+        "bias": -0.132137,
+        "rmse_over_mean_actual": 0.649373
+      },
+      "5": {
+        "n": 4969,
+        "actual_sale_amount": 7403.807,
+        "predicted_sale_amount": 5619.138,
+        "wape": 0.420726,
+        "mae": 0.626881,
+        "rmse": 0.989806,
+        "bias": -0.241047,
+        "rmse_over_mean_actual": 0.664299
+      },
+      "6": {
+        "n": 4969,
+        "actual_sale_amount": 4994.625,
+        "predicted_sale_amount": 5619.138,
+        "wape": 0.482662,
+        "mae": 0.485151,
+        "rmse": 0.771684,
+        "bias": 0.125037,
+        "rmse_over_mean_actual": 0.767725
+      },
+      "7": {
+        "n": 4969,
+        "actual_sale_amount": 5270.18,
+        "predicted_sale_amount": 5619.138,
+        "wape": 0.464329,
+        "mae": 0.492473,
+        "rmse": 0.806664,
+        "bias": 0.066214,
+        "rmse_over_mean_actual": 0.760565
+      }
+    },
+    "Mean7": {
+      "1": {
+        "n": 4969,
+        "actual_sale_amount": 5282.609,
+        "predicted_sale_amount": 5756.171,
+        "wape": 0.345861,
+        "mae": 0.36769,
+        "rmse": 0.56004,
+        "bias": 0.089645,
+        "rmse_over_mean_actual": 0.526792
+      },
+      "2": {
+        "n": 4969,
+        "actual_sale_amount": 5280.088,
+        "predicted_sale_amount": 5756.171,
+        "wape": 0.345971,
+        "mae": 0.36763,
+        "rmse": 0.557666,
+        "bias": 0.090166,
+        "rmse_over_mean_actual": 0.52481
+      },
+      "3": {
+        "n": 4969,
+        "actual_sale_amount": 5367.817,
+        "predicted_sale_amount": 5756.171,
+        "wape": 0.343019,
+        "mae": 0.37055,
+        "rmse": 0.556742,
+        "bias": 0.072349,
+        "rmse_over_mean_actual": 0.515377
+      },
+      "4": {
+        "n": 4969,
+        "actual_sale_amount": 6474.685,
+        "predicted_sale_amount": 5756.171,
+        "wape": 0.343972,
+        "mae": 0.448201,
+        "rmse": 0.731566,
+        "bias": -0.110973,
+        "rmse_over_mean_actual": 0.56144
+      },
+      "5": {
+        "n": 4969,
+        "actual_sale_amount": 7403.807,
+        "predicted_sale_amount": 5756.171,
+        "wape": 0.379294,
+        "mae": 0.565147,
+        "rmse": 0.926674,
+        "bias": -0.222539,
+        "rmse_over_mean_actual": 0.621929
+      },
+      "6": {
+        "n": 4969,
+        "actual_sale_amount": 4994.625,
+        "predicted_sale_amount": 5756.171,
+        "wape": 0.408188,
+        "mae": 0.410293,
+        "rmse": 0.645116,
+        "bias": 0.152473,
+        "rmse_over_mean_actual": 0.641806
+      },
+      "7": {
+        "n": 4969,
+        "actual_sale_amount": 5270.18,
+        "predicted_sale_amount": 5756.171,
+        "wape": 0.398214,
+        "mae": 0.422351,
+        "rmse": 0.695066,
+        "bias": 0.092215,
+        "rmse_over_mean_actual": 0.655344
+      }
+    },
+    "Global_LightGBM_Tweedie": {
+      "1": {
+        "n": 4969,
+        "actual_sale_amount": 5282.609,
+        "predicted_sale_amount": 4887.579483,
+        "wape": 0.332705,
+        "mae": 0.353703,
+        "rmse": 0.560988,
+        "bias": -0.074779,
+        "rmse_over_mean_actual": 0.527684
+      },
+      "2": {
+        "n": 4969,
+        "actual_sale_amount": 5280.088,
+        "predicted_sale_amount": 4757.29854,
+        "wape": 0.346372,
+        "mae": 0.368057,
+        "rmse": 0.58445,
+        "bias": -0.099012,
+        "rmse_over_mean_actual": 0.550015
+      },
+      "3": {
+        "n": 4969,
+        "actual_sale_amount": 5367.817,
+        "predicted_sale_amount": 5023.249854,
+        "wape": 0.335854,
+        "mae": 0.36281,
+        "rmse": 0.561602,
+        "bias": -0.064191,
+        "rmse_over_mean_actual": 0.519876
+      },
+      "4": {
+        "n": 4969,
+        "actual_sale_amount": 6474.685,
+        "predicted_sale_amount": 6366.541061,
+        "wape": 0.333209,
+        "mae": 0.434177,
+        "rmse": 0.730235,
+        "bias": -0.016703,
+        "rmse_over_mean_actual": 0.56042
+      },
+      "5": {
+        "n": 4969,
+        "actual_sale_amount": 7403.807,
+        "predicted_sale_amount": 6415.687388,
+        "wape": 0.351372,
+        "mae": 0.523544,
+        "rmse": 0.896627,
+        "bias": -0.133461,
+        "rmse_over_mean_actual": 0.601763
+      },
+      "6": {
+        "n": 4969,
+        "actual_sale_amount": 4994.625,
+        "predicted_sale_amount": 5250.562707,
+        "wape": 0.381767,
+        "mae": 0.383736,
+        "rmse": 0.642336,
+        "bias": 0.051243,
+        "rmse_over_mean_actual": 0.63904
+      },
+      "7": {
+        "n": 4969,
+        "actual_sale_amount": 5270.18,
+        "predicted_sale_amount": 5335.574433,
+        "wape": 0.380655,
+        "mae": 0.403727,
+        "rmse": 0.747074,
+        "bias": 0.012408,
+        "rmse_over_mean_actual": 0.70438
+      }
+    }
+  },
+  "stockout_group_diagnostics": {
+    "mild_1_4h": {
+      "n": 4610,
+      "mean_observed_sale_amount": 1.444848,
+      "zero_observed_sale_rate": 0.003905,
+      "mean_target_stockout_hours": 2.59154
+    },
+    "moderate_5_8h": {
+      "n": 4892,
+      "mean_observed_sale_amount": 1.242065,
+      "zero_observed_sale_rate": 0.001431,
+      "mean_target_stockout_hours": 6.155969
+    },
+    "no_stockout": {
+      "n": 20581,
+      "mean_observed_sale_amount": 1.189153,
+      "zero_observed_sale_rate": 0.015743,
+      "mean_target_stockout_hours": 0.0
+    },
+    "severe_9_16h": {
+      "n": 4700,
+      "mean_observed_sale_amount": 0.609134,
+      "zero_observed_sale_rate": 0.219149,
+      "mean_target_stockout_hours": 12.348936
+    }
+  },
+  "feature_importance_gain": [
+    {
+      "feature": "mean_14",
+      "gain": 2077070.763684
+    },
+    {
+      "feature": "mean_7",
+      "gain": 1796835.046873
+    },
+    {
+      "feature": "third_category_id",
+      "gain": 200263.00043
+    },
+    {
+      "feature": "mean_4",
+      "gain": 140395.93698
+    },
+    {
+      "feature": "day_of_week",
+      "gain": 109429.472494
+    },
+    {
+      "feature": "holiday_flag_target",
+      "gain": 35076.778404
+    },
+    {
+      "feature": "stockout_hours_mean_7",
+      "gain": 34787.710169
+    },
+    {
+      "feature": "second_category_id",
+      "gain": 27909.051718
+    },
+    {
+      "feature": "discount_last",
+      "gain": 21340.759372
+    },
+    {
+      "feature": "lag_1",
+      "gain": 18672.970904
+    },
+    {
+      "feature": "discount_mean_7",
+      "gain": 14389.561682
+    },
+    {
+      "feature": "month",
+      "gain": 13852.021813
+    },
+    {
+      "feature": "city_id",
+      "gain": 11993.169694
+    },
+    {
+      "feature": "horizon",
+      "gain": 11092.240795
+    },
+    {
+      "feature": "lag_2",
+      "gain": 10375.017589
+    },
+    {
+      "feature": "std_7",
+      "gain": 9764.959288
+    },
+    {
+      "feature": "stockout_hours_total_7",
+      "gain": 7646.826165
+    },
+    {
+      "feature": "zero_rate_14",
+      "gain": 4712.494682
+    },
+    {
+      "feature": "lag_7",
+      "gain": 4546.105431
+    },
+    {
+      "feature": "stockout_hours_last",
+      "gain": 3635.694378
+    },
+    {
+      "feature": "first_category_id",
+      "gain": 3414.545209
+    },
+    {
+      "feature": "management_group_id",
+      "gain": 1578.587558
+    }
+  ],
+  "limitations": [
+    "sale_amount is normalized and cannot be converted to physical units or currency.",
+    "There is no latent-demand label; observed sales under stockout are censored.",
+    "The dataset has no product names, colour/material attributes or stock quantities.",
+    "No CQR is run for FreshRetailNet under the approved final matrix."
+  ]
+}

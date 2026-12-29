@@ -2,6 +2,17 @@
 
 The application package version remains `0.4.0`; experiment release tags record the benchmark state independently.
 
+## v2.1.2-final-simplified — 2026-12-29
+
+- Froze the default forecasting route to Naive, Mean4/Mean7, ETS, TSB, Global LightGBM Tweedie and KNN + product attributes.
+- Added one shared validation policy: `|Bias| <= 25%`, then a predeclared WAPE/Bias/RMSE composite score.
+- M5 unified validation selected **ETS** and residual Conformal; Retail Stocks selected **Global LightGBM Tweedie** with Quantile/CQR; FreshRetailNet received the single matrix-required Tweedie supplement.
+- Preserved all historical Croston, SBA, LightGBM L1/L2/Poisson, Hurdle, Newsvendor, Stochastic CP-SAT and CVaR source and results as non-default archives.
+- Routed the existing Agent through `final_forecast_routes.json`; default replenishment is now Deterministic CP-SAT and explicit stochastic mode is the historical CVaR compatibility path.
+- Re-ran the six unchanged inventory scenarios from the final route without retraining forecasts.
+- Added the unified Chinese report with 10 PNG/PDF visual comparisons and rendered A4 PDF.
+- Fixed existing Ruff format/lint and Mypy failures; full unit suite passes with `318 passed`.
+
 ## v2.1.0-benchmark — 2026-12-28
 
 - Integrated the three independent datasets: M5, Retail Transactions and Stocks, and FreshRetailNet-50K.

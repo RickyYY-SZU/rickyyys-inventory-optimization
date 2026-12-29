@@ -83,11 +83,13 @@ async def optimize_inventory(
     """Create a simulated integer weekly replenishment plan with Google OR-Tools.
 
     This tool always uses the low simulated inventory scenario so replenishment
-    decisions are visible. It first forecasts demand with ETS, then solves a
-    CP-SAT inventory model with lead time, MOQ, warehouse capacity, holding,
-    purchase, stockout, and fixed-order costs. Use it for generic replenishment,
-    inventory optimization, simulation, purchase quantities, or stockout tests.
-    For real/current inventory health, use analyze_inventory_health instead.
+    decisions are visible. It first forecasts demand with the selected ETS
+    route, then solves the primary deterministic CP-SAT inventory model with
+    lead time, MOQ, warehouse capacity, holding, purchase, stockout, and
+    fixed-order costs. Stochastic CVaR is retained only as an explicit
+    historical mode. Use this for generic replenishment, inventory
+    optimization, simulation, purchase quantities, or stockout tests. For
+    real/current inventory health, use analyze_inventory_health instead.
 
     Args:
         category: category ID/name, comma-separated list, or blank for all.
@@ -95,7 +97,7 @@ async def optimize_inventory(
         horizon_weeks: planning horizon from 1 to 12 weeks.
         service_level: minimum service level, e.g. 0.95.
         target_weeks_of_supply: healthy target inventory coverage, default 8 weeks.
-        mode: auto, deterministic hard-constraint model, or stochastic risk-aware.
+        mode: deterministic by default (auto); explicit stochastic is historical CVaR.
         risk_weight: CVaR objective weight, 0 to 5.
     """
     if error := _dataset_error("sim"):
@@ -104,16 +106,22 @@ async def optimize_inventory(
         if mode not in {"auto", "deterministic", "stochastic"}:
             raise ValueError("Unknown optimization mode")
         if mode == "auto":
-            forecast = await asyncio.to_thread(_forecast_demand, category, warehouse, horizon_weeks, service_level, "sim")
-            mode = forecast["risk_route"]
+            mode = "deterministic"
         result = await asyncio.to_thread(
-            risk_optimize, category, warehouse, horizon_weeks, service_level, "sim",
+            risk_optimize,
+            category,
+            warehouse,
+            horizon_weeks,
+            service_level,
+            "sim",
             scenario_count=8 if mode == "stochastic" else 1,
             risk_weight=risk_weight if mode == "stochastic" else 0.0,
         )
         result["routing_mode"] = mode
         result["target_weeks_of_supply"] = target_weeks_of_supply
-        result["target_coverage_note"] = "Target weeks is advisory; service and modeled end-of-week capacity are hard constraints."
+        result["target_coverage_note"] = (
+            "Target weeks is advisory; service and modeled end-of-week capacity are hard constraints."
+        )
         return _json(result)
     except Exception as exc:
         return _json({"error": f"库存优化失败：{exc}"})
@@ -174,12 +182,14 @@ async def sku_demand_forecast(
     horizon_weeks: int = 4,
     service_level: float = 0.95,
 ) -> str:
-    """Forecast one M5 SKU at one store with global LightGBM and CQR.
+    """Forecast one M5 SKU-store through the frozen unified final route.
 
     Use this when the user supplies an item/product ID and store ID. The
-    underlying frozen M5 model uses a global LightGBM Tweedie mean plus native
-    quantile regression and independently calibrated CQR intervals. M5 has no
-    inventory quantity; this tool returns demand only.
+    response reports the selected point model, validation selection basis,
+    calibrated interval method, forecast rows and benchmark boundary. The
+    route currently selects ETS with residual Conformal intervals; no model is
+    retrained at request time. M5 has no inventory quantity, so this tool
+    returns demand only.
 
     Args:
         product_id: M5 item ID, for example FOODS_1_001.
@@ -212,19 +222,21 @@ async def sku_inventory_plan(
     initial_inventory_units: int = -1,
     budget: float = -1.0,
 ) -> str:
-    """Run SKU forecast, risk scenarios, and constrained CP-SAT replenishment.
+    """Run the final SKU forecast and deterministic constrained CP-SAT plan.
 
     M5 provides observed demand and price only. Inventory, procurement cost,
     holding/stockout costs, MOQ, lead time, capacity, and budget are returned
     as explicit simulation assumptions in every result. The default initial
-    inventory is simulated from the 95th percentile first-week scenario.
+    inventory is simulated from the rounded-up first-week point forecast.
+    ``auto`` routes to the final deterministic CP-SAT path. Stochastic CVaR
+    remains available only when explicitly requested as a historical path.
 
     Args:
         product_id: M5 item ID in the frozen global subset.
         store_id: M5 store ID.
         horizon_weeks: Planning horizon from 1 to 4 weeks.
         service_level: Hard modeled service level, 0.90 or 0.95.
-        risk_weight: CVaR objective weight from 0 to 5 in stochastic mode.
+        risk_weight: Historical CVaR weight from 0 to 5; ignored by default deterministic mode.
         mode: auto, deterministic, or stochastic.
         scenario_count: 2-30 optimization scenarios in stochastic mode.
         initial_inventory_units: simulated starting stock; -1 uses the default rule.

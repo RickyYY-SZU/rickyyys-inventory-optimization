@@ -19,10 +19,27 @@ import numpy as np
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
-DEFAULT_ARTIFACT_DIR = (
-    PROJECT_ROOT / "data-planning-global" / "m5_sku_store_v2_1"
-)
+DEFAULT_ARTIFACT_DIR = PROJECT_ROOT / "data-planning-global" / "m5_sku_store_v2_1"
 ARTIFACT_SCHEMA = "m5-global-sku-artifact/1.0"
+FINAL_ROUTE_PATH = PROJECT_ROOT / "data-planning-global" / "final_forecast_routes.json"
+FINAL_ROUTE_SCHEMA = "final-forecast-routes/1.0"
+_M5_ETS_SPECS: dict[str, dict[str, Any]] = {
+    "ses": {
+        "name": "ses",
+        "trend": None,
+        "damped_trend": False,
+    },
+    "holt_additive": {
+        "name": "holt_additive",
+        "trend": "add",
+        "damped_trend": False,
+    },
+    "holt_damped": {
+        "name": "holt_damped",
+        "trend": "add",
+        "damped_trend": True,
+    },
+}
 
 
 def artifact_dir() -> Path:
@@ -95,16 +112,55 @@ def _artifact_version() -> str:
     checksums = root / "checksums.json"
     if not artifact.exists() or not checksums.exists():
         raise FileNotFoundError(f"Global planning artifact is missing: {root}")
-    return "|".join(
-        [str(root.resolve()), _sha256(artifact), _sha256(checksums)]
-    )
+    return "|".join([str(root.resolve()), _sha256(artifact), _sha256(checksums)])
+
+
+@lru_cache(maxsize=4)
+def _load_final_route(version: str) -> dict[str, Any]:
+    del version
+    if not FINAL_ROUTE_PATH.exists():
+        raise FileNotFoundError(
+            f"Final forecast route is missing: {FINAL_ROUTE_PATH}. "
+            "Run benchmarks/final_selection/build_final_routes.py first."
+        )
+    route = json.loads(FINAL_ROUTE_PATH.read_text(encoding="utf-8"))
+    if route.get("schema_version") != FINAL_ROUTE_SCHEMA:
+        raise ValueError("Unsupported final forecast route schema")
+    if route.get("frozen") is not True:
+        raise ValueError("Final forecast route must be frozen")
+    return route
+
+
+def _final_route_version() -> str:
+    if not FINAL_ROUTE_PATH.exists():
+        raise FileNotFoundError(f"Final forecast route is missing: {FINAL_ROUTE_PATH}")
+    return f"{FINAL_ROUTE_PATH.resolve()}|{_sha256(FINAL_ROUTE_PATH)}"
+
+
+def _load_m5_ets_specs(route: dict[str, Any]) -> dict[str, str]:
+    relative = route["routes"]["M5"]["point_route_file"]
+    path = PROJECT_ROOT / relative
+    if not path.exists():
+        raise FileNotFoundError(f"Final M5 point route is missing: {path}")
+    specs = json.loads(path.read_text(encoding="utf-8"))
+    if len(specs) != int(route["routes"]["M5"]["validation"]["ETS"]["n"]) / 28:
+        # Validation has seven rolling origins x four horizons per series.
+        raise ValueError("Final M5 point-route series count is inconsistent")
+    return specs
 
 
 def global_catalog() -> dict[str, Any]:
     loaded = _load_artifact(_artifact_version())
+    final_route = _load_final_route(_final_route_version())
+    m5_route = final_route["routes"]["M5"]
     artifact = loaded["artifact"]
     return {
         "artifact_version": loaded["artifact_hash"],
+        "final_route_version": final_route["version"],
+        "final_route_file": ("data-planning-global/final_forecast_routes.json"),
+        "selected_model": m5_route["selected_model"],
+        "interval_method": m5_route["interval_method"],
+        "selection_basis": m5_route["selection_basis"],
         "schema_version": artifact["schema_version"],
         "model_version": artifact.get("model_version", "2.0.0-benchmark"),
         "data_time_range": artifact.get("data_time_range", {}),
@@ -112,7 +168,16 @@ def global_catalog() -> dict[str, Any]:
             "deployment_scope",
             {"scope": "historical_benchmark_demonstration_only"},
         ),
-        "model_registry": artifact.get("model_registry", {}),
+        "model_registry": {
+            **artifact.get("model_registry", {}),
+            "m5_final_simplified": {
+                "version": final_route["version"],
+                "status": "integrated_benchmark_demo",
+                "point_model": m5_route["selected_model"],
+                "probability_model": m5_route["interval_method"],
+                "selection_basis": m5_route["selection_basis"],
+            },
+        },
         "series_count": artifact["series_count"],
         "runtime_origin_week": artifact["runtime_origin_week"],
         "runtime_target_weeks": artifact["runtime_target_weeks"],
@@ -215,6 +280,204 @@ def _runtime_features(loaded, record: dict[str, Any], index: int, horizon: int):
     return row
 
 
+def _validate_sku_request(loaded, product_id: str, store_id: str):
+    key = (str(store_id), str(product_id))
+    if key not in loaded["lookup"]:
+        sample = ", ".join(
+            f"{item['product_id']} @ {item['store_id']}"
+            for item in global_catalog()["products_sample"][:5]
+        )
+        raise ValueError(
+            f"Product-store pair is not in the frozen global M5 subset: "
+            f"{product_id} @ {store_id}. Examples: {sample}"
+        )
+    return loaded["lookup"][key]
+
+
+def _tsb_forecast(values: np.ndarray, alpha: float = 0.1, beta: float = 0.1):
+    observed = np.asarray(values, dtype=float)
+    positive = observed > 0
+    positive_count = int(positive.sum())
+    size = float(observed[positive].mean()) if positive_count else 0.0
+    interval = max(1.0, len(observed) / max(1, positive_count))
+    probability = max(0.01, positive_count / max(1, len(observed)))
+    current_interval = 1.0
+    for demand in observed:
+        if demand > 0:
+            size = alpha * demand + (1 - alpha) * size
+            interval = beta * current_interval + (1 - beta) * interval
+            current_interval = 1.0
+        else:
+            current_interval += 1.0
+        probability = alpha * float(demand > 0) + (1 - alpha) * probability
+    return max(0.0, probability * size)
+
+
+def _point_model_forecasts(
+    demand: np.ndarray,
+    model_name: str,
+    ets_spec_name: str | None,
+):
+    values = np.asarray(demand, dtype=float)
+    if model_name == "Naive":
+        return np.repeat(max(0.0, float(values[-1])), 4)
+    if model_name == "Mean4":
+        return np.repeat(max(0.0, float(values[-4:].mean())), 4)
+    if model_name == "TSB":
+        return np.repeat(_tsb_forecast(values), 4)
+    if model_name == "ETS":
+        if ets_spec_name not in _M5_ETS_SPECS:
+            raise ValueError(f"Unsupported frozen ETS point-route spec: {ets_spec_name}")
+        from analytics_agent.planning.forecast import _fit_model
+
+        fit = _fit_model(
+            values.tolist(),
+            _M5_ETS_SPECS[ets_spec_name],
+        )
+        return np.maximum(0.0, np.asarray(fit.forecast(4), dtype=float))
+    raise ValueError(f"Point model {model_name!r} is not handled by the native M5 route")
+
+
+@lru_cache(maxsize=1024)
+def _final_forecast_cached(
+    product_id: str,
+    store_id: str,
+    horizon_weeks: int,
+    service_level: float,
+    route_version: str,
+    artifact_version: str,
+):
+    route = _load_final_route(route_version)
+    route_item = route["routes"]["M5"]
+    selected_model = route_item["selected_model"]
+    if selected_model == "Global_LightGBM_Tweedie":
+        result = _forecast_cached(
+            str(product_id),
+            str(store_id),
+            int(horizon_weeks),
+            service_level,
+            artifact_version,
+        )
+        result["model_name"] = selected_model
+        result["route_version"] = route["version"]
+        result["selection_basis"] = route_item["selection_basis"]
+        result["final_route"] = {
+            "file": "data-planning-global/final_forecast_routes.json",
+            "version": route["version"],
+            "selected_model": selected_model,
+        }
+        return result
+
+    loaded = _load_artifact(artifact_version)
+    index = _validate_sku_request(loaded, str(product_id), str(store_id))
+    if not 1 <= int(horizon_weeks) <= 4:
+        raise ValueError("Global SKU forecast horizon must be between 1 and 4 weeks")
+    if service_level not in (0.90, 0.95):
+        raise ValueError("Final M5 interval routing supports service levels 0.90 and 0.95")
+    artifact = loaded["artifact"]
+    record = artifact["series"][index]
+    demand = loaded["state"]["demand"][index].astype(float)
+    ets_specs = _load_m5_ets_specs(route) if selected_model == "ETS" else {}
+    ets_spec_name = ets_specs.get(str(record["id"]))
+    forecasts = _point_model_forecasts(
+        demand,
+        selected_model,
+        ets_spec_name,
+    )
+    qhat = float(
+        route_item["interval_calibration"]["qhat_95" if service_level == 0.95 else "qhat_90"]
+    )
+    rows = []
+    for horizon in range(1, int(horizon_weeks) + 1):
+        mean = max(0.0, float(forecasts[horizon - 1]))
+        lower = max(0.0, mean - qhat)
+        upper = mean + qhat
+        calendar = artifact["future_calendar"][horizon - 1]
+        rows.append(
+            {
+                "week_start": calendar["week_start"],
+                "week_index": calendar["week_index"],
+                "category": record["dept_id"],
+                "warehouse_id": record["store_id"],
+                "product_id": record["item_id"],
+                "forecast_units": int(round(mean)),
+                "forecast_mean": round(mean, 4),
+                "median_units": round(mean, 4),
+                "lower_units": max(0, math.floor(lower)),
+                "upper_units": math.ceil(upper),
+                "interval_lower": round(lower, 4),
+                "interval_upper": round(upper, 4),
+                "safety_stock_units": math.ceil(max(0.0, upper - mean)),
+            }
+        )
+    relative_widths = [
+        (row["upper_units"] - row["lower_units"]) / max(1.0, row["forecast_mean"]) for row in rows
+    ]
+    max_relative_width = max(relative_widths, default=0.0)
+    return {
+        "method": "m5_final_selected_point_model_residual_conformal",
+        "model_name": selected_model,
+        "model_version": artifact.get("model_version", "2.1.0-benchmark"),
+        "route_version": route["version"],
+        "scenario": "m5_sku_store",
+        "inventory_kind": "not_available_in_m5",
+        "deployment_scope": artifact.get(
+            "deployment_scope",
+            {"scope": "historical_benchmark_demonstration_only"},
+        ),
+        "lineage": {
+            "source": "frozen_m5_global_artifact_and_final_route",
+            "artifact_version": loaded["artifact_hash"],
+            "route_version": route_version,
+            "schema_version": artifact["schema_version"],
+            "training_target_weeks": artifact["training_target_weeks"],
+            "validation_target_weeks": [218, 269],
+            "runtime_origin_week": artifact["runtime_origin_week"],
+            "runtime_target_weeks": artifact["runtime_target_weeks"],
+        },
+        "selection_basis": route_item["selection_basis"],
+        "validation_metrics": route_item["validation"],
+        "service_level": service_level,
+        "interval_nominal_coverage": service_level,
+        "coverage_caveat": (
+            "Residual Conformal calibration uses validation weeks 218-269. "
+            "The same window was used for rolling model selection, and "
+            "coverage is not guaranteed under temporal distribution shift."
+        ),
+        "data_time_range": artifact.get("data_time_range", {}),
+        "horizon_weeks": int(horizon_weeks),
+        "series_count": 1,
+        "series": [
+            {
+                "product_id": record["item_id"],
+                "warehouse_id": record["store_id"],
+                "category": record["dept_id"],
+                "selected_model": selected_model,
+                "point_model": selected_model,
+                "ets_spec": ets_spec_name,
+                "interval_model": "validation_residual_conformal",
+                "calibration": "residual_conformal",
+                "qhat": qhat,
+                "selection_scope": route_item["selection_scope"],
+            }
+        ],
+        "rows": rows,
+        "risk_quantification": {
+            "method": "conformal_interval_width",
+            "max_relative_interval_width": round(max_relative_width, 4),
+            "threshold": 0.5,
+        },
+        "risk_route": "deterministic",
+        "risk_threshold_relative_width": 0.5,
+        "max_relative_interval_width": round(max_relative_width, 4),
+        "final_route": {
+            "file": "data-planning-global/final_forecast_routes.json",
+            "version": route["version"],
+            "selected_model": selected_model,
+        },
+    }
+
+
 @lru_cache(maxsize=1024)
 def _forecast_cached(
     product_id: str,
@@ -294,8 +557,7 @@ def _forecast_cached(
             }
         )
     relative_widths = [
-        (row["upper_units"] - row["lower_units"]) / max(1.0, row["forecast_mean"])
-        for row in rows
+        (row["upper_units"] - row["lower_units"]) / max(1.0, row["forecast_mean"]) for row in rows
     ]
     max_relative_width = max(relative_widths, default=0.0)
     result = {
@@ -356,11 +618,12 @@ def global_sku_forecast(
 ) -> dict[str, Any]:
     return json.loads(
         json.dumps(
-            _forecast_cached(
+            _final_forecast_cached(
                 str(product_id),
                 str(store_id),
                 int(horizon_weeks),
                 round(float(service_level), 6),
+                _final_route_version(),
                 _artifact_version(),
             ),
             allow_nan=False,
@@ -368,9 +631,7 @@ def global_sku_forecast(
     )
 
 
-def _scenario_demands(
-    rows: list[dict[str, Any]], count: int, seed: int
-) -> list[list[int]]:
+def _scenario_demands(rows: list[dict[str, Any]], count: int, seed: int) -> list[list[int]]:
     rng = np.random.default_rng(seed)
     # A stratified shared rank preserves cross-horizon dependence and spans the model CDF.
     ranks = (np.arange(count, dtype=float) + 0.5) / count
@@ -379,9 +640,7 @@ def _scenario_demands(
     columns = ["q025", "q100", "q500", "q900", "q950", "q975"]
     scenario_matrix = np.zeros((count, len(rows)), dtype=float)
     for horizon, row in enumerate(rows):
-        values = np.array(
-            [float(row["distribution_quantiles"][column]) for column in columns]
-        )
+        values = np.array([float(row["distribution_quantiles"][column]) for column in columns])
         interpolated = np.interp(
             ranks,
             levels,
@@ -524,38 +783,28 @@ def _replenishment_cpsat(
     costs = []
     guards: dict[int, str] = {}
     for scenario_index, demand in enumerate(scenarios):
-        ending = []
+        ending: list[Any] = []
         cost_terms = list(purchase_terms)
         lost_total = []
         for period in range(horizon):
             previous = initial_inventory if period == 0 else ending[-1]
-            arrival = (
-                orders[period - lead_time_weeks]
-                if period >= lead_time_weeks
-                else 0
-            )
+            arrival = orders[period - lead_time_weeks] if period >= lead_time_weeks else 0
             available = previous + arrival
             stock = model.new_int_var(
                 0,
                 initial_inventory + horizon * bound,
                 f"inventory_{scenario_index}_{period}",
             )
-            lost = model.new_int_var(
-                0, demand[period], f"lost_{scenario_index}_{period}"
-            )
+            lost = model.new_int_var(0, demand[period], f"lost_{scenario_index}_{period}")
             model.add(lost >= demand[period] - available)
             model.add(stock == available - demand[period] + lost)
             model.add(stock <= capacity)
             ending.append(stock)
             lost_total.append(lost)
-            cost_terms.extend(
-                [holding_cents * stock, shortage_cents * lost]
-            )
+            cost_terms.extend([holding_cents * stock, shortage_cents * lost])
         service_flag = model.new_bool_var(f"service_{scenario_index}")
         guards[service_flag.index] = f"service_level scenario={scenario_index}"
-        allowed_lost = math.floor(
-            (1.0 - service_level) * sum(demand) + 1e-9
-        )
+        allowed_lost = math.floor((1.0 - service_level) * sum(demand) + 1e-9)
         model.add(sum(lost_total) <= allowed_lost).only_enforce_if(service_flag)
         model.add_assumption(service_flag)
         cost = model.new_int_var(0, max_cost, f"cost_{scenario_index}")
@@ -579,9 +828,7 @@ def _replenishment_cpsat(
         model.minimize(sum(costs))
 
     solver = cp_model.CpSolver()
-    solver.parameters.max_time_in_seconds = min(
-        60.0, max(1.0, float(time_limit_seconds))
-    )
+    solver.parameters.max_time_in_seconds = min(60.0, max(1.0, float(time_limit_seconds)))
     solver.parameters.num_search_workers = 8
     solver.parameters.random_seed = 42
     status = solver.solve(model)
@@ -642,18 +889,36 @@ def global_sku_replenish(
         raise ValueError("risk_weight must be between 0 and 5")
     if not 2 <= int(scenario_count) <= 30:
         raise ValueError("scenario_count must be between 2 and 30")
-    forecast = global_sku_forecast(
-        product_id,
-        store_id,
-        horizon_weeks=horizon_weeks,
-        service_level=service_level,
-    )
-    selected_mode = forecast["risk_route"] if mode == "auto" else mode
-    stochastic_count = int(scenario_count) if selected_mode == "stochastic" else 1
-    scenarios = _scenario_demands(forecast["rows"], stochastic_count, seed)
+    selected_mode = "deterministic" if mode in {"auto", "deterministic"} else "stochastic"
+    if selected_mode == "deterministic":
+        forecast = global_sku_forecast(
+            product_id,
+            store_id,
+            horizon_weeks=horizon_weeks,
+            service_level=service_level,
+        )
+        scenarios = [[max(0, int(round(row["forecast_mean"]))) for row in forecast["rows"]]]
+        forecast_role = "final_unified_route"
+    else:
+        # Historical compatibility path. CVaR is never selected by the
+        # simplified default route; it runs only when explicitly requested.
+        forecast = json.loads(
+            json.dumps(
+                _forecast_cached(
+                    str(product_id),
+                    str(store_id),
+                    int(horizon_weeks),
+                    round(float(service_level), 6),
+                    _artifact_version(),
+                ),
+                allow_nan=False,
+            )
+        )
+        scenarios = _scenario_demands(forecast["rows"], int(scenario_count), seed)
+        forecast_role = "historical_legacy_cqr_for_explicit_stochastic_mode"
 
     loaded = _load_artifact(_artifact_version())
-    index = loaded["lookup"][(str(store_id), str(product_id))]
+    index = _validate_sku_request(loaded, str(product_id), str(store_id))
     price_values = loaded["state"]["price"][index].astype(float)
     finite_prices = price_values[np.isfinite(price_values)]
     if not len(finite_prices):
@@ -669,6 +934,12 @@ def global_sku_replenish(
     if int(initial_inventory_units) >= 0:
         initial_inventory = int(initial_inventory_units)
         inventory_basis = "user-provided simulated initial inventory"
+    elif selected_mode == "deterministic":
+        initial_inventory = int(math.ceil(scenarios[0][0]))
+        inventory_basis = (
+            "simulated initial inventory equals the rounded-up first-week "
+            "final-route point forecast; M5 has no inventory quantity"
+        )
     else:
         first_week_scenario = sorted(row[0] for row in scenarios)
         high_index = min(
@@ -693,8 +964,7 @@ def global_sku_replenish(
             initial_inventory + max(sum(row) for row in scenarios),
         )
         budget_value = round(
-            fixed_order_cost * horizon_weeks
-            + unit_purchase_cost * maximum_units * 1.5,
+            fixed_order_cost * horizon_weeks + unit_purchase_cost * maximum_units * 1.5,
             2,
         )
 
@@ -717,6 +987,9 @@ def global_sku_replenish(
         **solver,
         "routing_mode": selected_mode,
         "forecast": forecast,
+        "forecast_role": forecast_role,
+        "model_name": forecast.get("model_name", "Global_LightGBM_Tweedie"),
+        "route_version": forecast.get("route_version", "historical-v2.1"),
         "inventory_kind": "simulated",
         "inventory_basis": inventory_basis,
         "model_version": forecast["model_version"],
@@ -764,9 +1037,25 @@ def global_sku_replenish(
             stockout_cost_per_unit=stockout_cost,
             fixed_order_cost=fixed_order_cost,
         )
-        validation_scenarios = _scenario_demands(
-            forecast["rows"], max(20, int(scenario_count) * 2), seed + 1
-        )
+        if selected_mode == "stochastic":
+            validation_scenarios = _scenario_demands(
+                forecast["rows"],
+                max(20, int(scenario_count) * 2),
+                seed + 1,
+            )
+            validation_label = (
+                "Resampled historical model-quantile scenarios; not observed future M5 demand."
+            )
+        else:
+            validation_scenarios = [
+                [max(0, math.floor(row["interval_lower"])) for row in forecast["rows"]],
+                scenarios[0],
+                [max(0, math.ceil(row["interval_upper"])) for row in forecast["rows"]],
+            ]
+            validation_label = (
+                "Conformal interval lower/point/upper stress scenarios; "
+                "not independent observed demand."
+            )
         validation_metrics = _simulate_single_sku(
             solver["orders"],
             validation_scenarios,
@@ -779,21 +1068,36 @@ def global_sku_replenish(
             fixed_order_cost=fixed_order_cost,
         )
         result["optimization_scenarios"] = optimization_metrics
-        result["independent_resampled_scenarios"] = validation_metrics
-        service_level_met = (
-            validation_metrics["fill_rate"] + 1e-9 >= float(service_level)
+        result[
+            "independent_resampled_scenarios"
+            if selected_mode == "stochastic"
+            else "conformal_interval_bound_check"
+        ] = validation_metrics
+        service_level_met = optimization_metrics["fill_rate"] + 1e-9 >= float(service_level)
+        total_purchase_cost = float(sum(solver["orders"]) * unit_purchase_cost)
+        budget_violation = max(0.0, total_purchase_cost - budget_value)
+        moq_violations = sum(1 for quantity in solver["orders"] if 0 < quantity < moq)
+        lead_time_violations = sum(
+            int(quantity) for quantity in solver["orders"][-lead_time_weeks:]
+        )
+        constraints_ok = (
+            optimization_metrics["capacity_violation_units"] == 0
+            and validation_metrics["capacity_violation_units"] == 0
+            and budget_violation <= 1e-9
+            and moq_violations == 0
+            and lead_time_violations == 0
         )
         result["verification"] = {
-            "status": (
-                "passed"
-                if validation_metrics["capacity_violation_units"] == 0
-                and service_level_met
-                else "failed"
-            ),
-            "service_level_met_on_resample": service_level_met,
+            "status": ("passed" if constraints_ok else "failed"),
+            "service_level_met_on_modeled_demand": service_level_met,
+            "capacity_violation_units": optimization_metrics["capacity_violation_units"],
+            "stress_capacity_violation_units": validation_metrics["capacity_violation_units"],
+            "budget_violation_cost": round(budget_violation, 6),
+            "moq_violation_lines": moq_violations,
+            "lead_time_violation_units": lead_time_violations,
             "note": (
-                "Resampled model-quantile scenarios test constraints and robustness; "
-                "they are not observed future M5 demand."
+                f"{validation_label} All inventory values and business "
+                "constraints are simulated benchmark assumptions."
             ),
         }
     return result

@@ -1,0 +1,505 @@
+{
+  "schema_version": "final-forecast-routes/1.0",
+  "version": "final-simplified-freeze",
+  "frozen": true,
+  "selection_rule": {
+    "bias_gate": "abs(validation Bias) <= 0.25",
+    "score": "0.5*WAPE + 0.25*abs(Bias) + 0.25*RMSE/mean(actual)",
+    "test_usage": "Final test windows are reported only after validation selection and are retrospective, not new blind tests."
+  },
+  "dataset_matrix": {
+    "M5": [
+      "Naive",
+      "Mean4",
+      "ETS",
+      "TSB",
+      "Global_LightGBM_Tweedie",
+      "Quantile/CQR"
+    ],
+    "Retail Stocks": [
+      "Naive",
+      "Mean4",
+      "ETS",
+      "TSB",
+      "Global_LightGBM_Tweedie",
+      "KNN + 商品属性",
+      "Quantile/CQR"
+    ],
+    "FreshRetailNet-50K": [
+      "Naive",
+      "Mean7",
+      "Global_LightGBM_Tweedie"
+    ]
+  },
+  "dataset_roles": {
+    "M5": "Long-history demand and annual seasonality; direct 1-4 week forecast.",
+    "Retail Stocks": "Anonymous product attributes, intermittent demand, simulated cold start, probability calibration and inventory optimization; 1-4 weeks.",
+    "FreshRetailNet-50K": "Short-horizon observed normalized sales and stockout robustness; 1-7 days."
+  },
+  "routes": {
+    "M5": {
+      "selected_model": "ETS",
+      "interval_method": "Validation residual Conformal",
+      "interval_calibration": {
+        "qhat_90": 7.021403,
+        "qhat_95": 10.831192,
+        "warning": "Validation weeks 218-269 are independent of training and test, but are reused for rolling model selection and residual calibration. No untouched calibration window remains."
+      },
+      "selection_basis": "ETS has the lowest predeclared composite score among models passing the 25% Bias gate on validation weeks 218-269.",
+      "validation": {
+        "Naive": {
+          "n": 49000,
+          "actual_total": 355375.0,
+          "predicted_total": 343728.0,
+          "wape": 0.493774,
+          "rmse": 8.076306,
+          "bias": -0.032774,
+          "rmse_over_mean_actual": 1.113581
+        },
+        "Mean4": {
+          "n": 49000,
+          "actual_total": 355375.0,
+          "predicted_total": 348219.0,
+          "wape": 0.446348,
+          "rmse": 7.377293,
+          "bias": -0.020136,
+          "rmse_over_mean_actual": 1.0172
+        },
+        "ETS": {
+          "n": 49000,
+          "actual_total": 355375.0,
+          "predicted_total": 349868.542026,
+          "wape": 0.432698,
+          "rmse": 7.149948,
+          "bias": -0.015495,
+          "rmse_over_mean_actual": 0.985853
+        },
+        "TSB": {
+          "n": 49000,
+          "actual_total": 355375.0,
+          "predicted_total": 339931.254462,
+          "wape": 0.46129,
+          "rmse": 7.468131,
+          "bias": -0.043458,
+          "rmse_over_mean_actual": 1.029725
+        },
+        "Global_LightGBM_Tweedie": {
+          "n": 49000,
+          "actual_total": 355375.0,
+          "predicted_total": 329993.800172,
+          "wape": 0.43834,
+          "rmse": 7.853417,
+          "bias": -0.071421,
+          "rmse_over_mean_actual": 1.082849
+        }
+      },
+      "retrospective_test": {
+        "Naive": {
+          "n": 7000,
+          "actual_total": 55670.0,
+          "predicted_total": 53796.0,
+          "wape": 0.471529,
+          "rmse": 8.315957,
+          "bias": -0.033663
+        },
+        "Mean4": {
+          "n": 7000,
+          "actual_total": 55670.0,
+          "predicted_total": 55260.0,
+          "wape": 0.404266,
+          "rmse": 7.151668,
+          "bias": -0.007365
+        },
+        "ETS": {
+          "n": 7000,
+          "actual_total": 55670.0,
+          "predicted_total": 54645.07275,
+          "wape": 0.394072,
+          "rmse": 6.912449,
+          "bias": -0.018411
+        },
+        "TSB": {
+          "n": 7000,
+          "actual_total": 55670.0,
+          "predicted_total": 52573.907592,
+          "wape": 0.41716,
+          "rmse": 7.225434,
+          "bias": -0.055615
+        },
+        "Global_LightGBM_Tweedie": {
+          "n": 7000,
+          "actual_total": 55670.0,
+          "predicted_total": 49721.290915,
+          "wape": 0.407389,
+          "rmse": 8.266867,
+          "bias": -0.106857
+        }
+      },
+      "uncertainty": {
+        "selected_point_model": "ETS",
+        "selected_interval_method": "Validation residual Conformal",
+        "pre_calibration_interval": "Normal residual interval before Conformal calibration",
+        "pre_calibration": {
+          "n": 7000,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.837714,
+          "mean_width": 11.162827,
+          "median_width": 6.473089,
+          "interval_score": 28.87709
+        },
+        "after_calibration": {
+          "n": 7000,
+          "nominal_coverage": 0.95,
+          "empirical_coverage": 0.954857,
+          "mean_width": 15.584968,
+          "median_width": 14.239112,
+          "interval_score": 38.177784
+        },
+        "calibration_qhat_95": 10.831192,
+        "calibration_qhat_90": 7.021403,
+        "residual_conformal_qhat_95_global": 10.831192,
+        "cqr_qhat_95": 0.0,
+        "cqr_increment": null
+      },
+      "source_metrics": "benchmarks/final_selection/m5_selection_metrics.json",
+      "source_sha256": "372dd5ccb104a150c28a9360cb4d65a08d8489a53f7d6c9f69a1e6946cb9f84b",
+      "artifact": "data-planning-global/m5_sku_store_v2_1/artifact.json",
+      "point_route_file": "data-planning-global/final_m5_ets_specs.json",
+      "selection_scope": "dataset-level across 1750 stratified SKU-store series",
+      "retrain_on_route_load": false
+    },
+    "Retail Stocks": {
+      "selected_model": "Global_LightGBM_Tweedie",
+      "cold_start_model": "KNN + 商品属性",
+      "interval_method": "LightGBM native quantile regression + CQR",
+      "interval_calibration": {
+        "cqr_qhat_95": 0.0,
+        "residual_conformal_qhat_95": 0.951968,
+        "cqr_increment": "none (qhat=0)"
+      },
+      "selection_basis": "Global_LightGBM_Tweedie has the lowest predeclared composite score among the approved candidates passing the 25% Bias gate.",
+      "validation": {
+        "Naive": {
+          "n": 28441,
+          "actual_total": 2341.0,
+          "predicted_total": 3165.0,
+          "wape": 1.971807,
+          "mae": 0.162301,
+          "rmse": 0.446261,
+          "bias": 0.351986,
+          "rmse_over_mean_actual": 5.421665,
+          "median_pinball_loss": 0.08115,
+          "source_candidate": "Naive"
+        },
+        "Mean4": {
+          "n": 28441,
+          "actual_total": 2341.0,
+          "predicted_total": 3086.25,
+          "wape": 1.890609,
+          "mae": 0.155617,
+          "rmse": 0.341314,
+          "bias": 0.318347,
+          "rmse_over_mean_actual": 4.146653,
+          "median_pinball_loss": 0.077809,
+          "source_candidate": "Mean4"
+        },
+        "ETS": {
+          "n": 27903,
+          "actual_total": 2202.0,
+          "predicted_total": 2592.300432,
+          "wape": 1.819512,
+          "mae": 0.143589,
+          "rmse": 0.336721,
+          "bias": 0.177248,
+          "rmse_over_mean_actual": 4.266819,
+          "median_pinball_loss": 0.071795,
+          "source_candidate": "SES"
+        },
+        "TSB": {
+          "n": 28441,
+          "actual_total": 2341.0,
+          "predicted_total": 3960.691205,
+          "wape": 2.248609,
+          "mae": 0.185085,
+          "rmse": 0.324604,
+          "bias": 0.69188,
+          "rmse_over_mean_actual": 3.943637,
+          "median_pinball_loss": 0.092542,
+          "source_candidate": "TSB"
+        },
+        "Global_LightGBM_Tweedie": {
+          "n": 28441,
+          "actual_total": 2341.0,
+          "predicted_total": 2412.657225,
+          "wape": 1.809731,
+          "mae": 0.14896,
+          "rmse": 0.312144,
+          "bias": 0.03061,
+          "rmse_over_mean_actual": 3.792258,
+          "median_pinball_loss": 0.07448,
+          "source_candidate": "LGBM_Tweedie"
+        }
+      },
+      "retrospective_test": {
+        "Naive": {
+          "n": 11449,
+          "actual_total": 2016.0,
+          "predicted_total": 1731.0,
+          "wape": 1.36756,
+          "mae": 0.240807,
+          "rmse": 0.590267,
+          "bias": -0.141369,
+          "rmse_over_mean_actual": 3.352164,
+          "median_pinball_loss": 0.120404,
+          "source_candidate": "Naive"
+        },
+        "Mean4": {
+          "n": 11449,
+          "actual_total": 2016.0,
+          "predicted_total": 1944.333333,
+          "wape": 1.40162,
+          "mae": 0.246805,
+          "rmse": 0.511949,
+          "bias": -0.035549,
+          "rmse_over_mean_actual": 2.907396,
+          "median_pinball_loss": 0.123402,
+          "source_candidate": "Mean4"
+        },
+        "ETS": {
+          "n": 11389,
+          "actual_total": 1990.0,
+          "predicted_total": 1744.681513,
+          "wape": 1.384316,
+          "mae": 0.241881,
+          "rmse": 0.508112,
+          "bias": -0.123276,
+          "rmse_over_mean_actual": 2.907986,
+          "median_pinball_loss": 0.120941,
+          "source_candidate": "SES"
+        },
+        "TSB": {
+          "n": 11449,
+          "actual_total": 2016.0,
+          "predicted_total": 1559.375027,
+          "wape": 1.331609,
+          "mae": 0.234477,
+          "rmse": 0.482302,
+          "bias": -0.2265,
+          "rmse_over_mean_actual": 2.739027,
+          "median_pinball_loss": 0.117238,
+          "source_candidate": "TSB"
+        },
+        "Global_LightGBM_Tweedie": {
+          "n": 11449,
+          "actual_total": 2016.0,
+          "predicted_total": 2040.982611,
+          "wape": 1.522974,
+          "mae": 0.268173,
+          "rmse": 0.464002,
+          "bias": 0.012392,
+          "rmse_over_mean_actual": 2.6351,
+          "median_pinball_loss": 0.134087,
+          "source_candidate": "LGBM_Tweedie"
+        }
+      },
+      "uncertainty": {
+        "point_model": "LGBM_Tweedie",
+        "interval_95": {
+          "uncalibrated": {
+            "n": 11449,
+            "nominal_coverage": 0.95,
+            "empirical_coverage": 0.975194,
+            "mean_width": 1.159984,
+            "interval_score": 1.868269,
+            "mean_above_upper": 0.017707,
+            "mean_below_lower": 0.0
+          },
+          "residual_conformal": {
+            "n": 11449,
+            "nominal_coverage": 0.95,
+            "empirical_coverage": 0.949603,
+            "mean_width": 1.059088,
+            "interval_score": 2.193554,
+            "mean_above_upper": 0.027812,
+            "mean_below_lower": 0.000549
+          },
+          "cqr": {
+            "n": 11449,
+            "nominal_coverage": 0.95,
+            "empirical_coverage": 0.975194,
+            "mean_width": 1.159984,
+            "interval_score": 1.868269,
+            "mean_above_upper": 0.017707,
+            "mean_below_lower": 0.0
+          }
+        },
+        "cqr_qhat_95": 0.0,
+        "residual_conformal_qhat_95": 0.951968,
+        "cqr_increment": "none (qhat=0)",
+        "source": "benchmarks/v21/retail_stocks/probability_v21_metrics.json"
+      },
+      "source_metrics": "benchmarks/final_selection/retail_selection_metrics.json",
+      "source_sha256": "5f4d302e2db643d55fb222c401126da350d60da744f929879e472d132825a0f1",
+      "predictions": "benchmarks/v21/retail_stocks/probability_v21_predictions.parquet",
+      "retrain_on_route_load": false
+    },
+    "FreshRetailNet-50K": {
+      "selected_model": "Global_LightGBM_Tweedie",
+      "interval_method": "not_in_approved_matrix",
+      "selection_basis": "Global_LightGBM_Tweedie has the lowest predeclared composite score among models passing the 25% Bias gate.",
+      "validation": {
+        "Naive": {
+          "n": 34783,
+          "actual_sale_amount": 40293.197,
+          "predicted_sale_amount": 35130.55,
+          "wape": 0.429497,
+          "mae": 0.497536,
+          "rmse": 0.831404,
+          "bias": -0.128127,
+          "rmse_over_mean_actual": 0.717707
+        },
+        "Mean7": {
+          "n": 34783,
+          "actual_sale_amount": 40293.197,
+          "predicted_sale_amount": 35762.916,
+          "wape": 0.370874,
+          "mae": 0.429627,
+          "rmse": 0.698036,
+          "bias": -0.112433,
+          "rmse_over_mean_actual": 0.602578
+        },
+        "Global_LightGBM_Tweedie": {
+          "n": 34783,
+          "actual_sale_amount": 40293.197,
+          "predicted_sale_amount": 35567.484636,
+          "wape": 0.351352,
+          "mae": 0.407012,
+          "rmse": 0.677411,
+          "bias": -0.117283,
+          "rmse_over_mean_actual": 0.584773
+        }
+      },
+      "retrospective_test": {
+        "Naive": {
+          "n": 34783,
+          "actual_sale_amount": 40073.811,
+          "predicted_sale_amount": 39333.966,
+          "wape": 0.434025,
+          "mae": 0.500044,
+          "rmse": 0.800986,
+          "bias": -0.018462,
+          "rmse_over_mean_actual": 0.695234
+        },
+        "Mean7": {
+          "n": 34783,
+          "actual_sale_amount": 40073.811,
+          "predicted_sale_amount": 40293.197,
+          "wape": 0.36602,
+          "mae": 0.421695,
+          "rmse": 0.679054,
+          "bias": 0.005475,
+          "rmse_over_mean_actual": 0.589401
+        },
+        "Global_LightGBM_Tweedie": {
+          "n": 34783,
+          "actual_sale_amount": 40073.811,
+          "predicted_sale_amount": 38036.493467,
+          "wape": 0.350879,
+          "mae": 0.40425,
+          "rmse": 0.684479,
+          "bias": -0.050839,
+          "rmse_over_mean_actual": 0.59411
+        }
+      },
+      "selected_test_by_stockout_group": {
+        "mild_1_4h": {
+          "n": 4610,
+          "actual_sale_amount": 6660.751,
+          "predicted_sale_amount": 5492.266793,
+          "wape": 0.287551,
+          "mae": 0.415468,
+          "rmse": 0.633713,
+          "bias": -0.175428,
+          "rmse_over_mean_actual": 0.438602
+        },
+        "moderate_5_8h": {
+          "n": 4892,
+          "actual_sale_amount": 6076.18,
+          "predicted_sale_amount": 5308.739483,
+          "wape": 0.292808,
+          "mae": 0.363686,
+          "rmse": 0.608559,
+          "bias": -0.126303,
+          "rmse_over_mean_actual": 0.489958
+        },
+        "no_stockout": {
+          "n": 20581,
+          "actual_sale_amount": 24473.95,
+          "predicted_sale_amount": 22633.37333,
+          "wape": 0.322305,
+          "mae": 0.38327,
+          "rmse": 0.681525,
+          "bias": -0.075206,
+          "rmse_over_mean_actual": 0.573118
+        },
+        "severe_9_16h": {
+          "n": 4700,
+          "actual_sale_amount": 2862.93,
+          "predicted_sale_amount": 4602.11386,
+          "wape": 0.865719,
+          "mae": 0.527339,
+          "rmse": 0.808703,
+          "bias": 0.607484,
+          "rmse_over_mean_actual": 1.327628
+        }
+      },
+      "source_metrics": "benchmarks/final_selection/frn_selection_metrics.json",
+      "source_sha256": "8891bad82f68f99896778a8cedd8fd95ff97b38dabef7d7079cd12abaa41e21b",
+      "target": "observed sale_amount normalized by the dataset's undocumented global factor",
+      "latent_demand_label": false,
+      "retrain_on_route_load": false
+    }
+  },
+  "inventory_optimization": {
+    "dataset": "Retail Stocks",
+    "forecast_route": "Retail Stocks",
+    "forecast_model": "Global_LightGBM_Tweedie",
+    "primary_algorithm": "Deterministic CP-SAT",
+    "baseline": "Constrained Base-stock",
+    "diagnostic_reference": "No Reorder",
+    "scenarios": [
+      "normal_inventory",
+      "low_inventory",
+      "high_inventory",
+      "budget_constrained",
+      "capacity_constrained",
+      "demand_surge_50pct"
+    ],
+    "default_scope": "simulated inventory benchmark"
+  },
+  "historical_only": {
+    "forecast_models": [
+      "Zero",
+      "Croston",
+      "SBA",
+      "LightGBM L1",
+      "LightGBM L2",
+      "LightGBM Poisson",
+      "Hurdle",
+      "Seasonal Naive 52"
+    ],
+    "optimization_methods": [
+      "Stochastic CP-SAT",
+      "Stochastic CP-SAT + CVaR",
+      "Newsvendor"
+    ],
+    "status": "Source, metrics and reproduction history retained; not selected by the default simplified route."
+  },
+  "boundaries": {
+    "benchmark_only": true,
+    "production_purchase_order": false,
+    "no_cross_dataset_training": true,
+    "raw_large_datasets_in_git": false,
+    "simulated_inventory": true
+  }
+}

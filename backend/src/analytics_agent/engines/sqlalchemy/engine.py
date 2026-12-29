@@ -76,7 +76,9 @@ class SQLAlchemyQueryEngine(QueryEngine):
 
         try:
             from sqlalchemy import text
+
             from analytics_agent.engines.sqlalchemy.sql_guard import readonly_sql
+
             row_limit = min(limit or settings.sql_row_limit, settings.sql_row_limit)
             effective_sql = readonly_sql(sql, engine.dialect.name, row_limit)
 
@@ -93,7 +95,17 @@ class SQLAlchemyQueryEngine(QueryEngine):
                     {c: self._coerce_value(v) for c, v in zip(columns, row, strict=False)}
                     for row in rows
                 ]
-                return {"columns": columns, "rows": coerced, "truncated": truncated, "sql": effective_sql, "lineage": {"source": "sql", "dialect": engine.dialect.name, "snapshot_verified": False}}
+                return {
+                    "columns": columns,
+                    "rows": coerced,
+                    "truncated": truncated,
+                    "sql": effective_sql,
+                    "lineage": {
+                        "source": "sql",
+                        "dialect": engine.dialect.name,
+                        "snapshot_verified": False,
+                    },
+                }
         except Exception as e:
             return {"error": str(e), "columns": [], "rows": [], "truncated": False}
 

@@ -1,5 +1,11 @@
 # M5 全局 SKU 需求预测与补货 Agent 集成说明
 
+> 最终路线修订：本文保留 V2.1 集成记录。冻结的最终默认预测已由统一验证改为
+> ETS + 残差 Conformal，默认库存优化改为 Deterministic CP-SAT；详见
+> [`FINAL_MODEL_REVIEW_REPORT.md`](FINAL_MODEL_REVIEW_REPORT.md) 与
+> [`final_forecast_routes.json`](../data-planning-global/final_forecast_routes.json)。
+> V2.1 Tweedie/CQR/CVaR 路径仅作为显式历史兼容模式保留。
+
 > V2.1 更新：当前默认 artifact 为 `data-planning-global/m5_sku_store_v2_1/`，
 > `model_version=2.1.0-benchmark`。V2 artifact 保留不变。所有响应都返回
 > M5 数据时间范围、模型版本和 `historical_benchmark_demonstration_only`

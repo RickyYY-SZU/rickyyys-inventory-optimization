@@ -225,8 +225,11 @@ _KNOWN_TOOLS: dict[str, list[dict]] = {
         {"name": "forecast_demand", "label": "需求预测（ETS）"},
         {"name": "optimize_inventory", "label": "模拟补货优化（OR-Tools）"},
         {"name": "analyze_inventory_health", "label": "真实库存健康分析"},
-        {"name": "sku_demand_forecast", "label": "Global SKU forecast (LightGBM/CQR)"},
-        {"name": "sku_inventory_plan", "label": "SKU replenishment (CP-SAT/CVaR simulation)"},
+        {"name": "sku_demand_forecast", "label": "M5 SKU forecast (final unified route)"},
+        {
+            "name": "sku_inventory_plan",
+            "label": "SKU replenishment (deterministic CP-SAT simulation)",
+        },
         {"name": "global_sku_catalog", "label": "Global SKU model catalog"},
     ],
 }

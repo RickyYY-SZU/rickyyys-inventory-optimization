@@ -4,6 +4,13 @@ Every number used in the README is traceable to a frozen artifact below.
 
 | Claim | Frozen source |
 |---|---|
+| Final simplified M5/Retail/FreshRetailNet candidate selection | `benchmarks/final_selection/*_selection_metrics.json` |
+| Final M5 ETS residual Conformal before/after coverage and width | `benchmarks/final_selection/m5_selection_metrics.json` -> `uncertainty` |
+| Final Retail Tweedie/CQR and cold-start 0/1/2/4-week results | `benchmarks/final_selection/retail_selection_metrics.json` |
+| Final FreshRetailNet Tweedie supplement | `benchmarks/final_selection/frn_selection_metrics.json` |
+| Final unified route consumed by the Agent | `data-planning-global/final_forecast_routes.json` |
+| Final six-scenario CP-SAT/Base-stock/No-reorder comparison | `benchmarks/final_selection/inventory/metrics.json` |
+| Final unified Chinese report (10 charts) and PDF | `docs/FINAL_MODEL_REVIEW_REPORT.md`, `docs/FINAL_MODEL_REVIEW_REPORT.pdf`, `benchmarks/final_selection/figures/` |
 | M5 global Naive/Mean4/B/C/D/E WAPE | `benchmarks/m5_sku_store/global_forecast_metrics.json` → `overall` |
 | M5 global CQR coverage, width and Interval Score | `benchmarks/m5_sku_store/global_forecast_metrics.json` → `probabilistic.intervals_95` |
 | Retail Stocks A–E WAPE, Bias and rolling windows | `benchmarks/retail_stocks/ordinary_metrics.json` |
