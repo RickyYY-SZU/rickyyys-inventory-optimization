@@ -44,5 +44,6 @@ deleting V1, V2, V2.1 or V2.1.1 evidence.
 - cross-platform checksum verification: Git-LF canonical text hashes with
   compatibility for historical CRLF manifests
 
-The unified report and charts are in `docs/FINAL_MODEL_REVIEW_REPORT.pdf` and
-`benchmarks/final_selection/figures/`.
+The historical unified overview is archived at
+`docs/archive/v2.1.2/FINAL_MODEL_REVIEW_REPORT.pdf`. The current formal
+prediction report is `docs/FORECASTING_FINAL_REPORT.pdf`.

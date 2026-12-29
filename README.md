@@ -1,6 +1,6 @@
 # Risk-aware Analytics & Inventory Optimization Agent
 
-[English README](README.en.md) 路 [最终中文 PDF 报告](docs/FINAL_MODEL_REVIEW_REPORT.pdf) 路 [实验索引](docs/EXPERIMENT_INDEX.md) 路 [数据集说明](benchmarks/datasets/README.md)
+[English README](README.en.md) 路 [预测模块最终 PDF 报告](docs/FORECASTING_FINAL_REPORT.pdf) 路 [实验索引](docs/EXPERIMENT_INDEX.md) 路 [数据集说明](benchmarks/datasets/README.md)
 
 一个面向自然语言数据分析、需求预测和库存决策的 Agent 工程，使用 FastAPI、LangGraph、React、统计与 LightGBM 预测模型和 OR-Tools。系统保留通用 Text-to-SQL 与图表工具，通过 Plan-and-Execute 动态 DAG、Planner-Executor-Verifier、SQLGlot 只读门禁、数据血缘和证据哈希形成可验证链路。
 
@@ -235,15 +235,16 @@ uv run python benchmarks/final_selection/run_retail_selection.py
 uv run python benchmarks/final_selection/run_frn_selection.py
 uv run python benchmarks/final_selection/build_final_routes.py
 uv run python benchmarks/final_selection/run_final_inventory_scenarios.py
-uv run python benchmarks/final_selection/build_final_report.py
+uv run python benchmarks/final_selection/build_forecasting_final_report.py
 ```
 
 M5 与 FreshRetailNet 原始数据按 [`benchmarks/datasets/README.md`](benchmarks/datasets/README.md) 获取，并分别通过 `M5_CALENDAR`、`FRN_RAW_DIR` 指向本地路径。Retail Stocks 周面板可通过 `RETAIL_PANEL_PATH` 指向已清洗文件。
 
 最终交付：
 
-- [统一中文 PDF 报告](docs/FINAL_MODEL_REVIEW_REPORT.pdf)
-- [统一中文 Markdown 报告](docs/FINAL_MODEL_REVIEW_REPORT.md)
+- [预测模块最终 PDF 报告](docs/FORECASTING_FINAL_REPORT.pdf)
+- [预测模块最终 Markdown 报告](docs/FORECASTING_FINAL_REPORT.md)
+- [历史报告归档索引](docs/archive/README.md)
 - [统一路由](data-planning-global/final_forecast_routes.json)
 - [最终库存实验指标](benchmarks/final_selection/inventory/metrics.json)
 - [实验索引](docs/EXPERIMENT_INDEX.md)
@@ -272,10 +273,10 @@ uv run mypy backend/src/analytics_agent
 
 Croston、SBA、LightGBM L1/L2/Poisson、Hurdle、Seasonal Naive 52，以及 Stochastic CP-SAT、CVaR、Newsvendor 全部保留源码、历史指标和复现能力，但不再进入默认精简流程。参见：
 
-- [V1 升级记录](docs/ADVANCED_UPGRADE.md)
-- [V2 报告](docs/FORECASTING_V2_REPORT.md)
-- [V2.1 报告](docs/FORECASTING_V2.1_REPORT.md)
-- [历史全量对比报告](docs/ALL_COMPARISON_REPORT.pdf)
+- [V1 升级记录](docs/archive/v1/ADVANCED_UPGRADE.md)
+- [V2 报告](docs/archive/v2/FORECASTING_V2_REPORT.md)
+- [V2.1 报告](docs/archive/v2.1/FORECASTING_V2.1_REPORT.md)
+- [历史全量对比报告](docs/archive/v2.1.1/ALL_COMPARISON_REPORT.pdf)
 - [V2.1 库存场景报告](benchmarks/inventory_scenarios/REPORT.md)
 
 ## 局限

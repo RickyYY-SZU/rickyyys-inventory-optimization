@@ -270,7 +270,7 @@ LightGBM 相对 Mean7 的 WAPE 相对改善为 4.90%，series cluster bootstrap 
 
 ## 6. 真实商品样例
 
-以下 12 个样例来自 Retail Stocks 的匿名编码数据；`NA` 表示该周不是确认目标，不是 0 需求。完整最近 12 周与商品组字段见 `docs/retail_sample_products.csv`。
+以下 12 个样例来自 Retail Stocks 的匿名编码数据；`NA` 表示该周不是确认目标，不是 0 需求。完整最近 12 周与商品组字段见 `benchmarks/docs/retail_sample_products.csv`。
 
 | # | SKU | 门店 | 描述 | 品类 | 供应商 | 已观测销量 | 确认周数 | 未知周数 | 第31–42周销量（NA=不可确认） |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -321,7 +321,7 @@ uv run python benchmarks/bootstrap_statistics.py
 
 ## 9. 交付物与仍未解决的问题
 
-- 统一指标：`metrics.json`；本报告：`docs/FORECASTING_V2_REPORT.md`。
+- 统一指标：`metrics.json`；本报告：`docs/archive/v2/FORECASTING_V2_REPORT.md`。
 - 完整修改文件清单：`docs/MODIFIED_FILES.md`。
 - Agent 集成说明：主项目 `docs/GLOBAL_PLANNING_AGENT_INTEGRATION.md`；冻结模型与校验清单：`data-planning-global/m5_sku_store/`。
 - 预测样例、完整小体积预测 Parquet、库存订单样例与策略指标 CSV 均在各数据集目录。

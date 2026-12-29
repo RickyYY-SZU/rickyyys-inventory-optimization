@@ -28,7 +28,7 @@ python benchmarks/final_selection/run_retail_selection.py
 python benchmarks/final_selection/run_frn_selection.py
 python benchmarks/final_selection/build_final_routes.py
 python benchmarks/final_selection/run_final_inventory_scenarios.py
-python benchmarks/final_selection/build_final_report.py
+python benchmarks/final_selection/build_forecasting_final_report.py
 ```
 
 All scripts use seed 42. Model selection touches validation metrics only. The

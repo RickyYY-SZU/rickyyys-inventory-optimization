@@ -5,7 +5,7 @@
 SQL 查询、指标解释与 Vega-Lite 图表生成能力。
 
 > 当前库存快照均声明为模拟场景，不代表真实企业库存。真实库存无法验证时系统会明确拒绝。
-> 实现边界和未完成项见 [升级说明](docs/ADVANCED_UPGRADE.md)。
+> 实现边界和未完成项见 [升级说明](ADVANCED_UPGRADE.md)。
 
 ## 技术亮点
 
@@ -34,7 +34,7 @@ WAPE 略有上升。因此实验结论是“区间可靠性提升且宽度代价
 uv run python scripts/benchmark_upgrade.py
 ```
 
-![Analytics Agent](docs/screenshot-welcome.png)
+![Analytics Agent](../../screenshot-welcome.png)
 
 连接 SQL 数据源后，用户可以用自然语言完成取数、SQL 分析、指标解释和 Vega-Lite
 图表生成；复杂问题进入工作流路径，普通问题保留 ReAct 路径。
@@ -93,8 +93,8 @@ python data-planning-sim/build_simulation_scenario.py
 检查当前库存快照中哪些品类可能过剩
 ```
 
-详见 [data-planning/README.md](data-planning/README.md) 和
-[data-planning-sim/README.md](data-planning-sim/README.md)。
+详见 [data-planning/README.md](../../../data-planning/README.md) 和
+[data-planning-sim/README.md](../../../data-planning-sim/README.md)。
 
 ## 测试
 
@@ -112,4 +112,4 @@ cd frontend && pnpm build
 
 ## License
 
-Apache-2.0。原始项目归属和许可信息见 [LICENSE](LICENSE)。
+Apache-2.0。原始项目归属和许可信息见 [LICENSE](../../../LICENSE)。

@@ -16,7 +16,7 @@ benchmarks/frn50k/raw/eval.parquet
 
 - **Role:** long-horizon weekly demand, annual seasonality, price/calendar signals, original 30 department × store series and the V2 global 1,750 SKU × store subset.
 - **Official route:** [Kaggle M5 Forecasting Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data), for example `kaggle competitions download -c m5-forecasting-accuracy`.
-- **Archived benchmark provenance:** the local historical raw copy came from the community mirror `martinwaugh-hash/marketing-impact-on-forecast-accuracy` at commit `33090f331d6ea4dd69714bb46a3c438fa4a9883d`; this is recorded in `m5/data/manifest.json` and `m5/REPORT.md`.
+- **Archived benchmark provenance:** the local historical raw copy came from the community mirror `martinwaugh-hash/marketing-impact-on-forecast-accuracy` at commit `33090f331d6ea4dd69714bb46a3c438fa4a9883d`; this is recorded in `m5/data/manifest.json` and `docs/archive/v2/M5_REPORT.md`.
 - **License/use terms:** Kaggle competition rules and terms apply. No separate SPDX open-data license was identified for M5; do not describe it as CC BY.
 - **Local raw integrity:**
 

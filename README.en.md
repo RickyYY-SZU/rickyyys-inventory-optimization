@@ -1,6 +1,6 @@
 # Risk-aware Analytics & Inventory Optimization Agent
 
-[中文 README](README.md) · [Final Chinese PDF report](docs/FINAL_MODEL_REVIEW_REPORT.pdf) · [Experiment index](docs/EXPERIMENT_INDEX.md) · [Dataset provenance](benchmarks/datasets/README.md)
+[中文 README](README.md) · [Final forecasting PDF report](docs/FORECASTING_FINAL_REPORT.pdf) · [Experiment index](docs/EXPERIMENT_INDEX.md) · [Dataset provenance](benchmarks/datasets/README.md)
 
 A reproducible natural-language analytics and inventory-decision Agent built with FastAPI, LangGraph, React, statistical/LightGBM forecasting and OR-Tools. It combines general Text-to-SQL and chart tools with Plan-and-Execute dynamic DAGs, Planner-Executor-Verifier checks, SQLGlot read-only guards, lineage and evidence hashes.
 
@@ -225,13 +225,14 @@ uv run python benchmarks/final_selection/run_retail_selection.py
 uv run python benchmarks/final_selection/run_frn_selection.py
 uv run python benchmarks/final_selection/build_final_routes.py
 uv run python benchmarks/final_selection/run_final_inventory_scenarios.py
-uv run python benchmarks/final_selection/build_final_report.py
+uv run python benchmarks/final_selection/build_forecasting_final_report.py
 ```
 
 Set `M5_CALENDAR`, `FRN_RAW_DIR` and, when needed, `RETAIL_PANEL_PATH` to local data paths. Raw datasets are not committed.
 
-- [Final PDF report (Chinese)](docs/FINAL_MODEL_REVIEW_REPORT.pdf)
-- [Final Markdown report (Chinese)](docs/FINAL_MODEL_REVIEW_REPORT.md)
+- [Final forecasting PDF report (Chinese)](docs/FORECASTING_FINAL_REPORT.pdf)
+- [Final forecasting Markdown report (Chinese)](docs/FORECASTING_FINAL_REPORT.md)
+- [Historical report archive](docs/archive/README.md)
 - [Frozen route](data-planning-global/final_forecast_routes.json)
 - [Final inventory metrics](benchmarks/final_selection/inventory/metrics.json)
 - [Experiment index](docs/EXPERIMENT_INDEX.md)
@@ -259,10 +260,10 @@ Frozen local checks:
 
 Croston, SBA, LightGBM L1/L2/Poisson, Hurdle, Seasonal Naive 52, Stochastic CP-SAT, CVaR and Newsvendor retain their source, metrics and reproduction records but are outside the default simplified route.
 
-- [V1 upgrade](docs/ADVANCED_UPGRADE.md)
-- [V2 report](docs/FORECASTING_V2_REPORT.md)
-- [V2.1 report](docs/FORECASTING_V2.1_REPORT.md)
-- [Historical comprehensive PDF](docs/ALL_COMPARISON_REPORT.pdf)
+- [V1 upgrade](docs/archive/v1/ADVANCED_UPGRADE.md)
+- [V2 report](docs/archive/v2/FORECASTING_V2_REPORT.md)
+- [V2.1 report](docs/archive/v2.1/FORECASTING_V2.1_REPORT.md)
+- [Historical comprehensive PDF](docs/archive/v2.1.1/ALL_COMPARISON_REPORT.pdf)
 - [V2.1 inventory scenario report](benchmarks/inventory_scenarios/REPORT.md)
 
 ## Limitations

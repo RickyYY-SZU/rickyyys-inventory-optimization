@@ -228,7 +228,7 @@ uv run python benchmarks/v21/verify_v21_protocols.py
 
 交付文件：
 
-- 报告：`docs/FORECASTING_V2.1_REPORT.md`
+- 报告：`docs/archive/v2.1/FORECASTING_V2.1_REPORT.md`
 - 统一指标：`metrics_v21.json`
 - 协议检查：`V21_PROTOCOL_CHECKS.json`
 - Agent 集成结果：`../AGENT_INTEGRATION_CHECKS.json`

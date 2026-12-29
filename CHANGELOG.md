@@ -2,6 +2,18 @@
 
 The application package version remains `0.4.0`; experiment release tags record the benchmark state independently.
 
+## Final forecasting documentation cleanup — 2026-12-29
+
+- Replaced the mixed final overview with one formal prediction report:
+  `docs/FORECASTING_FINAL_REPORT.md` and `.pdf`.
+- Structured the report around datasets, model principles, experiment design,
+  point forecasts, cold start, interval calibration and conclusions.
+- Archived V1, V2, V2.1, V2.1.1 and V2.1.2 reports plus duplicate report figures
+  under `docs/archive/`, preserving all source, metrics, configs and test records.
+- Updated README, experiment index, report builders and archived Markdown links
+  for the new locations. Inventory reports, inventory figures and Agent docs
+  remain in their original locations.
+
 ## v2.1.2-final-simplified — 2026-12-29
 
 - Froze the default forecasting route to Naive, Mean4/Mean7, ETS, TSB, Global LightGBM Tweedie and KNN + product attributes.
@@ -46,4 +58,4 @@ The application package version remains `0.4.0`; experiment release tags record 
 
 - Initial Analytics Agent with FastAPI, LangGraph ReAct tools, SQL execution guards, Vega-Lite charts and simulated inventory planning.
 - Added exponential smoothing candidates, rolling model selection and deterministic CP-SAT planning.
-- Historical documentation is preserved in `docs/history/V1_README.md` and `docs/history/V1_ADVANCED_UPGRADE.md`.
+- Historical documentation is preserved in `docs/archive/v1/V1_README.md` and `docs/archive/v1/V1_ADVANCED_UPGRADE.md`.

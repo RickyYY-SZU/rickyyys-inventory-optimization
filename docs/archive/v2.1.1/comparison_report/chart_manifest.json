@@ -1,5 +1,5 @@
 {
-  "report": "docs/ALL_COMPARISON_REPORT.md",
+  "report": "docs/archive/v2.1.1/ALL_COMPARISON_REPORT.md",
   "seed": 42,
   "chart_count": 16,
   "charts": [

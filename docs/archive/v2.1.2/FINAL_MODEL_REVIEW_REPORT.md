@@ -21,7 +21,7 @@
 
 ## 2. 数据集与最终实验矩阵
 
-![最终数据集与模型矩阵](../benchmarks/final_selection/figures/01_dataset_model_matrix.png)
+![最终数据集与模型矩阵](../../../benchmarks/final_selection/figures/01_dataset_model_matrix.png)
 
 ### 2.1 三个数据集的分工
 
@@ -30,7 +30,7 @@
 - **FreshRetailNet-50K：** 1–7 天短周期归一化观测销量与缺货分层诊断；不构造潜在需求。
 
 原始大型数据不进入 Git；官方来源、许可证、文件大小、SHA-256、数据审计和预处理假设保存在
-[`benchmarks/datasets/README.md`](../benchmarks/datasets/README.md)。
+[`benchmarks/datasets/README.md`](../../../benchmarks/datasets/README.md)。
 
 ### 2.2 退出默认流程的模型
 
@@ -40,7 +40,7 @@ Croston、SBA、LightGBM L1/L2/Poisson、Hurdle、Seasonal Naive 52 以及 Stoch
 
 ### 3.1 M5：统一验证选择 ETS
 
-![M5 统一验证选模](../benchmarks/final_selection/figures/02_m5_validation.png)
+![M5 统一验证选模](../../../benchmarks/final_selection/figures/02_m5_validation.png)
 
 | 模型 | 验证 WAPE | 验证 RMSE | 验证 Bias | 复合分 |
 |---|---:|---:|---:|---:|
@@ -53,7 +53,7 @@ Croston、SBA、LightGBM L1/L2/Poisson、Hurdle、Seasonal Naive 52 以及 Stoch
 所有候选均通过 25% Bias 门槛。**ETS** 的复合分最低；其验证 WAPE 相对 Naive 降低
 `12.37%`，相对 Mean4 降低 `3.06%`。Global LightGBM Tweedie 的验证 WAPE 略高于 ETS，且 RMSE、Bias 与复合分更差，因此不因“模型更复杂”而自动入选。
 
-![M5 回顾性测试](../benchmarks/final_selection/figures/03_m5_retrospective_test.png)
+![M5 回顾性测试](../../../benchmarks/final_selection/figures/03_m5_retrospective_test.png)
 
 | 模型 | 回顾性 WAPE | RMSE | Bias | 预测总量 |
 |---|---:|---:|---:|---:|
@@ -68,7 +68,7 @@ Croston、SBA、LightGBM L1/L2/Poisson、Hurdle、Seasonal Naive 52 以及 Stoch
 
 ### 3.2 Retail Stocks：Tweedie 控制低估并通过门槛
 
-![Retail 点预测统一选模](../benchmarks/final_selection/figures/04_retail_point_selection.png)
+![Retail 点预测统一选模](../../../benchmarks/final_selection/figures/04_retail_point_selection.png)
 
 | 模型 | 内部验证 WAPE | 验证 RMSE | 验证 Bias | 复合分 |
 |---|---:|---:|---:|---:|
@@ -97,7 +97,7 @@ Croston、SBA、LightGBM L1/L2/Poisson、Hurdle、Seasonal Naive 52 以及 Stoch
 
 沿用原 V2 的抽样、特征、时间切分和固定超参数，只把目标函数改为最终矩阵要求的 Tweedie；没有新增模型或调参。
 
-![FreshRetailNet 点预测](../benchmarks/final_selection/figures/05_freshretailnet_selection.png)
+![FreshRetailNet 点预测](../../../benchmarks/final_selection/figures/05_freshretailnet_selection.png)
 
 | 模型 | 验证 WAPE | 测试 WAPE | 测试 Bias | 严重缺货测试 WAPE |
 |---|---:|---:|---:|---:|
@@ -115,7 +115,7 @@ Global_LightGBM_Tweedie 的验证复合分为 `0.3512`，在三个批准候选�
 
 Retail Stocks 冷启动统一使用 **KNN + 商品属性**。V2.1 已修复 1/2/4 周历史被四周历史覆盖的泄漏，并将价格、成本、属性和候选集合限制在预测时点之前。
 
-![冷启动 Zero-shot 与 1/2/4 周 Few-shot](../benchmarks/final_selection/figures/06_cold_start_history.png)
+![冷启动 Zero-shot 与 1/2/4 周 Few-shot](../../../benchmarks/final_selection/figures/06_cold_start_history.png)
 
 | 协议 | 历史周 | KNN WAPE | 类别/division 曲线 WAPE | KNN Bias |
 |---|---:|---:|---:|---:|
@@ -140,7 +140,7 @@ Retail Stocks 冷启动统一使用 **KNN + 商品属性**。V2.1 已修复 1/2/
 
 ### 5.1 M5：ETS 使用残差 Conformal
 
-![M5 区间校准前后](../benchmarks/final_selection/figures/07_m5_interval_calibration.png)
+![M5 区间校准前后](../../../benchmarks/final_selection/figures/07_m5_interval_calibration.png)
 
 | 指标 | 校准前 | 校准后 |
 |---|---:|---:|
@@ -155,7 +155,7 @@ Retail Stocks 冷启动统一使用 **KNN + 商品属性**。V2.1 已修复 1/2/
 
 ### 5.2 Retail Stocks：CQR 无额外增量
 
-![Retail 分位数与 CQR](../benchmarks/final_selection/figures/08_retail_interval_calibration.png)
+![Retail 分位数与 CQR](../../../benchmarks/final_selection/figures/08_retail_interval_calibration.png)
 
 | 方案 | 95% 覆盖率 | 平均宽度 | Interval Score |
 |---|---:|---:|---:|
@@ -175,7 +175,7 @@ CQR 的校准量 `qhat=0`，因此与未校准分位数完全相同；没有覆�
 - **Constrained Base-stock：** 补货策略基线。
 - **No Reorder：** 诊断参考。
 
-![六场景成本与 Fill Rate](../benchmarks/final_selection/figures/09_inventory_cost_fill.png)
+![六场景成本与 Fill Rate](../../../benchmarks/final_selection/figures/09_inventory_cost_fill.png)
 
 | 场景 | CP-SAT 订货 | CP-SAT 成本 | No-reorder 成本 | CP-SAT Fill | No-reorder Fill | Base-stock 订货 | 违规 | 求解秒 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -196,11 +196,11 @@ CP-SAT 在正常库存场景比 No-reorder 降低总成本
 
 高库存、预算受限和容量受限场景中，CP-SAT 不为了“有动作”而强行采购。全部场景返回 `OPTIMAL`，容量、预算和 MOQ 违规均为零。Base-stock 在全部场景投影为零订单，原因是稀疏预测对应的离散补货量经常低于 MOQ 5；这暴露了简单基线在离散批次约束下的局限。
 
-![订货量与求解耗时](../benchmarks/final_selection/figures/10_inventory_orders_runtime.png)
+![订货量与求解耗时](../../../benchmarks/final_selection/figures/10_inventory_orders_runtime.png)
 
 ## 7. Agent 集成与统一路由
 
-冻结路由文件为 [`data-planning-global/final_forecast_routes.json`](../data-planning-global/final_forecast_routes.json)。Agent 保持原有双路径、动态 DAG、Planner-Executor-Verifier、SQL 安全门禁与证据链，并新增以下最终路由语义：
+冻结路由文件为 [`data-planning-global/final_forecast_routes.json`](../../../data-planning-global/final_forecast_routes.json)。Agent 保持原有双路径、动态 DAG、Planner-Executor-Verifier、SQL 安全门禁与证据链，并新增以下最终路由语义：
 
 1. `sku_demand_forecast` 返回模型名称、验证选择依据、ETS 规格、点预测、校准区间和时间范围。
 2. `sku_inventory_plan` 默认 `auto` 直接走 Deterministic CP-SAT，返回补货计划、预算/MOQ/提前期/容量校验结果。

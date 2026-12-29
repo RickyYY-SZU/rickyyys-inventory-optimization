@@ -14,8 +14,8 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
-REPORT_MD = REPO / "docs" / "ALL_COMPARISON_REPORT.md"
-REPORT_PDF = REPO / "docs" / "ALL_COMPARISON_REPORT.pdf"
+REPORT_MD = REPO / "docs" / "archive" / "v2.1.1" / "ALL_COMPARISON_REPORT.md"
+REPORT_PDF = REPO / "docs" / "archive" / "v2.1.1" / "ALL_COMPARISON_REPORT.pdf"
 
 
 def find_browser():

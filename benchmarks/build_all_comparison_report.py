@@ -10,9 +10,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
-OUT = ROOT / "comparison_report"
+OUT = REPO / "docs" / "archive" / "v2.1.1" / "comparison_report"
 FIGURES = OUT / "figures"
-DOCS = REPO / "docs"
+DOCS = REPO / "docs" / "archive" / "v2.1.1"
 SEED = 42
 
 
@@ -573,15 +573,15 @@ def generate_markdown():
 
 M5 原实验覆盖 30 条 department × store 序列和 120 个测试点。ETS 基线使用 SES、Holt 和 damped Holt；升级路径增加 Naive、Mean4、Seasonal Naive、52 周加法与乘法 Holt-Winters，并保留滚动选模和 Conformal 校准。
 
-![M5 original forecast](../benchmarks/comparison_report/figures/01_m5_original_forecast.png)
+![M5 original forecast](comparison_report/figures/01_m5_original_forecast.png)
 
 基线 ETS 的 WAPE 为 {pct(m5["baseline_ets"]["wape"])}，升级 Conformal 为 {pct(m5["upgrade_conformal"]["wape"])}；Seasonal Naive 对照为 {pct(m5["seasonal_naive_reference"]["wape"])}。升级路径把 RMSE 从 {m5["baseline_ets"]["rmse"]:.2f} 降至 {m5["upgrade_conformal"]["rmse"]:.2f}，但 WAPE 基本持平、区间宽度明显增加。
 
-![M5 original ablation](../benchmarks/comparison_report/figures/02_m5_original_ablation.png)
+![M5 original ablation](comparison_report/figures/02_m5_original_ablation.png)
 
 多季节滚动选模把 WAPE 从 {pct(m5_ablation["rolling_model_selection"]["recent_selection"]["wape"])} 降到 {pct(m5_ablation["rolling_model_selection"]["multi_season_rolling_selection"]["wape"])}；Conformal 把 95% 区间覆盖率从 {pct(m5_ablation["interval_calibration"]["normal_interval"]["interval_coverage"])} 提升到 {pct(m5_ablation["interval_calibration"]["conformal_interval"]["interval_coverage"])}，平均宽度从 {m5_ablation["interval_calibration"]["normal_interval"]["mean_interval_width"]:.2f} 增至 {m5_ablation["interval_calibration"]["conformal_interval"]["mean_interval_width"]:.2f}。
 
-![M5 original inventory](../benchmarks/comparison_report/figures/03_m5_original_inventory.png)
+![M5 original inventory](comparison_report/figures/03_m5_original_inventory.png)
 
 在 M5 实现的测试需求上，风险感知策略将缺货量从 {m5_opt["realized_test_metrics"]["baseline_deterministic"]["lost"]:,} 降到 {m5_opt["realized_test_metrics"]["risk_aware"]["lost"]:,}，Fill Rate 从 {pct(m5_opt["realized_test_metrics"]["baseline_deterministic"]["fill_rate"])} 提升到 {pct(m5_opt["realized_test_metrics"]["risk_aware"]["fill_rate"])}，总成本从 {m5_opt["realized_test_metrics"]["baseline_deterministic"]["total_cost"]:,.2f} 增加到 {m5_opt["realized_test_metrics"]["risk_aware"]["total_cost"]:,.2f}。这是服务水平换成本的权衡，不是全面降本。
 
@@ -589,11 +589,11 @@ M5 原实验覆盖 30 条 department × store 序列和 120 个测试点。ETS �
 
 全局实验从 30,490 条序列中按稳定 ID 哈希分层选择 1,750 条。B–E 使用 Global LightGBM Tweedie；D 为商品层级属性模型，E 在 D 上加入 item ID。
 
-![M5 global point ablation](../benchmarks/comparison_report/figures/04_m5_global_point_ablation.png)
+![M5 global point ablation](comparison_report/figures/04_m5_global_point_ablation.png)
 
 D 的 WAPE 为 {pct(d_m5["wape"])}，低于 Naive 的 {pct(naive["wape"])} 和 Mean4 的 {pct(mean4["wape"])}；相对 Naive、Mean4 分别降低约 {100 * (1 - d_m5["wape"] / naive["wape"]):.2f}% 和 {100 * (1 - d_m5["wape"] / mean4["wape"]):.2f}%。但 C/E 加入 item ID 没有变好，说明属性消融增益有限，不能把 WAPE 改善全部归因于深度学习式表示。
 
-![M5 global intervals](../benchmarks/comparison_report/figures/05_m5_global_intervals.png)
+![M5 global intervals](comparison_report/figures/05_m5_global_intervals.png)
 
 M5 全局 CQR 95% 覆盖率为 {pct(m5_global["probabilistic"]["intervals_95"]["cqr"]["empirical_coverage"])}、平均宽度 {m5_global["probabilistic"]["intervals_95"]["cqr"]["mean_width"]:.2f}；CQR 校准增量为 `{m5_global["probabilistic"]["cqr_qhat_95"]}`，与未校准分位数相同。残差 Conformal 的 Interval Score 更差，不能因为宽度更窄就认为尾部覆盖更好。
 
@@ -601,17 +601,17 @@ M5 全局 CQR 95% 覆盖率为 {pct(m5_global["probabilistic"]["intervals_95"]["
 
 Retail Stocks V2 以 46 个完整周、11,097 个商品-门店对构造周面板。A–E 消融使用三次滚动窗口，匹配样本为 {retail["sample_counts"]["matched_rows_with_all_models"]:,} 行。
 
-![Retail ordinary A-E](../benchmarks/comparison_report/figures/06_retail_ordinary_ablation.png)
+![Retail ordinary A-E](comparison_report/figures/06_retail_ordinary_ablation.png)
 
 Retail V2 的 B WAPE 为 {pct(retail["matched_common_subset"]["B_history_time"]["wape"])}，但 Bias 为 {pct(retail["matched_common_subset"]["B_history_time"]["bias"])}，存在严重低估；C/D/E 均未稳定超过 B。该结果保留为失败实验，不能用较高“准确率”展示。
 
 Retail V2.1 内部验证只使用第 19–22 周，选择时不看第 43–46 周。未加门槛时会选择 L1；加入“Bias 绝对值不超过 25%”后，Tweedie 入选。
 
-![Retail V2.1 model selection](../benchmarks/comparison_report/figures/08_retail_v21_demand_selection.png)
+![Retail V2.1 model selection](comparison_report/figures/08_retail_v21_demand_selection.png)
 
 Tweedie 在内部验证上的 Bias 为 {pct(v21_demand["internal_validation"]["LGBM_Tweedie"]["bias"])}，WAPE 为 {v21_demand["internal_validation"]["LGBM_Tweedie"]["wape"]:.4f}。图中橙色柱为最终选择模型，红色虚线为预设 Bias 门槛。
 
-![Retail V2.1 retrospective](../benchmarks/comparison_report/figures/09_retail_v21_demand_retrospective.png)
+![Retail V2.1 retrospective](comparison_report/figures/09_retail_v21_demand_retrospective.png)
 
 在已被前序版本查看过的 43–46 周回顾性窗口，Tweedie 的 WAPE 为 {v21_demand["retrospective_final_window"]["LGBM_Tweedie"]["wape"]:.4f}、Bias 为 {pct(v21_demand["retrospective_final_window"]["LGBM_Tweedie"]["bias"])}。该窗口不是新的外部盲测集。
 
@@ -619,13 +619,13 @@ Tweedie 在内部验证上的 Bias 为 {pct(v21_demand["internal_validation"]["L
 
 V2 原分位数区间对三个方法做时间隔离比较：
 
-![Retail quantile CQR](../benchmarks/comparison_report/figures/07_retail_quantile_cqr.png)
+![Retail quantile CQR](comparison_report/figures/07_retail_quantile_cqr.png)
 
 未校准、残差 Conformal 和 CQR 的覆盖率分别为 {pct(retail_q["overall"]["interval_95"]["uncalibrated_quantiles"]["empirical_coverage"])}、{pct(retail_q["overall"]["interval_95"]["residual_conformal"]["empirical_coverage"])}、{pct(retail_q["overall"]["interval_95"]["cqr"]["empirical_coverage"])}。CQR 没有收缩区间，仍保持较宽覆盖。
 
 V2.1 按训练期需求频率和预测步长进一步拆分：
 
-![Retail V2.1 probability](../benchmarks/comparison_report/figures/10_retail_v21_probability.png)
+![Retail V2.1 probability](comparison_report/figures/10_retail_v21_probability.png)
 
 CQR 整体覆盖为 {pct(v21_prob["overall"]["interval_95"]["cqr"]["empirical_coverage"])}，低频组覆盖 {pct(v21_prob["by_history_frequency"]["intermittent_lt_0p1"]["interval_95"]["cqr"]["empirical_coverage"])}，高频组覆盖 {pct(v21_prob["by_history_frequency"]["regular_ge_0p3"]["interval_95"]["cqr"]["empirical_coverage"])}。覆盖率不是库存周期服务水平，也不是 Fill Rate，三者在报告中分别定义。
 
@@ -635,7 +635,7 @@ V2 冷启动存在明确泄漏：`history_weeks > 0` 覆盖了 1/2 周历史，�
 
 V2.1 修复后分别执行“同类别未见 SKU”和“整类别未见”两条独立协议；两条协议都隔离时间、SKU 和商品组。
 
-![Cold start protocols](../benchmarks/comparison_report/figures/11_cold_start_protocols.png)
+![Cold start protocols](comparison_report/figures/11_cold_start_protocols.png)
 
 同类别未见协议中，类别曲线基线的 WAPE 为 {v21_cold["protocols"]["seen_category_unseen_sku"]["test"]["F_category_curve_baseline"]["wape"]:.4f}，KNN 为 {v21_cold["protocols"]["seen_category_unseen_sku"]["test"]["K_knn_similarity"]["wape"]:.4f}；整类别未见协议中，division 曲线为 {v21_cold["protocols"]["whole_category_unseen"]["test"]["F_division_curve_baseline"]["wape"]:.4f}，KNN 为 {v21_cold["protocols"]["whole_category_unseen"]["test"]["K_knn_similarity"]["wape"]:.4f}，且 KNN Bias 从 {pct(v21_cold["protocols"]["whole_category_unseen"]["test"]["F_division_curve_baseline"]["bias"])} 改善到 {pct(v21_cold["protocols"]["whole_category_unseen"]["test"]["K_knn_similarity"]["bias"])}。结论是“依赖场景、有限收益”，不是 KNN 全面胜出。
 
@@ -643,7 +643,7 @@ V2.1 修复后分别执行“同类别未见 SKU”和“整类别未见”两�
 
 FreshRetailNet 只预测归一化观测销量，不构造潜在需求。测试数据共 {frn["sample_counts"]["test"]:,} 行、4,969 条哈希序列。
 
-![FreshRetailNet comparison](../benchmarks/comparison_report/figures/12_freshretailnet_stockout.png)
+![FreshRetailNet comparison](comparison_report/figures/12_freshretailnet_stockout.png)
 
 LightGBM 总体 WAPE 为 {pct(frn["test"]["B_lightgbm_observed_sales"]["wape"])}，Mean7 为 {pct(frn["test"]["A_mean_7"]["wape"])}，相对改善约 {100 * (1 - frn["test"]["B_lightgbm_observed_sales"]["wape"] / frn["test"]["A_mean_7"]["wape"]):.2f}%。严重缺货组 LightGBM WAPE 仍为 {pct(frn["test_by_target_stockout_group"]["B_lightgbm_observed_sales"]["severe_9_16h"]["wape"])}，该组观测销量受到缺货截断，不能解释为无约束需求预测效果。
 
@@ -651,23 +651,23 @@ LightGBM 总体 WAPE 为 {pct(frn["test"]["B_lightgbm_observed_sales"]["wape"])}
 
 ### 8.1 Retail V2 五策略
 
-![Retail V2 inventory](../benchmarks/comparison_report/figures/13_retail_v2_inventory.png)
+![Retail V2 inventory](comparison_report/figures/13_retail_v2_inventory.png)
 
 V2 主配置中，确定性/随机期望 CP-SAT 选择零订货，CVaR CP-SAT 增加订货以降低尾部风险；经典 Newsvendor 和 Base-stock 没有约束可行性保护，MOQ 违规被显式保留。图表同时展示成本与 Fill Rate，避免只看成本。
 
 ### 8.2 Retail V2.1 公平消融
 
-![Retail V2.1 inventory ablations](../benchmarks/comparison_report/figures/14_retail_v21_inventory_ablations.png)
+![Retail V2.1 inventory ablations](comparison_report/figures/14_retail_v21_inventory_ablations.png)
 
 V2.1 在 3 家门店、36 个商品和 60 个共同场景上分别固定预测/比较优化器、固定 CVaR 比较预测输入。当前高初始库存与稀疏需求使多个随机 CP-SAT 选择零订货，Mean4 会过度预测并增加库存；这说明风险模型的效果依赖库存与需求结构，不能跨配置直接宣称普遍优于经典策略。
 
 ### 8.3 最终确定性 CP-SAT 工程场景
 
-![Final scenarios](../benchmarks/comparison_report/figures/15_final_inventory_scenarios.png)
+![Final scenarios](comparison_report/figures/15_final_inventory_scenarios.png)
 
 正常库存场景 CP-SAT 总成本 {normal["Deterministic_CP_SAT"]["total_cost"]:.2f}、Fill Rate {pct(normal["Deterministic_CP_SAT"]["fill_rate"])}，优于 No-reorder；低库存场景 Fill Rate 从 {pct(low["No_Reorder"]["fill_rate"])} 提升到 {pct(low["Deterministic_CP_SAT"]["fill_rate"])}；50% 需求突增压力测试下 CP-SAT Fill Rate 为 {pct(surge["Deterministic_CP_SAT"]["fill_rate"])}。高库存和极紧预算/容量下 CP-SAT 选择不订货或遵守约束，未违规。
 
-![Final cost breakdown](../benchmarks/comparison_report/figures/16_final_inventory_cost_breakdown.png)
+![Final cost breakdown](comparison_report/figures/16_final_inventory_cost_breakdown.png)
 
 最终模型全部 CP-SAT 状态为 `OPTIMAL`，容量、预算和 MOQ 违规为 0；Base-stock 在稀疏预测和 MOQ 5 约束下投影为零订货，这是基线自身的离散批次局限。
 
@@ -685,12 +685,12 @@ V2.1 在 3 家门店、36 个商品和 60 个共同场景上分别固定预测/�
 uv run python benchmarks/build_all_comparison_report.py
 ```
 
-运行脚本会重新读取冻结 JSON 并生成 `benchmarks/comparison_report/figures/` 下 16 张 PNG + PDF 图表；本次报告不训练模型、不改变配置，只重新渲染已有实验数据。
+运行脚本会重新读取冻结 JSON 并生成 `docs/archive/v2.1.1/comparison_report/figures/` 下 16 张 PNG + PDF 图表；本次报告不训练模型、不改变配置，只重新渲染已有实验数据。
 """
     (DOCS / "ALL_COMPARISON_REPORT.md").write_text(report, encoding="utf-8")
 
     index = {
-        "report": "docs/ALL_COMPARISON_REPORT.md",
+        "report": "docs/archive/v2.1.1/ALL_COMPARISON_REPORT.md",
         "seed": SEED,
         "chart_count": 16,
         "charts": [

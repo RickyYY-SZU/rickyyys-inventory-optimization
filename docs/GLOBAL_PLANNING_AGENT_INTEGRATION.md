@@ -2,7 +2,7 @@
 
 > 最终路线修订：本文保留 V2.1 集成记录。冻结的最终默认预测已由统一验证改为
 > ETS + 残差 Conformal，默认库存优化改为 Deterministic CP-SAT；详见
-> [`FINAL_MODEL_REVIEW_REPORT.md`](FINAL_MODEL_REVIEW_REPORT.md) 与
+> [`FORECASTING_FINAL_REPORT.md`](FORECASTING_FINAL_REPORT.md) 与
 > [`final_forecast_routes.json`](../data-planning-global/final_forecast_routes.json)。
 > V2.1 Tweedie/CQR/CVaR 路径仅作为显式历史兼容模式保留。
 

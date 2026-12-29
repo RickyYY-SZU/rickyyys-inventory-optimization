@@ -20,8 +20,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent.parent
 FIGURES = ROOT / "figures"
-REPORT_MD = REPO / "docs" / "FINAL_MODEL_REVIEW_REPORT.md"
-REPORT_PDF = REPO / "docs" / "FINAL_MODEL_REVIEW_REPORT.pdf"
+REPORT_MD = REPO / "docs" / "archive" / "v2.1.2" / "FINAL_MODEL_REVIEW_REPORT.md"
+REPORT_PDF = REPO / "docs" / "archive" / "v2.1.2" / "FINAL_MODEL_REVIEW_REPORT.pdf"
 
 plt.rcParams.update(
     {
@@ -59,7 +59,7 @@ def save(fig, name: str, title: str) -> str:
     fig.savefig(png, bbox_inches="tight", facecolor="white")
     fig.savefig(pdf, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    return f"../benchmarks/final_selection/figures/{name}.png"
+    return f"../../../benchmarks/final_selection/figures/{name}.png"
 
 
 def percent(value: float) -> str:
@@ -499,7 +499,7 @@ def build_markdown(m5, retail, frn, inventory, charts) -> str:
 - **FreshRetailNet-50K：** 1–7 天短周期归一化观测销量与缺货分层诊断；不构造潜在需求。
 
 原始大型数据不进入 Git；官方来源、许可证、文件大小、SHA-256、数据审计和预处理假设保存在
-[`benchmarks/datasets/README.md`](../benchmarks/datasets/README.md)。
+[`benchmarks/datasets/README.md`](../../../benchmarks/datasets/README.md)。
 
 ### 2.2 退出默认流程的模型
 
@@ -639,7 +639,7 @@ CP-SAT 在正常库存场景比 No-reorder 降低总成本
 
 ## 7. Agent 集成与统一路由
 
-冻结路由文件为 [`data-planning-global/final_forecast_routes.json`](../data-planning-global/final_forecast_routes.json)。Agent 保持原有双路径、动态 DAG、Planner-Executor-Verifier、SQL 安全门禁与证据链，并新增以下最终路由语义：
+冻结路由文件为 [`data-planning-global/final_forecast_routes.json`](../../../data-planning-global/final_forecast_routes.json)。Agent 保持原有双路径、动态 DAG、Planner-Executor-Verifier、SQL 安全门禁与证据链，并新增以下最终路由语义：
 
 1. `sku_demand_forecast` 返回模型名称、验证选择依据、ETS 规格、点预测、校准区间和时间范围。
 2. `sku_inventory_plan` 默认 `auto` 直接走 Deterministic CP-SAT，返回补货计划、预算/MOQ/提前期/容量校验结果。

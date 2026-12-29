@@ -32,6 +32,6 @@ Final inventory scenarios
   forecast models retrained: false
 
 Final PDF report
-  file: docs/FINAL_MODEL_REVIEW_REPORT.pdf
+  file: docs/archive/v2.1.2/FINAL_MODEL_REVIEW_REPORT.pdf
   pages: 15
   embedded figures: 10
