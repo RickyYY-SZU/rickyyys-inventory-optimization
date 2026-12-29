@@ -10,7 +10,7 @@ Every number used in the README is traceable to a frozen artifact below.
 | Final FreshRetailNet Tweedie supplement | `benchmarks/final_selection/frn_selection_metrics.json` |
 | Final unified route consumed by the Agent | `data-planning-global/final_forecast_routes.json` |
 | Final six-scenario CP-SAT/Base-stock/No-reorder comparison | `benchmarks/final_selection/inventory/metrics.json` |
-| Final forecasting report (8 charts) and PDF | `docs/FORECASTING_FINAL_REPORT.md`, `docs/FORECASTING_FINAL_REPORT.pdf`, `benchmarks/final_selection/figures/` |
+| Final forecasting report (13 charts) and PDF | `docs/FORECASTING_FINAL_REPORT.md`, `docs/FORECASTING_FINAL_REPORT.pdf`, `benchmarks/final_selection/forecasting_final_figures/` |
 | M5 global Naive/Mean4/B/C/D/E WAPE | `benchmarks/m5_sku_store/global_forecast_metrics.json` → `overall` |
 | M5 global CQR coverage, width and Interval Score | `benchmarks/m5_sku_store/global_forecast_metrics.json` → `probabilistic.intervals_95` |
 | Retail Stocks A–E WAPE, Bias and rolling windows | `benchmarks/retail_stocks/ordinary_metrics.json` |

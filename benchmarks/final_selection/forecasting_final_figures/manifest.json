@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "source": "frozen forecasting metrics; no model retrained",
+  "chart_count": 13,
+  "charts": {
+    "dataset_matrix": "benchmarks/final_selection/forecasting_final_figures/01_dataset_model_matrix.png",
+    "timeline": "benchmarks/final_selection/forecasting_final_figures/02_experiment_timeline.png",
+    "m5_validation": "benchmarks/final_selection/forecasting_final_figures/03_m5_validation.png",
+    "m5_test": "benchmarks/final_selection/forecasting_final_figures/04_m5_retrospective.png",
+    "retail_validation": "benchmarks/final_selection/forecasting_final_figures/05_retail_validation.png",
+    "retail_test": "benchmarks/final_selection/forecasting_final_figures/06_retail_retrospective.png",
+    "frn_overall": "benchmarks/final_selection/forecasting_final_figures/07_frn_overall.png",
+    "frn_stockout": "benchmarks/final_selection/forecasting_final_figures/08_frn_stockout.png",
+    "cold_overall": "benchmarks/final_selection/forecasting_final_figures/09_cold_start_overall.png",
+    "cold_fewshot": "benchmarks/final_selection/forecasting_final_figures/10_cold_start_fewshot.png",
+    "m5_interval": "benchmarks/final_selection/forecasting_final_figures/11_m5_interval_calibration.png",
+    "retail_interval": "benchmarks/final_selection/forecasting_final_figures/12_retail_interval_calibration.png",
+    "m5_cqr": "benchmarks/final_selection/forecasting_final_figures/13_m5_cqr_comparator.png"
+  }
+}

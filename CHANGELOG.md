@@ -8,6 +8,9 @@ The application package version remains `0.4.0`; experiment release tags record 
   `docs/FORECASTING_FINAL_REPORT.md` and `.pdf`.
 - Structured the report around datasets, model principles, experiment design,
   point forecasts, cold start, interval calibration and conclusions.
+- Added 13 purpose-built Chinese figures covering the dataset matrix, time
+  splits, every point-forecast comparison, Bias gates, FreshRetailNet
+  stockout strata, both cold-start protocols and all interval comparisons.
 - Archived V1, V2, V2.1, V2.1.1 and V2.1.2 reports plus duplicate report figures
   under `docs/archive/`, preserving all source, metrics, configs and test records.
 - Updated README, experiment index, report builders and archived Markdown links

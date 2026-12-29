@@ -20,7 +20,7 @@
 
 三个数据集分别使用独立时间轴、ID、特征和评估文件，未拼接训练语料。数据许可、官方下载方式、文件大小和校验值见 [`benchmarks/datasets/README.md`](../benchmarks/datasets/README.md)。
 
-![最终数据集与模型矩阵](../benchmarks/final_selection/figures/01_dataset_model_matrix.png)
+![最终数据集与模型矩阵](../benchmarks/final_selection/forecasting_final_figures/01_dataset_model_matrix.png)
 
 ## 2. 模型原理
 
@@ -82,6 +82,8 @@
 | Retail Stocks | 未来 1–4 周 | 普通预测目标 1–18；概率模型训练至第 38 周 | 普通预测内部验证 19–22；概率校准 39–42 | 43–46，11,449 行，已查看窗口 | 普通预测使用 28,441 个验证目标；概率训练 154,471 行、校准 14,578 行 |
 | FreshRetailNet | 未来 1–7 天 | 目标日 1–83 | 84–90，34,783 个评估目标 | 官方评估日 91–97，已在前序 V2 查看 | 直接多步 horizon；抽样仅依赖 ID 哈希 |
 
+![实验时间划分与滚动设计](../benchmarks/final_selection/forecasting_final_figures/02_experiment_timeline.png)
+
 ### 3.2 模型选择规则
 
 选模规则在测试前固定：
@@ -126,7 +128,7 @@
 
 ETS 的验证 WAPE 为 `0.4327`，较 Naive 改善 `+12.37%`，较 Mean4 改善 `+3.06%`。Global LightGBM Tweedie 的验证 WAPE 更高、RMSE 更大、Bias 负向更强，因此未因模型复杂度入选。
 
-![M5 统一验证选模](../benchmarks/final_selection/figures/02_m5_validation.png)
+![M5 统一验证选模](../benchmarks/final_selection/forecasting_final_figures/03_m5_validation.png)
 
 | 模型 | 270–273 周 WAPE | RMSE | Bias | 较 Naive WAPE |
 | --- | --- | --- | --- | --- |
@@ -138,7 +140,7 @@ ETS 的验证 WAPE 为 `0.4327`，较 Naive 改善 `+12.37%`，较 Mean4 改善 
 
 在已查看的 270–273 周，ETS WAPE 为 `0.3941`、Bias `-1.84%`。该结果验证了 ETS 的总体优势，但不是新的盲测成绩。
 
-![M5 回顾性测试](../benchmarks/final_selection/figures/03_m5_retrospective_test.png)
+![M5 回顾性测试](../benchmarks/final_selection/forecasting_final_figures/04_m5_retrospective.png)
 
 ### 4.2 Retail Stocks：Tweedie 修复严重总量低估
 
@@ -152,7 +154,7 @@ ETS 的验证 WAPE 为 `0.4327`，较 Naive 改善 `+12.37%`，较 Mean4 改善 
 
 只有 ETS 与 Global LightGBM Tweedie 通过 Bias 门槛。Tweedie 的验证 Bias 为 `3.06%`，复合分低于 ETS，因此入选；Naive、Mean4、TSB 均因验证 Bias 超过 25% 被排除。
 
-![Retail Stocks 点预测统一选模](../benchmarks/final_selection/figures/04_retail_point_selection.png)
+![Retail Stocks 点预测统一选模](../benchmarks/final_selection/forecasting_final_figures/05_retail_validation.png)
 
 | 模型 | 43–46 周 WAPE | RMSE | Bias | 较 Naive WAPE |
 | --- | --- | --- | --- | --- |
@@ -164,6 +166,8 @@ ETS 的验证 WAPE 为 `0.4327`，较 Naive 改善 `+12.37%`，较 Mean4 改善 
 
 Tweedie 的回顾性 Bias 为 `1.24%`，解决了历史 L1 约 `-92%` 的严重低估；但其 WAPE `1.5230` 仍高于全零诊断基线的 `1.0`，说明稀疏长尾预测仍有明显误差。Naive 的回顾性 WAPE 更低，但其验证 Bias 不合格，不能用于事后替换预注册选模结果。
 
+![Retail Stocks 43–46 周回顾性对比](../benchmarks/final_selection/forecasting_final_figures/06_retail_retrospective.png)
+
 ### 4.3 FreshRetailNet：Tweedie 优于 Naive 与 Mean7
 
 | 模型 | 验证 WAPE | 测试 WAPE | 测试 RMSE | 测试 Bias | 测试 WAPE 较 Mean7 |
@@ -174,7 +178,9 @@ Tweedie 的回顾性 Bias 为 `1.24%`，解决了历史 L1 约 `-92%` 的严重�
 
 Tweedie 的验证和回顾性测试复合规则均通过；测试 WAPE `0.3509`，相对 Mean7 改善 `+4.14%`。严重缺货组（目标日缺货 9–16 小时）WAPE 仍为 `0.8657`、Bias `60.75%`，说明观测销量被缺货截断时仍很难准确预测。
 
-![FreshRetailNet 短周期预测](../benchmarks/final_selection/figures/05_freshretailnet_selection.png)
+![FreshRetailNet 短周期预测](../benchmarks/final_selection/forecasting_final_figures/07_frn_overall.png)
+
+![FreshRetailNet 缺货分层对比](../benchmarks/final_selection/forecasting_final_figures/08_frn_stockout.png)
 
 ### 4.4 数据集适用模型结论
 
@@ -191,7 +197,9 @@ Tweedie 的验证和回顾性测试复合规则均通过；测试 WAPE `0.3509`�
 - 两个协议均包含 Zero-shot、1、2、4 周 Few-shot；目标为未来 1–4 周，数值单位沿用 Retail Stocks 观测销量。
 - 测试使用 4,370 个目标行（同类别协议）和 39,597 个目标行（整类别协议）；没有真实上市日期，首次销售周作为上市代理，因此属于回顾性模拟冷启动。
 
-![冷启动 Zero-shot 与 1/2/4 周 Few-shot](../benchmarks/final_selection/figures/06_cold_start_history.png)
+![冷启动协议总体对比](../benchmarks/final_selection/forecasting_final_figures/09_cold_start_overall.png)
+
+![冷启动 Zero-shot 与 1/2/4 周 Few-shot 轨迹](../benchmarks/final_selection/forecasting_final_figures/10_cold_start_fewshot.png)
 
 ### 5.2 结果
 
@@ -222,7 +230,7 @@ Tweedie 的验证和回顾性测试复合规则均通过；测试 WAPE `0.3509`�
 
 残差 Conformal 将覆盖率从 `83.77%` 提升到 `95.49%`，但平均区间宽度增加 `4.4221`，Interval Score 增大 `9.3007`。因此应表述为“覆盖改善、宽度代价上升”，而不是“校准后所有指标都更好”。
 
-![M5 区间校准前后](../benchmarks/final_selection/figures/07_m5_interval_calibration.png)
+![M5 区间校准前后](../benchmarks/final_selection/forecasting_final_figures/11_m5_interval_calibration.png)
 
 ### 6.2 Retail Stocks：LightGBM Quantile 与 CQR
 
@@ -234,7 +242,7 @@ Tweedie 的验证和回顾性测试复合规则均通过；测试 WAPE `0.3509`�
 
 CQR 的 `q̂=0`，因此覆盖率、宽度和 Interval Score 与未校准分位数完全相同，没有额外增量；残差 Conformal 覆盖率更接近 95%，但区间更窄且 Interval Score 更差。该结果保留为“CQR 未必改善”的真实证据。
 
-![Retail Stocks 分位数与 CQR](../benchmarks/final_selection/figures/08_retail_interval_calibration.png)
+![Retail Stocks 分位数与 CQR](../benchmarks/final_selection/forecasting_final_figures/12_retail_interval_calibration.png)
 
 ### 6.3 M5 历史 LightGBM+CQR 对照
 
@@ -247,6 +255,8 @@ M5 既有 LightGBM 概率对照（不是最终选中的 ETS 点模型）在 7,00
 | CQR | 95.73% | 16.1622 | 23.0822 |
 
 该对照中 CQR 的 `q̂` 同样为 `0.0`，说明 LightGBM 原生 2.5%/97.5% 分位数已在该验证窗上覆盖约 95.73%；不将其误写为“CQR 将覆盖率提升到 95.73%”。
+
+![M5 LightGBM 历史 CQR 对照](../benchmarks/final_selection/forecasting_final_figures/13_m5_cqr_comparator.png)
 
 ## 7. 结论
 
