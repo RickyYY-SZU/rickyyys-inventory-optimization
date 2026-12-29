@@ -9,6 +9,7 @@ This directory contains the frozen V1/V2/V2.1 experiment records for the invento
 | V1 | `docs/history/V1_README.md`, `docs/history/V1_ADVANCED_UPGRADE.md` | Preserved historical record |
 | V2 | `m5/`, `retail_stocks/` (V2 outputs), `frn50k/`, `docs/FORECASTING_V2_REPORT.md`, `archives/inventory-forecasting-v2-review.7z` | Frozen |
 | V2.1 | `v21/`, `archives/inventory-forecasting-v2.1-review.7z` | Frozen release candidate |
+| Final inventory supplement | `inventory_scenarios/` | Post-freeze engineering scenario validation; no forecast retraining |
 
 The V2 cold-start results are explicitly marked **invalid for effective claims** because `history_weeks > 0` overwrote one/two-week histories with the four-week block and used non-as-of price/cost fields. They remain in the repository only as the leakage-fix audit trail. The replacement experiment is under `v21/retail_stocks/cold_start_v21_metrics.json`.
 
@@ -34,6 +35,7 @@ The three datasets are **not pooled**. Each experiment uses independently docume
 - `figures/` and `v21/figures/`: PNG and PDF figures generated from frozen metrics.
 - `experiment_logs/` and `experiment_run_log.jsonl`: V2 run logs.
 - `v21/diffs/`: unified V2 → V2.1 code diffs.
+- `inventory_scenarios/REPORT.md`, `metrics.json`, CSV and PNG/PDF charts: final engineering inventory scenarios using the frozen V2.1 forecast.
 - `archives/`: exact frozen review packages and SHA-256 files; neither package contains raw datasets or full intermediate panels.
 
 ## Reproduce without changing the frozen release
@@ -58,6 +60,8 @@ python benchmarks/v21/retail_stocks/run_inventory_closed_loop_v21.py
 python benchmarks/v21/prepare_agent_artifact_v21.py
 python benchmarks/verify_agent_integration.py
 python benchmarks/v21/verify_v21_protocols.py
+python benchmarks/inventory_scenarios/run_inventory_scenario_experiment.py
+python benchmarks/inventory_scenarios/build_report.py
 ```
 
 The scripts write to their own benchmark directories. The release workflow only archives existing frozen outputs; it does not retrain or tune models.

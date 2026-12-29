@@ -1,10 +1,10 @@
 V2.1 frozen release regression
-Date: 2026-12-28
+Date: 2026-12-29
 Command: pytest tests/unit -q
 Working tree: release repository
 
 Result:
-310 passed, 7 warnings in 30.10s
+310 passed, 7 warnings in 31.04s
 
 Warnings:
 - 7 existing Alembic DeprecationWarnings about missing path_separator in configuration.
@@ -21,5 +21,10 @@ Cold-start leakage regression:
 
 V2.1 protocol checks:
 6/6 passed (benchmarks/v21/V21_PROTOCOL_CHECKS.json).
+
+Final inventory scenario supplement:
+6/6 scenarios with OPTIMAL/FEASIBLE deterministic CP-SAT;
+capacity, budget and MOQ evaluation violations all zero;
+no forecasting model retrained (benchmarks/inventory_scenarios/metrics.json).
 
 No model was retrained, tuned, or modified during the release verification.

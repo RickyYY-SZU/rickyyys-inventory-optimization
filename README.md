@@ -137,6 +137,21 @@ KNN 在整类别未见协议上比 division 曲线更合理，但在同类别协
 
 V2 原有的 30 条 M5 聚合库存基准继续保留：风险感知策略将测试期缺货量降低 `79.52%`，Fill Rate 从 `97.49%` 提升到 `99.49%`，总运营成本增加 `7.13%`。这是历史 V2 结果，实验尺度与 V2.1 多门店结果不同，不直接混合比较。来源：`benchmarks/m5/REPORT.md`。
 
+### 最终工程场景补充实验
+
+在 V2.1 冻结后，使用同一份冻结的 Tweedie 预测、相同 Retail Stocks 数据和现有 Deterministic CP-SAT，补充六个工程场景；不重新训练预测，也不删除 CVaR 历史实现。Base-stock 投影到完全相同的 MOQ、预算、提前期和容量约束，No-reorder 仅作诊断。
+
+| 场景 | CP-SAT 订货 | Fill Rate | 总成本 | 对照 |
+|---|---:|---:|---:|---|
+| 正常库存（约2周预测） | 5 | **25.00%** | **4345.90** | No-reorder 18.42% / 4571.30 |
+| 低库存（约0.5周预测） | 15 | **23.68%** | **4779.26** | No-reorder 3.95% / 5457.13 |
+| 高库存（约4周预测） | 0 | 32.89% | 3723.65 | 三种方法一致，不重复采购 |
+| 预算受限 | 0 | 18.42% | 4571.30 | 遵守极紧预算，不制造不可行订单 |
+| 容量受限 | 0 | 18.42% | 4571.30 | 无额外库位，约束违规为 0 |
+| 独立模拟需求突增50% | 5 | **45.83%** | **1460.30** | No-reorder 33.33% / 1501.74 |
+
+Base-stock 因稀疏预测下的大量目标低于 MOQ 5 件，在相同约束投影后全部选择零订货；这是基线在离散批次条件下的真实局限。全部 CP-SAT 返回 `OPTIMAL`，容量、预算和 MOQ 评估违规均为 0。完整报告、图表、指标与脚本见 [最终库存场景报告](benchmarks/inventory_scenarios/REPORT.md)。
+
 ## 快速启动
 
 环境要求：Python 3.11+、`uv`、Node.js 20+、`pnpm`。
@@ -203,6 +218,7 @@ sku_inventory_plan(
 - [V2.1 6 项协议检查](benchmarks/v21/V21_PROTOCOL_CHECKS.json)
 - [V2 13 项协议检查](benchmarks/PROTOCOL_CHECKS.json)
 - [V2.1 代码差异](benchmarks/v21/diffs/CODE_DIFF_SUMMARY.md)
+- [最终库存工程场景报告](benchmarks/inventory_scenarios/REPORT.md) 与 [完整指标](benchmarks/inventory_scenarios/metrics.json)
 - [Agent 集成验证](benchmarks/AGENT_INTEGRATION_CHECKS.json)
 - [版本历史](CHANGELOG.md) 与 [Release 说明](docs/RELEASE_NOTES_V2.1.md)
 

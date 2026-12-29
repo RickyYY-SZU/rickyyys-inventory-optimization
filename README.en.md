@@ -121,6 +121,21 @@ Current high initial inventory and sparse demand make zero ordering optimal for 
 
 The preserved V2 M5 30-series benchmark reports a different experiment: risk-aware optimization reduced lost sales by `79.52%`, raised Fill Rate from `97.49%` to `99.49%`, and increased total operating cost by `7.13%`. It is not mixed directly with the V2.1 multi-store scale. Source: `benchmarks/m5/REPORT.md`.
 
+### Final engineering scenario supplement
+
+After the V2.1 freeze, a supplementary experiment reuses the same frozen Tweedie forecast, Retail Stocks data and existing deterministic CP-SAT. It retrains no forecasting model and preserves CVaR as a historical implementation. Base-stock is projected onto the same MOQ, budget, lead-time and capacity constraints; No-reorder is a diagnostic reference.
+
+| Scenario | CP-SAT orders | Fill Rate | Total cost | Reference |
+|---|---:|---:|---:|---|
+| Normal stock (~2 forecast weeks) | 5 | **25.00%** | **4345.90** | No-reorder 18.42% / 4571.30 |
+| Low stock (~0.5 forecast week) | 15 | **23.68%** | **4779.26** | No-reorder 3.95% / 5457.13 |
+| High stock (~4 forecast weeks) | 0 | 32.89% | 3723.65 | All methods agree: do not reorder |
+| Tight budget | 0 | 18.42% | 4571.30 | Infeasible MOQ purchases are not fabricated |
+| Tight capacity | 0 | 18.42% | 4571.30 | No extra warehouse slots; zero violations |
+| Independent simulated +50% demand | 5 | **45.83%** | **1460.30** | No-reorder 33.33% / 1501.74 |
+
+Base-stock projects to zero orders in every scenario because sparse fractional reviews frequently fall below MOQ 5. This is a real limitation of the simple baseline under discrete batches. All CP-SAT runs are `OPTIMAL`, with zero capacity, budget and MOQ violations. Full details: [inventory scenario report](benchmarks/inventory_scenarios/REPORT.md).
+
 ## Quick start
 
 Requirements: Python 3.11+, `uv`, Node.js 20+ and `pnpm`.
@@ -179,6 +194,7 @@ sku_inventory_plan(
 - [V2.1 6 protocol checks](benchmarks/v21/V21_PROTOCOL_CHECKS.json)
 - [V2 13 protocol checks](benchmarks/PROTOCOL_CHECKS.json)
 - [V2.1 code diffs](benchmarks/v21/diffs/CODE_DIFF_SUMMARY.md)
+- [Final inventory scenario report](benchmarks/inventory_scenarios/REPORT.md) and [metrics](benchmarks/inventory_scenarios/metrics.json)
 - [Agent integration checks](benchmarks/AGENT_INTEGRATION_CHECKS.json)
 - [Version history](CHANGELOG.md) and [release notes](docs/RELEASE_NOTES_V2.1.md)
 

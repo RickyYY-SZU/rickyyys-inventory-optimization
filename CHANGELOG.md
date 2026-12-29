@@ -13,6 +13,13 @@ The application package version remains `0.4.0`; experiment release tags record 
 - Added versioned M5 Agent artifacts, 0.90/0.95 service levels, infeasible-conflict diagnostics and benchmark-only boundaries.
 - Archived V2 and V2.1 review packages, metrics, figures, logs and code diffs.
 
+## v2.1.1-inventory-benchmark — 2026-12-29
+
+- Added deterministic CP-SAT scenario validation without retraining forecasting models.
+- Added normal, low, high, tight-budget, tight-capacity and independent +50% demand scenarios.
+- Compared against the existing constrained Base-stock and No-reorder diagnostic under identical initial stock, costs, demand and constraints.
+- Preserved CVaR and all previous V2.1 source code, metrics and version records.
+
 ## v2.0 — 2026-12-28
 
 - Added weekly demand benchmark, seasonal ETS candidates, Conformal calibration and risk routing.
