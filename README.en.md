@@ -2,6 +2,8 @@
 
 [中文 README](README.md) · [V2.1 report](docs/FORECASTING_V2.1_REPORT.md) · [Experiment index](docs/EXPERIMENT_INDEX.md) · [Dataset provenance](benchmarks/datasets/README.md)
 
+[Comprehensive visual comparison report (16 charts)](docs/ALL_COMPARISON_REPORT.md)
+
 An open, reproducible Analytics and inventory-decision Agent built with FastAPI, LangGraph, React, Global LightGBM and OR-Tools. It combines general Text-to-SQL/chart tools with dynamic DAG execution, verifiable evidence, probabilistic demand forecasts, cold-start experiments, Conformal/CQR calibration and constrained multi-scenario CP-SAT/CVaR replenishment.
 
 > **Scope:** This is a historical benchmark and engineering demonstration, not a production purchase-order system. M5 has no real inventory or procurement parameters; FreshRetailNet has no latent-demand label; Retail Stocks uses anonymized product attributes. Simulated inventory, MOQ, costs, capacity and budgets must not be used as production purchase instructions.
@@ -190,6 +192,7 @@ sku_inventory_plan(
 
 - [V2.1 report](docs/FORECASTING_V2.1_REPORT.md)
 - [V2 report](docs/FORECASTING_V2_REPORT.md)
+- [Comprehensive visual comparison report](docs/ALL_COMPARISON_REPORT.md)
 - [V2.1 metrics](benchmarks/v21/metrics_v21.json)
 - [V2.1 6 protocol checks](benchmarks/v21/V21_PROTOCOL_CHECKS.json)
 - [V2 13 protocol checks](benchmarks/PROTOCOL_CHECKS.json)

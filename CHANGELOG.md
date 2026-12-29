@@ -19,6 +19,7 @@ The application package version remains `0.4.0`; experiment release tags record 
 - Added normal, low, high, tight-budget, tight-capacity and independent +50% demand scenarios.
 - Compared against the existing constrained Base-stock and No-reorder diagnostic under identical initial stock, costs, demand and constraints.
 - Preserved CVaR and all previous V2.1 source code, metrics and version records.
+- Added a single comprehensive visual report covering all frozen M5, Retail Stocks, FreshRetailNet, probability, cold-start, sensitivity and inventory comparisons with 16 PNG/PDF figures.
 
 ## v2.0 — 2026-12-28
 

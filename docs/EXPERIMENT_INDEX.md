@@ -13,6 +13,7 @@ Every number used in the README is traceable to a frozen artifact below.
 | Retail quantile regression, CQR and frequency strata | `benchmarks/v21/retail_stocks/probability_v21_metrics.json` |
 | V2.1 multi-store optimizer/forecaster ablations | `benchmarks/v21/retail_stocks/inventory_closed_loop_v21_metrics.json` |
 | Final deterministic CP-SAT engineering scenarios | `benchmarks/inventory_scenarios/metrics.json`, `scenario_comparison.csv` and `REPORT.md` |
+| All 16 visual experiment comparisons | `docs/ALL_COMPARISON_REPORT.md`, `benchmarks/comparison_report/figures/` and `chart_manifest.json` |
 | FreshRetailNet observed-sales WAPE and stockout strata | `benchmarks/frn50k/stockout_metrics.json` |
 | V2 historical M5 risk-aware inventory result | `benchmarks/m5/REPORT.md`, `benchmarks/m5/optimization_comparison.json` |
 | Paired cluster-bootstrap intervals | `benchmarks/BOOTSTRAP_ANALYSIS.json` |

@@ -1,0 +1,72 @@
+{
+  "report": "docs/ALL_COMPARISON_REPORT.md",
+  "seed": 42,
+  "chart_count": 16,
+  "charts": [
+    {
+      "file": "01_m5_original_forecast.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "02_m5_original_ablation.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "03_m5_original_inventory.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "04_m5_global_point_ablation.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "05_m5_global_intervals.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "06_retail_ordinary_ablation.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "07_retail_quantile_cqr.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "08_retail_v21_demand_selection.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "09_retail_v21_demand_retrospective.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "10_retail_v21_probability.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "11_cold_start_protocols.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "12_freshretailnet_stockout.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "13_retail_v2_inventory.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "14_retail_v21_inventory_ablations.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "15_final_inventory_scenarios.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    },
+    {
+      "file": "16_final_inventory_cost_breakdown.png",
+      "source": "frozen benchmark metrics in benchmarks/"
+    }
+  ],
+  "no_model_retrained": true
+}

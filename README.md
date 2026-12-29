@@ -2,6 +2,8 @@
 
 [English README](README.en.md) · [V2.1 报告](docs/FORECASTING_V2.1_REPORT.md) · [实验索引](docs/EXPERIMENT_INDEX.md) · [数据集说明](benchmarks/datasets/README.md)
 
+[全量对比实验综合报告（16 张可视化图表）](docs/ALL_COMPARISON_REPORT.md)
+
 一个基于 FastAPI、LangGraph、React、Global LightGBM 与 OR-Tools 的自然语言数据分析、需求预测和库存决策 Agent。系统保留通用 Text-to-SQL/图表工具，并增加动态 DAG、可信证据链、概率预测、冷启动、Conformal/CQR 区间校准和多场景 CP-SAT/CVaR 补货决策。
 
 > **边界声明：** 当前项目是可复现的 benchmark 与历史演示，不是生产采购系统。M5 不包含真实库存或采购参数；FreshRetailNet 没有潜在需求标签；Retail Stocks 的商品属性为匿名编码。Agent 返回的任何模拟库存、MOQ、成本、容量和预算均不能直接作为真实采购单。
@@ -214,6 +216,7 @@ sku_inventory_plan(
 
 - [V2.1 报告](docs/FORECASTING_V2.1_REPORT.md)
 - [V2 报告](docs/FORECASTING_V2_REPORT.md)
+- [全量对比实验综合报告](docs/ALL_COMPARISON_REPORT.md)
 - [V2.1 指标](benchmarks/v21/metrics_v21.json)
 - [V2.1 6 项协议检查](benchmarks/v21/V21_PROTOCOL_CHECKS.json)
 - [V2 13 项协议检查](benchmarks/PROTOCOL_CHECKS.json)

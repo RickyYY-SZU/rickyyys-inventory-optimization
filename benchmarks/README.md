@@ -36,6 +36,7 @@ The three datasets are **not pooled**. Each experiment uses independently docume
 - `experiment_logs/` and `experiment_run_log.jsonl`: V2 run logs.
 - `v21/diffs/`: unified V2 → V2.1 code diffs.
 - `inventory_scenarios/REPORT.md`, `metrics.json`, CSV and PNG/PDF charts: final engineering inventory scenarios using the frozen V2.1 forecast.
+- `comparison_report/figures/`: all 16 cross-experiment PNG and PDF comparison figures; narrative in `docs/ALL_COMPARISON_REPORT.md`.
 - `archives/`: exact frozen review packages and SHA-256 files; neither package contains raw datasets or full intermediate panels.
 
 ## Reproduce without changing the frozen release
@@ -62,6 +63,7 @@ python benchmarks/verify_agent_integration.py
 python benchmarks/v21/verify_v21_protocols.py
 python benchmarks/inventory_scenarios/run_inventory_scenario_experiment.py
 python benchmarks/inventory_scenarios/build_report.py
+python benchmarks/build_all_comparison_report.py
 ```
 
 The scripts write to their own benchmark directories. The release workflow only archives existing frozen outputs; it does not retrain or tune models.
