@@ -12,6 +12,7 @@ The application package version remains `0.4.0`; experiment release tags record 
 - Re-ran the six unchanged inventory scenarios from the final route without retraining forecasts.
 - Added the unified Chinese report with 10 PNG/PDF visual comparisons and rendered A4 PDF.
 - Fixed existing Ruff format/lint and Mypy failures; full unit suite passes with `318 passed`.
+- Canonicalized text checksums to Git LF while preserving a compatible verifier, fixing Windows/Linux CI hash drift.
 
 ## v2.1.0-benchmark — 2026-12-28
 

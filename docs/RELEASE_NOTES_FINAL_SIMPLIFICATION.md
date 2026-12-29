@@ -41,6 +41,8 @@ deleting V1, V2, V2.1 or V2.1.1 evidence.
 - Ruff format check: passed
 - Mypy: no issues in 60 source files
 - frontend TypeScript/Vite build: passed; ESLint `0 errors, 8 warnings`
+- cross-platform checksum verification: Git-LF canonical text hashes with
+  compatibility for historical CRLF manifests
 
 The unified report and charts are in `docs/FINAL_MODEL_REVIEW_REPORT.pdf` and
 `benchmarks/final_selection/figures/`.

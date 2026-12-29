@@ -48,11 +48,21 @@ def artifact_dir() -> Path:
 
 
 def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    data = path.read_bytes()
+    if path.suffix.lower() in {".json", ".txt", ".csv", ".md"}:
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
+def _checksum_matches(path: Path, expected: str) -> bool:
+    """Accept the historical Windows-CRLF and Git-LF text hashes."""
+    data = path.read_bytes()
+    variants = {hashlib.sha256(data).hexdigest()}
+    if path.suffix.lower() in {".json", ".txt", ".csv", ".md"}:
+        lf_data = data.replace(b"\r\n", b"\n")
+        variants.add(hashlib.sha256(lf_data).hexdigest())
+        variants.add(hashlib.sha256(lf_data.replace(b"\n", b"\r\n")).hexdigest())
+    return expected in variants
 
 
 def _load_booster(path: Path) -> lgb.Booster:
@@ -80,7 +90,7 @@ def _load_artifact(version: str) -> dict[str, Any]:
     checksums = json.loads(checksum_path.read_text(encoding="utf-8"))
     for relative, expected in checksums.items():
         path = root / relative
-        if not path.exists() or _sha256(path) != expected:
+        if not path.exists() or not _checksum_matches(path, expected):
             raise ValueError(f"Global planning artifact checksum mismatch: {relative}")
 
     state = np.load(root / artifact["files"]["runtime_history"], allow_pickle=False)

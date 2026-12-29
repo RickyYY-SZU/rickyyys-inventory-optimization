@@ -162,7 +162,7 @@
         "cqr_increment": null
       },
       "source_metrics": "benchmarks/final_selection/m5_selection_metrics.json",
-      "source_sha256": "372dd5ccb104a150c28a9360cb4d65a08d8489a53f7d6c9f69a1e6946cb9f84b",
+      "source_sha256": "b0e414437dfa1c33ce4abe1bccb856dbfb552697bb672cc85c0a827263363376",
       "artifact": "data-planning-global/m5_sku_store_v2_1/artifact.json",
       "point_route_file": "data-planning-global/final_m5_ets_specs.json",
       "selection_scope": "dataset-level across 1750 stratified SKU-store series",
@@ -339,7 +339,7 @@
         "source": "benchmarks/v21/retail_stocks/probability_v21_metrics.json"
       },
       "source_metrics": "benchmarks/final_selection/retail_selection_metrics.json",
-      "source_sha256": "5f4d302e2db643d55fb222c401126da350d60da744f929879e472d132825a0f1",
+      "source_sha256": "3275274928f383a992c18f796d8d84cc5d439f8a2801ea4acd3f4a1996c7439a",
       "predictions": "benchmarks/v21/retail_stocks/probability_v21_predictions.parquet",
       "retrain_on_route_load": false
     },
@@ -454,7 +454,7 @@
         }
       },
       "source_metrics": "benchmarks/final_selection/frn_selection_metrics.json",
-      "source_sha256": "8891bad82f68f99896778a8cedd8fd95ff97b38dabef7d7079cd12abaa41e21b",
+      "source_sha256": "946fe5775aabe68fea980f808d2736774743c6d8cd2a98a7787c2d5fbd2ea20c",
       "target": "observed sale_amount normalized by the dataset's undocumented global factor",
       "latent_demand_label": false,
       "retrain_on_route_load": false

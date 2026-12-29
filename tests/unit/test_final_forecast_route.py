@@ -107,7 +107,8 @@ def test_final_route_sources_are_hash_traceable() -> None:
     for dataset in ("M5", "Retail Stocks", "FreshRetailNet-50K"):
         item = route["routes"][dataset]
         source = ROOT / item["source_metrics"]
-        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        data = source.read_bytes().replace(b"\r\n", b"\n")
+        digest = hashlib.sha256(data).hexdigest()
         assert digest == item["source_sha256"]
 
 

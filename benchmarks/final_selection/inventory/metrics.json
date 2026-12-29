@@ -134,7 +134,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.159722,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.036666
+        "solve_time_seconds": 0.037051
       },
       "Constrained_BaseStock": {
         "total_cost": 4571.302936,
@@ -148,7 +148,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.125,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.048073
+        "solve_time_seconds": 0.046889
       },
       "No_Reorder": {
         "total_cost": 4571.302936,
@@ -178,7 +178,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.041667,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.025499
+        "solve_time_seconds": 0.040953
       },
       "Constrained_BaseStock": {
         "total_cost": 5457.126466,
@@ -192,7 +192,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.006944,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.048475
+        "solve_time_seconds": 0.047363
       },
       "No_Reorder": {
         "total_cost": 5457.126466,
@@ -222,7 +222,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.291667,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.039562
+        "solve_time_seconds": 0.040154
       },
       "Constrained_BaseStock": {
         "total_cost": 3723.644532,
@@ -236,7 +236,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.291667,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.030395
+        "solve_time_seconds": 0.046229
       },
       "No_Reorder": {
         "total_cost": 3723.644532,
@@ -266,7 +266,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.125,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.025482
+        "solve_time_seconds": 0.039828
       },
       "Constrained_BaseStock": {
         "total_cost": 4571.302936,
@@ -280,7 +280,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.125,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.029369
+        "solve_time_seconds": 0.0325
       },
       "No_Reorder": {
         "total_cost": 4571.302936,
@@ -310,7 +310,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.125,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.024925
+        "solve_time_seconds": 0.026488
       },
       "Constrained_BaseStock": {
         "total_cost": 4571.302936,
@@ -324,7 +324,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.125,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.033025
+        "solve_time_seconds": 0.031967
       },
       "No_Reorder": {
         "total_cost": 4571.302936,
@@ -354,7 +354,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.298611,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.042244
+        "solve_time_seconds": 0.041934
       },
       "Constrained_BaseStock": {
         "total_cost": 1501.739177,
@@ -368,7 +368,7 @@
         "moq_violation_lines": 0,
         "average_inventory": 0.236111,
         "solver_status": "OPTIMAL",
-        "solve_time_seconds": 0.042782
+        "solve_time_seconds": 0.047063
       },
       "No_Reorder": {
         "total_cost": 1501.739177,
@@ -409,15 +409,15 @@
       "evaluation_demand_units": 76,
       "cp_sat_model": {
         "status": "OPTIMAL",
-        "wall_time_seconds": 0.025905,
+        "wall_time_seconds": 0.023402,
         "objective_scaled": 61105.0,
-        "planning_wall_time_seconds": 0.036666
+        "planning_wall_time_seconds": 0.037051
       },
       "base_stock_projection": {
         "status": "OPTIMAL",
         "feasible": true,
         "deviation": 30,
-        "planning_wall_time_seconds": 0.048073
+        "planning_wall_time_seconds": 0.046889
       }
     },
     "low_inventory": {
@@ -442,15 +442,15 @@
       "evaluation_demand_units": 76,
       "cp_sat_model": {
         "status": "OPTIMAL",
-        "wall_time_seconds": 0.015747,
+        "wall_time_seconds": 0.030841,
         "objective_scaled": 88659.0,
-        "planning_wall_time_seconds": 0.025499
+        "planning_wall_time_seconds": 0.040953
       },
       "base_stock_projection": {
         "status": "OPTIMAL",
         "feasible": true,
         "deviation": 43,
-        "planning_wall_time_seconds": 0.048475
+        "planning_wall_time_seconds": 0.047363
       }
     },
     "high_inventory": {
@@ -475,15 +475,15 @@
       "evaluation_demand_units": 76,
       "cp_sat_model": {
         "status": "OPTIMAL",
-        "wall_time_seconds": 0.029956,
+        "wall_time_seconds": 0.028462,
         "objective_scaled": 40080.0,
-        "planning_wall_time_seconds": 0.039562
+        "planning_wall_time_seconds": 0.040154
       },
       "base_stock_projection": {
         "status": "OPTIMAL",
         "feasible": true,
         "deviation": 18,
-        "planning_wall_time_seconds": 0.030395
+        "planning_wall_time_seconds": 0.046229
       }
     },
     "budget_constrained": {
@@ -508,15 +508,15 @@
       "evaluation_demand_units": 76,
       "cp_sat_model": {
         "status": "OPTIMAL",
-        "wall_time_seconds": 0.01591,
+        "wall_time_seconds": 0.023733,
         "objective_scaled": 65242.0,
-        "planning_wall_time_seconds": 0.025482
+        "planning_wall_time_seconds": 0.039828
       },
       "base_stock_projection": {
         "status": "OPTIMAL",
         "feasible": true,
         "deviation": 30,
-        "planning_wall_time_seconds": 0.029369
+        "planning_wall_time_seconds": 0.0325
       }
     },
     "capacity_constrained": {
@@ -541,15 +541,15 @@
       "evaluation_demand_units": 76,
       "cp_sat_model": {
         "status": "OPTIMAL",
-        "wall_time_seconds": 0.014111,
+        "wall_time_seconds": 0.016793,
         "objective_scaled": 65242.0,
-        "planning_wall_time_seconds": 0.024925
+        "planning_wall_time_seconds": 0.026488
       },
       "base_stock_projection": {
         "status": "OPTIMAL",
         "feasible": true,
         "deviation": 30,
-        "planning_wall_time_seconds": 0.033025
+        "planning_wall_time_seconds": 0.031967
       }
     },
     "demand_surge_50pct": {
@@ -575,15 +575,15 @@
       "evaluation_demand_units": 24,
       "cp_sat_model": {
         "status": "OPTIMAL",
-        "wall_time_seconds": 0.030392,
+        "wall_time_seconds": 0.031167,
         "objective_scaled": 61105.0,
-        "planning_wall_time_seconds": 0.042244
+        "planning_wall_time_seconds": 0.041934
       },
       "base_stock_projection": {
         "status": "OPTIMAL",
         "feasible": true,
         "deviation": 30,
-        "planning_wall_time_seconds": 0.042782
+        "planning_wall_time_seconds": 0.047063
       }
     }
   },
@@ -600,7 +600,7 @@
   },
   "forecast_route": {
     "route_file": "data-planning-global/final_forecast_routes.json",
-    "route_sha256": "2d156f58d14cfb0b3b42ef7fcd50d53266332fc101db32e5864254e3096b1e1b",
+    "route_sha256": "14d696ae18c0b0944182deb13be59375e75c5836490c4810937e549ba0190395",
     "selected_model": "Global_LightGBM_Tweedie",
     "predictions": "benchmarks/v21/retail_stocks/probability_v21_predictions.parquet",
     "predictions_sha256": "4151d6d711cfa7500531e45a0177b3678fadb8474db4bc0e17836ca126988951",

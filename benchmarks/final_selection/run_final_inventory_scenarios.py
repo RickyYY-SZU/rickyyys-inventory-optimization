@@ -23,7 +23,10 @@ SCRIPT = ROOT / "inventory_scenarios" / "run_inventory_scenario_experiment.py"
 
 
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    data = path.read_bytes()
+    if path.suffix.lower() in {".json", ".txt", ".csv", ".md"}:
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def main() -> None:
