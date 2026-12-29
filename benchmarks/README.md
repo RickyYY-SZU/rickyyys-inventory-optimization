@@ -64,6 +64,7 @@ python benchmarks/v21/verify_v21_protocols.py
 python benchmarks/inventory_scenarios/run_inventory_scenario_experiment.py
 python benchmarks/inventory_scenarios/build_report.py
 python benchmarks/build_all_comparison_report.py
+python benchmarks/build_all_comparison_report_pdf.py
 ```
 
 The scripts write to their own benchmark directories. The release workflow only archives existing frozen outputs; it does not retrain or tune models.

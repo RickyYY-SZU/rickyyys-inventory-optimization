@@ -2,7 +2,7 @@
 
 [English README](README.en.md) · [V2.1 报告](docs/FORECASTING_V2.1_REPORT.md) · [实验索引](docs/EXPERIMENT_INDEX.md) · [数据集说明](benchmarks/datasets/README.md)
 
-[全量对比实验综合报告（16 张可视化图表）](docs/ALL_COMPARISON_REPORT.md)
+[全量对比实验综合报告（16 张可视化图表）](docs/ALL_COMPARISON_REPORT.md) · [PDF 版](docs/ALL_COMPARISON_REPORT.pdf)
 
 一个基于 FastAPI、LangGraph、React、Global LightGBM 与 OR-Tools 的自然语言数据分析、需求预测和库存决策 Agent。系统保留通用 Text-to-SQL/图表工具，并增加动态 DAG、可信证据链、概率预测、冷启动、Conformal/CQR 区间校准和多场景 CP-SAT/CVaR 补货决策。
 
@@ -217,6 +217,7 @@ sku_inventory_plan(
 - [V2.1 报告](docs/FORECASTING_V2.1_REPORT.md)
 - [V2 报告](docs/FORECASTING_V2_REPORT.md)
 - [全量对比实验综合报告](docs/ALL_COMPARISON_REPORT.md)
+- [全量对比实验综合报告 PDF](docs/ALL_COMPARISON_REPORT.pdf)
 - [V2.1 指标](benchmarks/v21/metrics_v21.json)
 - [V2.1 6 项协议检查](benchmarks/v21/V21_PROTOCOL_CHECKS.json)
 - [V2 13 项协议检查](benchmarks/PROTOCOL_CHECKS.json)

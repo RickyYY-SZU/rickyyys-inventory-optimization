@@ -2,7 +2,7 @@
 
 [中文 README](README.md) · [V2.1 report](docs/FORECASTING_V2.1_REPORT.md) · [Experiment index](docs/EXPERIMENT_INDEX.md) · [Dataset provenance](benchmarks/datasets/README.md)
 
-[Comprehensive visual comparison report (16 charts)](docs/ALL_COMPARISON_REPORT.md)
+[Comprehensive visual comparison report (16 charts)](docs/ALL_COMPARISON_REPORT.md) · [PDF](docs/ALL_COMPARISON_REPORT.pdf)
 
 An open, reproducible Analytics and inventory-decision Agent built with FastAPI, LangGraph, React, Global LightGBM and OR-Tools. It combines general Text-to-SQL/chart tools with dynamic DAG execution, verifiable evidence, probabilistic demand forecasts, cold-start experiments, Conformal/CQR calibration and constrained multi-scenario CP-SAT/CVaR replenishment.
 
@@ -193,6 +193,7 @@ sku_inventory_plan(
 - [V2.1 report](docs/FORECASTING_V2.1_REPORT.md)
 - [V2 report](docs/FORECASTING_V2_REPORT.md)
 - [Comprehensive visual comparison report](docs/ALL_COMPARISON_REPORT.md)
+- [Comprehensive visual comparison report PDF](docs/ALL_COMPARISON_REPORT.pdf)
 - [V2.1 metrics](benchmarks/v21/metrics_v21.json)
 - [V2.1 6 protocol checks](benchmarks/v21/V21_PROTOCOL_CHECKS.json)
 - [V2 13 protocol checks](benchmarks/PROTOCOL_CHECKS.json)
