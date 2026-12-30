@@ -2,6 +2,18 @@
 
 The application package version remains `0.4.0`; experiment release tags record the benchmark state independently.
 
+## Experimental product-level routing comparison — 2026-12-30
+
+- Added a product-level routing overlay that pools validation targets across
+  stores and falls back to the frozen dataset-level model when evidence is
+  insufficient.
+- Compared dataset-level and product-level routes on M5, Retail Stocks and
+  FreshRetailNet-50K using the existing approved candidates only.
+- Added six visual comparisons and a separate Markdown/PDF report:
+  `docs/PRODUCT_VS_DATASET_SELECTION_REPORT.*`.
+- Kept the item-level route experimental because WAPE did not improve across
+  all datasets; Agent and inventory default routes remain dataset-level.
+
 ## Final forecasting documentation cleanup — 2026-12-29
 
 - Replaced the mixed final overview with one formal prediction report:

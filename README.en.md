@@ -232,6 +232,8 @@ Set `M5_CALENDAR`, `FRN_RAW_DIR` and, when needed, `RETAIL_PANEL_PATH` to local 
 
 - [Final forecasting PDF report (Chinese)](docs/FORECASTING_FINAL_REPORT.pdf)
 - [Final forecasting Markdown report (Chinese)](docs/FORECASTING_FINAL_REPORT.md)
+- [Dataset-level vs product-level routing comparison PDF (Chinese)](docs/PRODUCT_VS_DATASET_SELECTION_REPORT.pdf)
+- [Dataset-level vs product-level routing comparison Markdown (Chinese)](docs/PRODUCT_VS_DATASET_SELECTION_REPORT.md)
 - [Historical report archive](docs/archive/README.md)
 - [Frozen route](data-planning-global/final_forecast_routes.json)
 - [Final inventory metrics](benchmarks/final_selection/inventory/metrics.json)
@@ -249,7 +251,7 @@ uv run mypy backend/src/analytics_agent
 
 Frozen local checks:
 
-- unit tests: `318 passed, 8 warnings`
+- unit tests: `322 passed, 8 warnings`
 - MCP transport integration tests: `6 passed, 4 warnings`
 - Ruff lint and format: passed
 - Mypy: no issues in 60 source files

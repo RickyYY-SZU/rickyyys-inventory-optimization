@@ -64,6 +64,7 @@ benchmarks/m5-raw/
 benchmarks/retail_stocks/raw/
 benchmarks/frn50k/raw/
 benchmarks/retail_stocks/prepared/*.parquet
+benchmarks/product_selection/artifacts/
 
 # Claude Code session state (local-only)
 .claude/

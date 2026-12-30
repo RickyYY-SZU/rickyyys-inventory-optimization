@@ -11,6 +11,7 @@ This directory contains the frozen V1/V2/V2.1 experiment records for the invento
 | V2.1 | `v21/`, `docs/archive/v2.1/`, `archives/inventory-forecasting-v2.1-review.7z` | Frozen release candidate |
 | Final inventory supplement | `inventory_scenarios/` | Post-freeze engineering scenario validation; no forecast retraining |
 | Final simplified route | `final_selection/`, `../data-planning-global/final_forecast_routes.json` | Frozen default: five forecast families, unified validation selection, deterministic CP-SAT |
+| Product routing overlay | `product_selection/`, `../data-planning-global/product_level_routes.json` | Experimental; no change to default Agent or inventory routes |
 
 The V2 cold-start results are explicitly marked **invalid for effective claims** because `history_weeks > 0` overwrote one/two-week histories with the four-week block and used non-as-of price/cost fields. They remain in the repository only as the leakage-fix audit trail. The replacement experiment is under `v21/retail_stocks/cold_start_v21_metrics.json`.
 

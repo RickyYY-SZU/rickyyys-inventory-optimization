@@ -244,6 +244,8 @@ M5 与 FreshRetailNet 原始数据按 [`benchmarks/datasets/README.md`](benchmar
 
 - [预测模块最终 PDF 报告](docs/FORECASTING_FINAL_REPORT.pdf)
 - [预测模块最终 Markdown 报告](docs/FORECASTING_FINAL_REPORT.md)
+- [数据集级 vs 物品级选模对比 PDF](docs/PRODUCT_VS_DATASET_SELECTION_REPORT.pdf)
+- [数据集级 vs 物品级选模对比 Markdown](docs/PRODUCT_VS_DATASET_SELECTION_REPORT.md)
 - [历史报告归档索引](docs/archive/README.md)
 - [统一路由](data-planning-global/final_forecast_routes.json)
 - [最终库存实验指标](benchmarks/final_selection/inventory/metrics.json)
@@ -261,7 +263,7 @@ uv run mypy backend/src/analytics_agent
 
 最终冻结检查：
 
-- 单元测试：`318 passed, 8 warnings`
+- 单元测试：`322 passed, 8 warnings`
 - MCP 传输集成测试：`6 passed, 4 warnings`
 - Ruff lint：通过
 - Ruff format：通过
